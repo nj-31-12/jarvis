@@ -128,9 +128,9 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     ok(await page.isVisible('#lb.on'), 'Bild öffnet mit Enter');
     await page.keyboard.press('Escape');
     ok(!(await page.isVisible('#lb.on')) && await page.evaluate(() => !!document.activeElement.closest('.stack')), 'Escape schließt und Fokus kehrt zurück');
-    await page.click('.cake-list button[data-i="2"]'); await page.waitForTimeout(600);
+    await page.locator('#karte').scrollIntoViewIfNeeded(); await page.click('.cake-list button[data-i="2"]'); await page.waitForTimeout(1200);
     ok((await page.textContent('#cakeName')) === 'Mango-Mousse' && await page.getAttribute('.cake-list button[data-i="2"]', 'aria-selected') === 'true', 'Kuchen-Auswahl wechselt Name und Markierung');
-    await page.click('#cakeNext'); await page.waitForTimeout(600);
+    await page.click('#cakeNext'); await page.waitForTimeout(1200);
     ok((await page.textContent('#cakeName')) === 'Schokoladentorte', 'Pfeil zeigt den nächsten Kuchen');
     const before = await page.getAttribute('#toggle', 'aria-pressed'); await page.click('#toggle');
     ok(before !== await page.getAttribute('#toggle', 'aria-pressed'), 'Tag/Nacht-Schalter meldet seinen Zustand');
