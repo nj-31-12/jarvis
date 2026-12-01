@@ -182,6 +182,43 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     await page.close();
   }
 
+  console.log('\n6b · Stulle der Woche, Soluna Card, Events, Fragen');
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+    const errs = []; page.on('pageerror', e => errs.push(e.message));
+    await page.clock.install({ time: new Date('2026-12-02T10:00:00') }); // Mittwoch
+    await page.goto(URL); await page.clock.runFor(3000);
+    ok((await page.textContent('.fcard[data-day="3"] .today')) === 'Heute', 'Stulle der Woche markiert den heutigen Tag (Mittwoch)');
+    await page.locator('#flow').scrollIntoViewIfNeeded(); await page.click('.flow-btn.next'); await page.clock.runFor(900);
+    ok(await page.getAttribute('.fcard[data-day="4"]', 'aria-hidden') === 'false', 'Pfeil dreht zur nächsten Stulle');
+    const box = await page.locator('#flowTrack').boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + 200); await page.mouse.down(); await page.mouse.move(box.x + box.width / 2 + 260, box.y + 200, { steps: 8 }); await page.mouse.up(); await page.clock.runFor(900);
+    ok(await page.getAttribute('.fcard[data-day="3"]', 'aria-hidden') === 'false', 'Wischen nach rechts geht einen Tag zurück');
+    await page.locator('#c3d').scrollIntoViewIfNeeded(); await page.clock.runFor(1200);
+    await page.fill('#clName', 'Mia Test'); ok((await page.textContent('#cName')) === 'Mia Test', 'Name erscheint live auf der Club-Karte');
+    await page.click('#clubForm button[type=submit]'); ok((await page.textContent('#clubForm .msg')).includes('E-Mail'), 'Club-Formular prüft Pflichtfelder');
+    await page.fill('#clMail', 'mia@example.com'); await page.check('#clConsent'); await page.click('#clubForm button[type=submit]'); await page.clock.runFor(500);
+    ok(await page.isVisible('.cdone') && (await page.textContent('#cdTitle')).includes('Mia'), 'Club-Anmeldung zeigt Willkommen mit Mitgliedsnummer');
+    await page.click('#cdAgain'); await page.click('.ctabs button[data-k="gift"]'); await page.clock.runFor(1200);
+    ok(await page.isVisible('#giftForm') && !(await page.isVisible('#clubForm')), 'Wechsel zur Geschenkkarte zeigt das passende Formular');
+    await page.click('.amounts .chip[data-v="100"]'); await page.fill('#gTo', 'Lena');
+    ok((await page.textContent('#cBig')) === '100 €' && (await page.textContent('#cName')) === 'Lena', 'Betrag und Empfänger erscheinen auf der Karte');
+    await page.fill('#gFrom', 'Ben'); await page.fill('#gMail', 'ben@example.com'); await page.check('#gConsent'); await page.click('#giftForm button[type=submit]'); await page.clock.runFor(500);
+    ok((await page.textContent('#cdText')).includes('100 €'), 'Geschenkkarten-Anfrage wird bestätigt');
+    await page.locator('#deck').scrollIntoViewIfNeeded(); const first = await page.getAttribute('.ecard[aria-hidden="false"]', 'data-p');
+    await page.click('#deckNext'); await page.clock.runFor(700);
+    const second = await page.getAttribute('.ecard[aria-hidden="false"]', 'data-p');
+    ok(first !== second, 'Event-Stapel blättert zum nächsten Paket', `${first} → ${second}`);
+    await page.click('#deckAsk'); await page.clock.runFor(800);
+    ok(await page.isVisible('#evForm') && (await page.textContent('#evPkg')) === second, 'Anfrage übernimmt das gewählte Paket');
+    await page.fill('#evDate', '2027-06-12'); await page.fill('#evGuests', '80'); await page.fill('#evName', 'Ayla K'); await page.fill('#evTel', '0171 222333'); await page.fill('#evMail', 'ayla@example.com'); await page.check('#evConsent');
+    await page.click('#evForm button[type=submit]'); await page.clock.runFor(500);
+    ok((await page.textContent('.evdone')).includes('Ayla'), 'Event-Anfrage wird bestätigt');
+    ok((await page.locator('.acc details').count()) === 5, 'Fragen und Antworten aus Instagram sind da');
+    ok(!errs.length, 'keine Fehler in den neuen Bereichen', errs.join(' | '));
+    await page.close();
+  }
+
   console.log('\n7 · 3D-Kuchenvitrine');
   {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
@@ -194,6 +231,8 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     ok(shot.length > 40000, '3D-Kuchen werden gezeichnet', shot.length + ' Bytes');
     for (const i of [1, 5]) { await page.click(`.cake-list button[data-i="${i}"]`); await page.waitForTimeout(1500); }
     ok(await page.evaluate(() => window.__cakes.current) === 5, 'Kuchenmodell wechselt mit der Auswahl');
+    await page.click('.cake-list button[data-i="6"]'); await page.waitForTimeout(1500);
+    ok(await page.evaluate(() => window.__cakes.current) === 6, 'Triple Choc Cookie in 3D');
     ok(!errs.length, 'keine Fehler in der Kuchenvitrine', errs.join(' | '));
     await page.close();
   }

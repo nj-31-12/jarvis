@@ -53,6 +53,7 @@ a{color:inherit}
 ::selection{background:var(--gold);color:#fff}
 
 /* ---------- Zugänglichkeit ---------- */
+[hidden]{display:none!important}
 .skip{position:fixed;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:var(--bg);padding:.8rem 1.2rem;border-radius:8px;text-decoration:none;transition:top .3s}
 .skip:focus{top:1rem}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
@@ -102,6 +103,7 @@ body.loaded #loader .mark{opacity:0;transform:scale(1.3)}
 header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1rem,4vw,3rem);transition:padding .5s var(--ease),background .5s,backdrop-filter .5s,transform .5s var(--ease);color:#f6ebdd}
 header.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:.7rem;color:var(--ink);border-bottom:1px solid var(--line)}
 header.hide{transform:translateY(-100%)}
+header:not(.solid){background:linear-gradient(rgba(18,12,9,.5),rgba(18,12,9,0))}
 .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-size:1.5rem;letter-spacing:.28em;font-weight:500}
 .brand svg{width:30px;height:30px}
 nav ul{display:flex;gap:2rem;list-style:none}
@@ -132,7 +134,7 @@ body.menu-open .burger span:last-child{top:16px;transform:rotate(-45deg)}
 }
 
 /* ---------- Hero ---------- */
-.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;color:#f6ebdd;isolation:isolate}
+.hero{background-color:#1a120d;position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;color:#f6ebdd;isolation:isolate}
 .hero .bg{position:absolute;inset:-6%;background:url(img/innen-olivenbaum.jpg) center 42%/cover;background-image:image-set(url(img/innen-olivenbaum.webp) type("image/webp"),url(img/innen-olivenbaum.jpg) type("image/jpeg"));z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
 body.loaded .hero .bg{transform:scale(1.06)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,rgba(226,182,115,.18),transparent 60%),linear-gradient(180deg,rgba(23,16,12,.55),rgba(23,16,12,.15) 40%,rgba(23,16,12,.85))}
@@ -284,6 +286,122 @@ h2 em{color:var(--gold)}
 .cake-note{font-size:.85rem;margin-top:1.4rem;font-style:italic}
 @media (max-width:860px){.cake3d{grid-template-columns:1fr}.cake-stage{max-width:520px;width:100%;margin:0 auto}}
 
+/* ---------- Stulle der Woche: 3D-Coverflow ---------- */
+.week{padding:clamp(5rem,10vw,8rem) 0;overflow:hidden}
+.week-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap}
+.week-lead{max-width:36ch;color:var(--ink-soft)}
+.flow{position:relative;height:clamp(440px,62vw,600px);margin-top:3rem;perspective:1400px;touch-action:pan-y;user-select:none}
+.flow-track{position:absolute;inset:0;transform-style:preserve-3d;cursor:grab}
+.flow-track.drag{cursor:grabbing}
+.fcard{position:absolute;left:50%;top:0;width:clamp(230px,30vw,340px);aspect-ratio:1056/1692;margin-left:calc(clamp(230px,30vw,340px) / -2);border-radius:18px;overflow:hidden;background:#1c130d;box-shadow:0 40px 70px -30px rgba(0,0,0,.55);transition:transform .8s var(--ease),opacity .8s,filter .8s;will-change:transform}
+.flow-track.drag .fcard{transition:none}
+.fcard img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fmeta{position:absolute;left:0;right:0;bottom:0;padding:3rem 1.2rem 1.2rem;background:linear-gradient(transparent,rgba(18,12,9,.88));color:#f6ebdd}
+.fmeta b{display:block;font-family:var(--serif);font-weight:400;font-size:1.9rem;line-height:1}
+.fmeta span{font-size:.85rem;opacity:.85}
+.fcard .today{position:absolute;top:1rem;left:1rem;z-index:2;padding:.35rem .8rem;border-radius:99px;background:#e2b673;color:#1c130d;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase}
+.fsurprise{background:radial-gradient(circle at 50% 35%,#4a3322,#1c130d 70%);display:grid;place-items:center}
+.fsun{font-size:5rem;color:#e2b673;animation:spin 20s linear infinite;text-shadow:0 0 40px rgba(226,182,115,.6)}
+.flow-btn{position:absolute;top:42%;z-index:5;width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--ink);font-size:1.5rem;cursor:pointer}
+.flow-btn.prev{left:0}.flow-btn.next{right:0}
+.flow-dots{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:.5rem}
+.flow-dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .4s var(--ease),background .4s}
+.flow-dots i.on{width:26px;background:var(--gold)}
+
+/* ---------- Soluna Card ---------- */
+.scard{padding:clamp(5rem,10vw,8rem) 0;background:radial-gradient(ellipse at 20% 40%,rgba(226,182,115,.12),transparent 55%),var(--bg2);transition:background .9s;overflow:hidden}
+.scard-lead{max-width:52ch;color:var(--ink-soft);margin-top:1.2rem}
+.scard-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:3rem}
+.cstage{display:grid;justify-items:center;gap:1.4rem}
+.ctabs{display:flex;gap:.3rem;padding:.3rem;border:1px solid var(--line);border-radius:99px}
+.ctabs button{font:inherit;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:.6rem 1.1rem;border-radius:99px;border:0;background:transparent;color:var(--ink);cursor:pointer;transition:background .4s,color .4s}
+.ctabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.c3d{width:min(420px,88vw);aspect-ratio:1.586;perspective:1200px;touch-action:pan-y;outline:none;cursor:grab}
+.c3d:focus-visible{outline:2px solid var(--gold);outline-offset:8px;border-radius:22px}
+.cflip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.cflip.swipe{transition:transform .45s var(--ease)}
+.cface{position:absolute;inset:0;border-radius:20px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:clamp(1rem,4%,1.6rem);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 40px 70px -30px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.08)}
+.cfront{background:linear-gradient(135deg,#2a1d15 0%,#1a120d 45%,#3a2817 100%);color:#f3e6d6}
+.cfront::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(226,182,115,.06) 0 2px,transparent 2px 9px);mix-blend-mode:screen}
+.cfront::after{content:"";position:absolute;right:-18%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(226,182,115,.35);box-shadow:0 0 0 18px rgba(226,182,115,.05),0 0 0 40px rgba(226,182,115,.03)}
+.c3d.gift .cfront{background:linear-gradient(135deg,#f6ecdf 0%,#e9d6bd 50%,#f8efe2 100%);color:#3b2617}
+.c3d.gift .cfront::before{background:repeating-linear-gradient(115deg,rgba(150,110,50,.07) 0 2px,transparent 2px 9px);mix-blend-mode:multiply}
+.c3d.gift .cfront::after{border-color:rgba(150,110,50,.35)}
+.cback{transform:rotateY(180deg);background:#1a120d;color:#f3e6d6}
+.c3d.gift .cback{background:#f3e7d6;color:#3b2617}
+.cglare{position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,30%),rgba(255,240,210,.35),transparent 45%);mix-blend-mode:overlay;pointer-events:none;z-index:2}
+.ctop{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.clogo{font-family:var(--serif);letter-spacing:.3em;font-size:clamp(1rem,3vw,1.25rem)}
+.clogo i{font-style:normal;color:#e2b673}
+.ctype{font-size:.6rem;letter-spacing:.35em;padding:.3rem .6rem;border:1px solid currentColor;border-radius:99px;opacity:.8}
+.cchip{position:relative;z-index:1;width:46px;height:34px;border-radius:7px;background:linear-gradient(135deg,#f3d491,#b8873c 60%,#f0cf8a);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.cbig{position:relative;z-index:1;font-family:var(--serif);font-style:italic;font-size:clamp(1.8rem,6vw,2.6rem);line-height:1;background:linear-gradient(90deg,#f6dc9c,#c8963f,#f6dc9c);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shine 6s linear infinite}
+.c3d.gift .cbig{background-image:linear-gradient(90deg,#8a5f22,#c8963f,#8a5f22)}
+@keyframes shine{to{background-position:-200% 0}}
+.cbottom{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.cbottom small{display:block;font-size:.55rem;letter-spacing:.3em;text-transform:uppercase;opacity:.6}
+.cbottom b{font-weight:400;font-size:clamp(.85rem,2.6vw,1.05rem);letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14ch;display:block}
+.cstrip{height:38px;margin:0 -1.6rem;background:linear-gradient(90deg,#3a2817,#1a120d)}
+.c3d.gift .cstrip{background:linear-gradient(90deg,#d9bf94,#c8a46a)}
+.cmsg{font-family:var(--serif);font-style:italic;font-size:clamp(1rem,3vw,1.2rem);line-height:1.35}
+.cqr{width:58px;height:58px;align-self:flex-end;margin-top:-58px;background:conic-gradient(from 90deg,currentColor 25%,transparent 0 50%,currentColor 0 75%,transparent 0) 0 0/14px 14px;opacity:.75;border-radius:4px}
+.cfine{font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.chint{font-size:.66rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft)}
+.c3d.pop .cflip{animation:cpop 1.4s var(--ease)}
+@keyframes cpop{0%{transform:rotateY(0)}60%{transform:rotateY(360deg) scale(1.06)}100%{transform:rotateY(360deg)}}
+.perks{list-style:none;display:grid;gap:1rem;margin-bottom:1.6rem}
+.perks li{display:grid;grid-template-columns:auto 1fr;gap:1rem}
+.perks b{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:1.3rem}
+.perks h3{font-family:var(--serif);font-weight:500;font-size:1.3rem;line-height:1.1}
+.perks p,.cform-lead{color:var(--ink-soft);font-size:.92rem}
+.cform{display:grid;gap:1.1rem}
+.cform .btn,.evform .btn{justify-self:start;cursor:pointer;font-family:inherit}
+.amounts{display:flex;gap:.5rem;flex-wrap:wrap}
+.cdone{display:grid;gap:1rem}
+.cdone h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,2.8rem)}
+.cdone p{color:var(--ink-soft)}
+.cdone .demo,.evform .demo{font-size:.75rem;border:1px dashed var(--line);padding:.6rem 1rem;border-radius:8px}
+.msg{color:#c4553e;font-size:.85rem;min-height:1.2em}
+@media (max-width:900px){.scard-grid{grid-template-columns:1fr}}
+
+/* ---------- Events: Swipe-Stapel ---------- */
+.events{padding:clamp(5rem,10vw,8rem) 0;overflow:hidden}
+.ev-grid{display:grid;grid-template-columns:1fr minmax(280px,380px);grid-template-rows:auto auto;column-gap:clamp(2rem,6vw,6rem);row-gap:1.6rem;align-items:center}
+.ev-grid>div:first-child{grid-row:1/3}
+.ev-lead{color:var(--ink-soft);max-width:44ch;margin-top:1.2rem}
+.ev-ig{margin-top:1.2rem;font-size:.85rem;color:var(--ink-soft)}
+.ev-ig b{color:var(--gold);font-weight:500}
+.deck{position:relative;height:440px;touch-action:pan-y;user-select:none}
+.ecard{position:absolute;inset:0;border-radius:22px;padding:2rem;display:flex;flex-direction:column;justify-content:flex-end;gap:.6rem;color:#fff;background:radial-gradient(circle at 80% 15%,var(--c2),transparent 55%),linear-gradient(160deg,var(--c1),#120c09);box-shadow:0 40px 70px -35px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .7s var(--ease),opacity .6s;cursor:grab;will-change:transform}
+.ecard.drag{transition:none;cursor:grabbing}
+.ecard .eicon{position:absolute;top:1.6rem;left:1.8rem;font-size:3.2rem;filter:drop-shadow(0 10px 20px rgba(0,0,0,.4))}
+.ecard small{font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;opacity:.75}
+.ecard h3{font-family:var(--serif);font-weight:400;font-size:2.4rem;line-height:1}
+.ecard p{font-size:.92rem;opacity:.85}
+.ecard::after{content:"";position:absolute;inset:12px;border-radius:14px;border:1px solid rgba(255,255,255,.14);pointer-events:none}
+.deck-ctrl{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+.dbtn{font:inherit;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:1rem 1.3rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.evform{margin-top:3rem;padding:clamp(1.5rem,4vw,2.6rem);border-radius:18px;background:var(--card);border:1px solid var(--line);display:grid;gap:1.1rem}
+.evform h3{font-family:var(--serif);font-weight:400;font-size:1.8rem}
+.evform h3 span{color:var(--gold);font-style:italic}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.field select{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:1.35rem 0 .55rem;outline:none}
+.evdone{font-family:var(--serif);font-size:1.3rem}
+@media (max-width:900px){.ev-grid{grid-template-columns:1fr}.ev-grid>div:first-child{grid-row:auto}.deck{height:400px;max-width:380px;width:100%;margin:0 auto}.deck-ctrl{justify-content:center}.row3{grid-template-columns:1fr}}
+
+/* ---------- FAQ ---------- */
+.faq{padding:clamp(5rem,10vw,8rem) 0;background:var(--bg2);transition:background .9s}
+.faq-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(2rem,6vw,6rem);align-items:start}
+.ig-btn{margin-top:2rem}
+.acc details{border-bottom:1px solid var(--line);padding:1.2rem 0}
+.acc summary{list-style:none;cursor:pointer;font-family:var(--serif);font-size:1.45rem;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--gold);font-size:1.6rem;transition:transform .5s var(--ease)}
+.acc details[open] summary::after{transform:rotate(45deg)}
+.acc p{color:var(--ink-soft);margin-top:.8rem;max-width:58ch;animation:accIn .6s var(--ease)}
+@keyframes accIn{from{opacity:0;transform:translateY(-8px)}}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
 /* ---------- Facts ---------- */
 .facts{padding:clamp(5rem,10vw,8rem) 0;text-align:center}
 .facts .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
@@ -416,11 +534,11 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     SOLUNA
   </a>
   <nav id="nav"><ul>
-    <li><a href="#geschichte">Über uns</a></li>
-    <li><a href="#ambiente">Ambiente</a></li>
+    <li><a href="#woche">Woche</a></li>
+    <li><a href="#karte">Kuchen 3D</a></li>
     <li><a href="#rundgang">3D-Rundgang</a></li>
-    <li><a href="#signature">Highlights</a></li>
-    <li><a href="#karte">Karte</a></li>
+    <li><a href="#card">Soluna Card</a></li>
+    <li><a href="#events">Events</a></li>
     <li><a href="#besuch">Besuch</a></li>
     <li class="nav-cta"><a href="#reservieren">Tisch reservieren</a></li>
   </ul></nav>
@@ -441,7 +559,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <span>S</span><span class="o"><svg viewBox="0 0 100 100" fill="none" stroke="#e2b673" stroke-width="2.4"><g class="sunrays" stroke-linecap="round"></g><circle cx="50" cy="50" r="30"/><path d="M66 24a30 30 0 1 0 0 52a24 24 0 1 1 0-52z" fill="#e2b673" stroke="none" opacity=".9"/></svg>O</span><span>L</span><span>U</span><span>N</span><span>A</span>
     </h1>
     <p class="sub">Von Sonnenaufgang bis Mondschein.</p>
-    <p class="meta">Frühstück · Patisserie · Matcha · Küche</p>
+    <p class="meta">Frühstück · Patisserie · Matcha · Events</p>
     <div class="ctas">
       <a class="btn fill magnetic" href="#reservieren">Tisch reservieren</a>
       <a class="btn magnetic" href="#karte">Zur Karte</a>
@@ -515,22 +633,22 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div>
 
   <div class="panel"><div class="card">
-    <div class="media"><img src="img/fruehstueck-tuerkisch.jpg" srcset="img/fruehstueck-tuerkisch-720.webp 720w, img/fruehstueck-tuerkisch.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Türkisches Frühstück mit Menemen, Käse, Oliven und Simit" loading="lazy"></div>
+    <div class="media"><img src="img/serpme-delux.jpg" srcset="img/serpme-delux-720.webp 640w, img/serpme-delux.webp 1320w" sizes="(max-width: 760px) 92vw, 50vw" width="1320" height="1982" decoding="async" alt="Serpme Delux für 2 Personen: ein ganzer Tisch voller Frühstücksschalen" loading="lazy"></div>
     <div class="txt"><span class="num">01</span>
       <div class="label">Morgens</div>
-      <h3>Frühstück, das den Tisch füllt</h3>
-      <p>Der ganze Tisch voller kleiner Schalen, frisches Brot aus dem Korb und dazu Çay im Tulpenglas. Am schönsten auf der Terrasse.</p>
-      <ul><li>Türkisches Frühstück mit Menemen</li><li>Lachs-Frühstücksteller</li><li>Frisches Brot &amp; Simit</li></ul>
+      <h3>Serpme Delux für zwei</h3>
+      <p>Ein ganzer Tisch voller Schalen: Menemen in der Kupferpfanne, Käse, Aufschnitt, Oliven, Honig, Gebäck und Çay aus der Kanne.</p>
+      <ul><li>Serpme Delux für 2 Personen</li><li>Unser Frühstücksteller</li><li>Sucuk Toast mit Beilagensalat</li></ul>
     </div>
   </div></div>
 
   <div class="panel"><div class="card">
-    <div class="media"><img src="img/pistazien-cheesecake.jpg" srcset="img/pistazien-cheesecake-720.webp 720w, img/pistazien-cheesecake.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Pistazien-Cheesecake mit Schokoladensauce" loading="lazy"></div>
+    <div class="media"><img src="img/vitrine-torten.jpg" srcset="img/vitrine-torten-720.webp 640w, img/vitrine-torten.webp 1320w" sizes="(max-width: 760px) 92vw, 50vw" width="1320" height="1982" decoding="async" alt="Vitrine mit Mousse-Törtchen, Beerentörtchen und Torten" loading="lazy"></div>
     <div class="txt"><span class="num">02</span>
       <div class="label">Nachmittags</div>
       <h3>Patisserie aus der Vitrine</h3>
-      <p>Pistazien-Cheesecake mit knuspriger Krume, Red Velvet mit frischen Erdbeeren und glänzende Mousse-Törtchen in Fruchtform.</p>
-      <ul><li>Pistazien-Cheesecake</li><li>Red Velvet mit Beeren</li><li>Mango-Mousse</li></ul>
+      <p>Mousse-Törtchen in Fruchtform, Beerentörtchen, Lotus- und Nutella-Kreationen. Und ganz neu: unsere Triple Choc Cookies.</p>
+      <ul><li>Mousse- &amp; Beerentörtchen</li><li>Lotus- &amp; Nutella-Torten</li><li>Triple Choc Cookies</li></ul>
     </div>
   </div></div>
 
@@ -545,6 +663,31 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div></div>
 </section>
 
+<section class="week" id="woche">
+  <div class="wrap">
+    <div class="week-head">
+      <div>
+        <div class="label reveal">Jeden Tag anders</div>
+        <h2 class="reveal"><span class="line-mask"><span>Die Stulle</span></span><span class="line-mask"><span><em>der Woche.</em></span></span></h2>
+      </div>
+      <p class="reveal week-lead">Auf Sauerteig, serviert auf Holz. Wisch durch die Woche. Der heutige Tag ist schon markiert.</p>
+    </div>
+    <div class="flow reveal" id="flow" role="region" aria-roledescription="Karussell" aria-label="Stulle der Woche">
+      <div class="flow-track" id="flowTrack">
+        <article class="fcard" data-day="1"><img src="img/woche-montag.jpg" srcset="img/woche-montag-720.webp 640w, img/woche-montag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Montag: Stulle mit Burrata, Tomate und Pesto" loading="lazy" decoding="async"><div class="fmeta"><b>Montag</b><span>Burrata, Tomate, Pesto &amp; Balsamico</span></div></article>
+        <article class="fcard" data-day="2"><img src="img/woche-dienstag.jpg" srcset="img/woche-dienstag-720.webp 640w, img/woche-dienstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Dienstag: Stulle mit Rinderschinken und Frischkäse" loading="lazy" decoding="async"><div class="fmeta"><b>Dienstag</b><span>Rinderschinken auf Frischkäse</span></div></article>
+        <article class="fcard" data-day="3"><img src="img/woche-mittwoch.jpg" srcset="img/woche-mittwoch-720.webp 640w, img/woche-mittwoch.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Mittwoch: Stulle mit Avocado und Tomate" loading="lazy" decoding="async"><div class="fmeta"><b>Mittwoch</b><span>Avocado, Tomate &amp; Balsamico</span></div></article>
+        <article class="fcard" data-day="4"><img src="img/woche-donnerstag.jpg" srcset="img/woche-donnerstag-720.webp 640w, img/woche-donnerstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Donnerstag: Stulle mit Räucherlachs" loading="lazy" decoding="async"><div class="fmeta"><b>Donnerstag</b><span>Räucherlachs, Salat &amp; Kresse</span></div></article>
+        <article class="fcard fsurprise" data-day="5"><div class="fsun" aria-hidden="true">☀</div><div class="fmeta"><b>Freitag</b><span>Überraschung des Hauses. Frag einfach am Tresen.</span></div></article>
+        <article class="fcard" data-day="6"><img src="img/woche-samstag.jpg" srcset="img/woche-samstag-720.webp 640w, img/woche-samstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Samstag: Stulle mit Burrata und Pesto" loading="lazy" decoding="async"><div class="fmeta"><b>Samstag</b><span>Burrata Deluxe mit Pesto</span></div></article>
+      </div>
+      <button class="flow-btn prev" type="button" aria-label="Vorheriger Tag">‹</button>
+      <button class="flow-btn next" type="button" aria-label="Nächster Tag">›</button>
+      <div class="flow-dots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
 <section class="menu" id="karte">
   <div class="wrap">
     <div class="label reveal">Aus der Vitrine</div>
@@ -556,16 +699,152 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
         <p class="cake-hint" aria-hidden="true">↔ Ziehen zum Drehen</p>
       </div>
       <div class="cake-info">
-        <div class="cake-count"><span id="cakeNo">01</span> / 06</div>
+        <div class="cake-count"><span id="cakeNo">01</span> / 07</div>
         <div class="tag" id="cakeTag">Bestseller</div>
         <h3 id="cakeName">Pistazien-Cheesecake</h3>
         <p id="cakeText">Cremiger Cheesecake mit Pistazienstücken, gemahlener Pistazie obendrauf und Schokoladensauce.</p>
         <div class="cake-list" role="tablist" aria-label="Kuchen auswählen">
-          <button role="tab" aria-selected="true" data-i="0">Pistazie</button><button role="tab" aria-selected="false" data-i="1">Red Velvet</button><button role="tab" aria-selected="false" data-i="2">Mango</button><button role="tab" aria-selected="false" data-i="3">Schoko</button><button role="tab" aria-selected="false" data-i="4">Beeren</button><button role="tab" aria-selected="false" data-i="5">Baklava</button>
+          <button role="tab" aria-selected="true" data-i="0">Pistazie</button><button role="tab" aria-selected="false" data-i="1">Red Velvet</button><button role="tab" aria-selected="false" data-i="2">Mango</button><button role="tab" aria-selected="false" data-i="3">Schoko</button><button role="tab" aria-selected="false" data-i="4">Beeren</button><button role="tab" aria-selected="false" data-i="5">Baklava</button><button role="tab" aria-selected="false" data-i="6">Cookie</button>
         </div>
         <div class="cake-arrows"><button type="button" id="cakePrev" aria-label="Vorheriger Kuchen">‹</button><button type="button" id="cakeNext" aria-label="Nächster Kuchen">›</button></div>
         <p class="cake-note">Die Vitrine wechselt täglich. Frag gern nach dem Kuchen des Tages.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="scard" id="card">
+  <div class="wrap">
+    <div class="label reveal">Exklusiv</div>
+    <h2 class="reveal"><span class="line-mask"><span>Die Soluna</span></span><span class="line-mask"><span><em>Card.</em></span></span></h2>
+    <p class="reveal scard-lead">Werde Teil des Soluna Clubs oder verschenke einen Moment bei uns. Wisch über die Karte, um zu wechseln, oder tipp darauf, um sie umzudrehen.</p>
+    <div class="scard-grid">
+      <div class="cstage reveal" id="cstage">
+        <div class="ctabs" role="tablist" aria-label="Karte wählen">
+          <button role="tab" aria-selected="true" data-k="club">Soluna Club</button><button role="tab" aria-selected="false" data-k="gift">Geschenkkarte</button>
+        </div>
+        <div class="c3d" id="c3d" tabindex="0" aria-label="Soluna Card. Enter dreht die Karte um.">
+          <div class="cflip" id="cflip">
+            <div class="cface cfront">
+              <div class="cglare"></div>
+              <div class="ctop"><span class="clogo">S<i>☀</i>LUNA</span><span class="ctype" id="cType">CLUB</span></div>
+              <div class="cchip" aria-hidden="true"></div>
+              <div class="cbig" id="cBig">Mitglied</div>
+              <div class="cbottom"><div><small id="cLbl1">Name</small><b id="cName">Dein Name</b></div><div><small id="cLbl2">Nr.</small><b id="cNo">SO · 0000</b></div></div>
+            </div>
+            <div class="cface cback">
+              <div class="cstrip"></div>
+              <p class="cmsg" id="cMsg">Willkommen im Soluna Club. Zeig diese Karte beim Bezahlen.</p>
+              <div class="cqr" aria-hidden="true"></div>
+              <small class="cfine">Café &amp; Restaurant · Daimlerstraße 4 · Aschaffenburg</small>
+            </div>
+          </div>
+        </div>
+        <p class="chint">↔ Wischen &nbsp;·&nbsp; Tippen zum Umdrehen</p>
+      </div>
+
+      <div class="cforms reveal">
+        <form class="cform" id="clubForm" data-k="club" novalidate>
+          <ul class="perks">
+            <li><b>01</b><div><h3>Willkommensgeschenk</h3><p>Beim nächsten Besuch wartet eine kleine Aufmerksamkeit auf dich.</p></div></li>
+            <li><b>02</b><div><h3>Geburtstags-Überraschung</h3><p>Zu deinem Geburtstag verwöhnen wir dich.</p></div></li>
+            <li><b>03</b><div><h3>Als Erste wissen</h3><p>Neue Kreationen, Events und Aktionen vor allen anderen.</p></div></li>
+          </ul>
+          <div class="field"><input type="text" id="clName" name="name" placeholder=" " autocomplete="name" required><label for="clName">Name *</label></div>
+          <div class="row2">
+            <div class="field"><input type="email" id="clMail" name="email" placeholder=" " autocomplete="email" required><label for="clMail">E-Mail *</label></div>
+            <div class="field fixed"><input type="date" id="clBday" name="geburtstag"><label for="clBday">Geburtstag (optional)</label></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="clConsent" required><span>Ich möchte Neuigkeiten und Angebote von Soluna per E-Mail erhalten. Abmelden geht jederzeit. Mehr in der <a href="datenschutz.html" style="color:var(--gold)">Datenschutzerklärung</a>.</span></label>
+          <p class="msg" role="alert"></p>
+          <button class="btn fill" type="submit">Karte aktivieren</button>
+        </form>
+
+        <form class="cform" id="giftForm" data-k="gift" hidden novalidate>
+          <p class="cform-lead">Der schönste Gutschein in Aschaffenburg. Wähle einen Betrag, schreib eine Nachricht, und wir bereiten die Karte für dich vor. Bezahlung und Abholung im Café.</p>
+          <div class="amounts" role="radiogroup" aria-label="Betrag">
+            <button type="button" class="chip" role="radio" aria-checked="false" data-v="25">25 €</button><button type="button" class="chip on" role="radio" aria-checked="true" data-v="50">50 €</button><button type="button" class="chip" role="radio" aria-checked="false" data-v="75">75 €</button><button type="button" class="chip" role="radio" aria-checked="false" data-v="100">100 €</button>
+          </div>
+          <div class="row2">
+            <div class="field"><input type="text" id="gTo" name="fuer" placeholder=" " maxlength="22"><label for="gTo">Für (Name auf der Karte)</label></div>
+            <div class="field"><input type="text" id="gFrom" name="von" placeholder=" " autocomplete="name" required><label for="gFrom">Von (dein Name) *</label></div>
+          </div>
+          <div class="field"><textarea id="gMsg" name="nachricht" placeholder=" " rows="2" maxlength="120"></textarea><label for="gMsg">Persönliche Nachricht</label></div>
+          <div class="row2">
+            <div class="field"><input type="email" id="gMail" name="email" placeholder=" " autocomplete="email" required><label for="gMail">E-Mail *</label></div>
+            <div class="field"><input type="tel" id="gTel" name="telefon" placeholder=" " autocomplete="tel"><label for="gTel">Telefon</label></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="gConsent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung gespeichert werden (<a href="datenschutz.html" style="color:var(--gold)">Datenschutz</a>).</span></label>
+          <p class="msg" role="alert"></p>
+          <button class="btn fill" type="submit">Geschenkkarte anfragen</button>
+        </form>
+
+        <div class="cdone" hidden aria-live="polite">
+          <h3 id="cdTitle">Willkommen im Club!</h3>
+          <p id="cdText"></p>
+          <p class="demo" hidden>Vorschau: Es wurde nichts versendet, weil noch kein Empfänger eingerichtet ist.</p>
+          <button class="btn dark" type="button" id="cdAgain" style="cursor:pointer;font-family:inherit">Zurück</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="ev-grid">
+      <div>
+        <div class="label reveal">Events &amp; Bars</div>
+        <h2 class="reveal"><span class="line-mask"><span>Wir kommen</span></span><span class="line-mask"><span><em>zu deinem Fest.</em></span></span></h2>
+        <p class="reveal ev-lead">Verlobung, Hochzeit, Geburtstag oder Firmenfeier: Feiere bei uns im Soluna oder hol dir unsere Bars zu dir. Wisch durch die Pakete und frag direkt an.</p>
+        <p class="reveal ev-ig">Mehr Eindrücke bald auf <b>@events.soluna</b></p>
+      </div>
+      <div class="deck reveal" id="deck" aria-roledescription="Kartenstapel" aria-label="Event-Pakete">
+        <article class="ecard" data-p="Iced Matcha Bar" style="--c1:#3f5a2e;--c2:#9bbf5a"><div class="eicon">🍵</div><small>Bar-Service</small><h3>Iced Matcha Bar</h3><p>Matcha in Schichten, frisch vor euren Gästen gemixt: klassisch, mit Erdbeere oder Mango.</p></article>
+        <article class="ecard" data-p="Iced Coffee Bar" style="--c1:#3a2416;--c2:#b07a4a"><div class="eicon">☕</div><small>Bar-Service</small><h3>Iced Coffee Bar</h3><p>Iced Latte, Cold Brew und Kaffeespezialitäten mit hausgemachten Sirups.</p></article>
+        <article class="ecard" data-p="Cocktail &amp; Refresher Bar" style="--c1:#5a1d2a;--c2:#e48bb2"><div class="eicon">🍸</div><small>Bar-Service</small><h3>Cocktail &amp; Refresher Bar</h3><p>Bunte Refresher, Mocktails und Cocktails. Das Highlight auf jeder Hochzeit.</p></article>
+        <article class="ecard" data-p="Feiern im Soluna" style="--c1:#2a1d15;--c2:#e2b673"><div class="eicon">💍</div><small>Bei uns</small><h3>Feiern im Soluna</h3><p>Verlobungen, Geburtstage und kleinere Feiern unter dem Olivenbaum, mit Serpme, Torte und Drinks.</p></article>
+      </div>
+      <div class="deck-ctrl reveal">
+        <button type="button" class="dbtn" id="deckNext" aria-label="Nächstes Paket">↻ Nächstes</button>
+        <button type="button" class="btn fill" id="deckAsk">Dieses Paket anfragen</button>
+      </div>
+    </div>
+
+    <form class="evform" id="evForm" hidden novalidate>
+      <h3>Anfrage: <span id="evPkg">Iced Matcha Bar</span></h3>
+      <div class="row3">
+        <div class="field fixed"><input type="date" id="evDate" name="datum" required><label for="evDate">Datum *</label></div>
+        <div class="field"><input type="number" id="evGuests" name="gaeste" min="5" max="500" placeholder=" " required><label for="evGuests">Gäste ca. *</label></div>
+        <div class="field fixed"><select id="evWhere" name="ort"><option>Im Soluna</option><option>Bei uns / Location</option><option>Noch offen</option></select><label for="evWhere">Wo?</label></div>
+      </div>
+      <div class="row3">
+        <div class="field"><input type="text" id="evName" name="name" placeholder=" " autocomplete="name" required><label for="evName">Name *</label></div>
+        <div class="field"><input type="tel" id="evTel" name="telefon" placeholder=" " autocomplete="tel" required><label for="evTel">Telefon *</label></div>
+        <div class="field"><input type="email" id="evMail" name="email" placeholder=" " autocomplete="email" required><label for="evMail">E-Mail *</label></div>
+      </div>
+      <div class="field"><textarea id="evNote" name="nachricht" placeholder=" " rows="2"></textarea><label for="evNote">Erzähl uns von deinem Fest</label></div>
+      <label class="consent"><input type="checkbox" id="evConsent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung gespeichert werden (<a href="datenschutz.html" style="color:var(--gold)">Datenschutz</a>).</span></label>
+      <p class="msg" role="alert"></p>
+      <button class="btn fill" type="submit">Unverbindlich anfragen</button>
+      <p class="evdone" hidden aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="fragen">
+  <div class="wrap faq-grid">
+    <div>
+      <div class="label reveal">Gut zu wissen</div>
+      <h2 class="reveal"><span class="line-mask"><span>Eure Fragen,</span></span><span class="line-mask"><span><em>unsere Antworten.</em></span></span></h2>
+      <a class="btn dark reveal ig-btn" href="https://www.instagram.com/soluna.ab/" target="_blank" rel="noopener">Folge @soluna.ab</a>
+    </div>
+    <div class="acc reveal">
+      <details open><summary>Was gibt es bei euch?</summary><p>Eine breite Auswahl an Iced Matchas, Iced Coffees, klassischen Kaffeespezialitäten, Cocktails und Refreshern. Dazu viele Frühstücksoptionen wie Serpme und unseren Frühstücksteller, herzhafte Bowls, Açaí Bowls, Desserts aus der Vitrine und Abendessen.</p></details>
+      <details><summary>Kann man bei euch Verlobungen und Feiern machen?</summary><p>Ja, auf jeden Fall. Verlobungen, Events und kleinere Feiern sind bei uns möglich. Außerdem gibt es unseren Eventservice mit Iced Matcha Bar, Iced Coffee Bar und Cocktail-Bar für Hochzeiten und andere Events.</p></details>
+      <details><summary>Wie groß ist die Serpme?</summary><p>Unsere Serpme Delux ist für 2 Personen gedacht: ein ganzer Tisch voller Schalen, Menemen, Käse, Aufschnitt, Gebäck und Çay.</p></details>
+      <details><summary>Kann ich einen Tisch reservieren?</summary><p>Ja, direkt hier auf der Webseite. Wähle Tag, Uhrzeit und Personen, und wir bestätigen deine Reservierung so schnell wie möglich.</p></details>
+      <details><summary>Gibt es Gutscheine?</summary><p>Ja, mit der Soluna Geschenkkarte. Betrag wählen, Nachricht schreiben, im Café bezahlen und abholen.</p></details>
     </div>
   </div>
 </section>
@@ -903,7 +1182,8 @@ const cakeData = [
   ['Fruchtform', 'Mango-Mousse', 'Luftige Mango-Mousse mit glänzendem Spiegel, geformt wie eine echte Mango.'],
   ['Für Schokofans', 'Schokoladentorte', 'Saftiger Schokoladenboden, dunkle Ganache und Schokoladenspäne.'],
   ['Fruchtig', 'Beeren-Cheesecake', 'Gebackener Cheesecake mit Beerenkompott, Heidelbeeren, Himbeeren und Brombeeren.'],
-  ['Hausgemacht', 'Baklava', 'Hauchdünner Teig, Butter, Sirup und viel gehackte Pistazie.']];
+  ['Hausgemacht', 'Baklava', 'Hauchdünner Teig, Butter, Sirup und viel gehackte Pistazie.'],
+  ['Neu', 'Triple Choc Cookie', 'Frisch gebacken, außen knusprig, innen weich, mit dunkler und weißer Schokolade.']];
 const setCake = i => {
   cakeIdx = (i + cakeData.length) % cakeData.length;
   cakeBtns.forEach((b, k) => b.setAttribute('aria-selected', k === cakeIdx));
@@ -946,6 +1226,152 @@ tourBtn.addEventListener('click', async () => {
 });
 $$('[data-tour]').forEach(b => b.addEventListener('click', () => tourBtn.click()));
 if (location.hash === '#3d') tourBtn.click();
+
+/* ---- Gemeinsamer Versand für alle Formulare (nutzt RES-Einstellungen) ---- */
+const sendForm = async data => {
+  if (RES.endpoint) {
+    const r = await fetch(RES.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(RES.accessKey ? { access_key: RES.accessKey, ...data } : data) });
+    if (!r.ok) throw new Error(r.status); return 'sent';
+  }
+  if (RES.email) {
+    const body = Object.entries(data).filter(([k]) => k !== 'subject').map(([k, v]) => `${k}: ${v}`).join('\n');
+    location.href = `mailto:${RES.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`; return 'sent';
+  }
+  return 'demo';
+};
+const mailOk = v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+const need = (form, checks) => {
+  $$('.field', form).forEach(f => f.classList.remove('err'));
+  const bad = []; for (const [el, ok, txt] of checks) if (!ok(el.type === 'checkbox' ? el.checked : el.value.trim())) { bad.push(txt); el.closest('.field') && el.closest('.field').classList.add('err'); }
+  $('.msg', form).textContent = bad.length ? 'Bitte ergänze noch ' + bad.join(', ') + '.' : ''; return !bad.length;
+};
+
+/* ---- Stulle der Woche: 3D-Coverflow mit Swipe ---- */
+{
+  const flow = $('#flow'), tr = $('#flowTrack'), cards = $$('.fcard', tr), dots = $('.flow-dots', flow);
+  cards.forEach(() => dots.appendChild(document.createElement('i')));
+  const dow = new Date().getDay(); let fi = cards.findIndex(c => +c.dataset.day === dow), tag = 'Heute';
+  if (fi < 0) { fi = 0; tag = 'Morgen'; }
+  const badge = document.createElement('span'); badge.className = 'today'; badge.textContent = tag; cards[fi].appendChild(badge);
+  let off = 0, drag = null;
+  const lay = () => {
+    const w = cards[0].offsetWidth * .62;
+    cards.forEach((c, i) => {
+      const d = i - fi + off, a = Math.abs(d);
+      c.style.transform = `translateX(${d * w}px) translateZ(${-a * 170}px) rotateY(${-Math.sign(d) * Math.min(a, 1) * 44}deg) scale(${1 - Math.min(a, 2) * .05})`;
+      c.style.zIndex = 100 - Math.round(a * 10); c.style.opacity = a > 2.7 ? 0 : 1; c.style.filter = `brightness(${1 - Math.min(a, 2) * .22})`;
+      c.setAttribute('aria-hidden', i !== fi);
+    });
+    $$('i', dots).forEach((d, i) => d.classList.toggle('on', i === fi));
+  };
+  const go = i => { fi = Math.max(0, Math.min(cards.length - 1, i)); off = 0; lay(); };
+  $('.flow-btn.prev', flow).addEventListener('click', () => go(fi - 1));
+  $('.flow-btn.next', flow).addEventListener('click', () => go(fi + 1));
+  flow.tabIndex = 0; flow.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(fi - 1); if (e.key === 'ArrowRight') go(fi + 1); });
+  tr.addEventListener('pointerdown', e => { drag = { x: e.clientX, moved: 0, target: e.target.closest('.fcard') }; tr.setPointerCapture(e.pointerId); tr.classList.add('drag'); });
+  tr.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx)); off = dx / (cards[0].offsetWidth * .62); lay(); });
+  const up = () => { if (!drag) return; tr.classList.remove('drag'); const d = drag; drag = null;
+    if (d.moved < 6 && d.target) return go(cards.indexOf(d.target));
+    go(Math.round(fi - off)); };
+  tr.addEventListener('pointerup', up); tr.addEventListener('pointercancel', up);
+  addEventListener('resize', lay); lay();
+}
+
+/* ---- Soluna Card: 3D-Karte mit Neigen, Umdrehen und Swipe ---- */
+{
+  const c3d = $('#c3d'), flip = $('#cflip'), glare = $('.cglare', c3d);
+  const clubF = $('#clubForm'), giftF = $('#giftForm'), done = $('.cdone');
+  let kind = 'club', flipped = false, rx = 0, ry = 0, amount = 50, drag = null;
+  const memberNo = 'SO · ' + String(Math.floor(1000 + Math.random() * 9000));
+  const put = (extra = 0) => { flip.style.transform = `rotateX(${rx}deg) rotateY(${(flipped ? 180 : 0) + ry + extra}deg)`; };
+  const paint = () => {
+    c3d.classList.toggle('gift', kind === 'gift');
+    $('#cType').textContent = kind === 'gift' ? 'GESCHENK' : 'CLUB';
+    $('#cBig').textContent = kind === 'gift' ? amount + ' €' : 'Mitglied';
+    $('#cLbl1').textContent = kind === 'gift' ? 'Für' : 'Name';
+    $('#cLbl2').textContent = kind === 'gift' ? 'Von' : 'Nr.';
+    $('#cName').textContent = (kind === 'gift' ? $('#gTo').value : $('#clName').value).trim() || (kind === 'gift' ? 'Lieblingsmensch' : 'Dein Name');
+    $('#cNo').textContent = kind === 'gift' ? ($('#gFrom').value.trim() || 'Dir') : memberNo;
+    $('#cMsg').textContent = kind === 'gift' ? ($('#gMsg').value.trim() || 'Für einen Moment Sonne und Mond. Einzulösen im Soluna.') : 'Willkommen im Soluna Club. Zeig diese Karte beim Bezahlen.';
+    $$('.ctabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === kind));
+    if (done.hidden) { clubF.hidden = kind !== 'club'; giftF.hidden = kind !== 'gift'; }
+  };
+  const setKind = (k, dir = 1) => {
+    if (k === kind) return; flip.classList.add('swipe'); put(dir * 90);
+    setTimeout(() => { kind = k; flipped = false; paint(); flip.style.transition = 'none'; put(-dir * 90); void flip.offsetWidth; flip.style.transition = ''; put(); setTimeout(() => flip.classList.remove('swipe'), 460); }, 300);
+  };
+  $$('.ctabs button').forEach(b => b.addEventListener('click', () => setKind(b.dataset.k, b.dataset.k === 'gift' ? -1 : 1)));
+  ['#clName', '#gTo', '#gFrom', '#gMsg'].forEach(s => $(s).addEventListener('input', paint));
+  $('#gMsg').addEventListener('focus', () => { if (!flipped) { flipped = true; put(); } });
+  $('#gTo').addEventListener('focus', () => { if (flipped) { flipped = false; put(); } });
+  $$('.amounts .chip').forEach(b => b.addEventListener('click', () => { $$('.amounts .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); b.classList.add('on'); b.setAttribute('aria-checked', 'true'); amount = +b.dataset.v; paint(); c3d.classList.remove('pop'); void c3d.offsetWidth; }));
+  c3d.addEventListener('pointerdown', e => { drag = { x: e.clientX, moved: 0 }; c3d.setPointerCapture(e.pointerId); });
+  c3d.addEventListener('pointermove', e => {
+    const r = c3d.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    glare.style.setProperty('--gx', x * 100 + '%'); glare.style.setProperty('--gy', y * 100 + '%');
+    if (drag) { const dx = e.clientX - drag.x; drag.moved = Math.max(drag.moved, Math.abs(dx)); ry = Math.max(-70, Math.min(70, dx * .35)); rx = 0; flip.classList.add('swipe'); put(); }
+    else if (!reduce) { rx = (.5 - y) * 16; ry = (x - .5) * 22; put(); }
+  });
+  c3d.addEventListener('pointerleave', () => { if (!drag) { rx = 0; ry = 0; put(); } });
+  const up = e => { if (!drag) return; const d = drag; drag = null; const dx = e.clientX - d.x; rx = 0; ry = 0;
+    if (d.moved < 6) { flipped = !flipped; flip.classList.remove('swipe'); put(); return; }
+    if (Math.abs(dx) > 70) setKind(kind === 'club' ? 'gift' : 'club', dx > 0 ? 1 : -1); else { put(); setTimeout(() => flip.classList.remove('swipe'), 460); } };
+  c3d.addEventListener('pointerup', up); c3d.addEventListener('pointercancel', () => { drag = null; rx = ry = 0; put(); });
+  c3d.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipped = !flipped; put(); } if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') setKind(kind === 'club' ? 'gift' : 'club', e.key === 'ArrowRight' ? 1 : -1); });
+  if (matchMedia('(pointer: coarse)').matches && !reduce) { let t0 = 0; const sway = t => { if (!drag) { rx = Math.sin(t / 1400) * 5; ry = Math.sin(t / 1100) * 9; put(); } requestAnimationFrame(sway); }; requestAnimationFrame(sway); }
+  const finish = (res, title, text) => {
+    clubF.hidden = giftF.hidden = true; done.hidden = false;
+    $('#cdTitle').textContent = title; $('#cdText').textContent = text; $('.demo', done).hidden = res !== 'demo';
+    c3d.classList.remove('pop'); void c3d.offsetWidth; c3d.classList.add('pop'); flipped = false; put();
+  };
+  const submit = async (form, checks, data, title, text) => {
+    if (!need(form, checks)) return;
+    const btn = $('button[type=submit]', form), t = btn.textContent; btn.disabled = true; btn.textContent = 'Wird gesendet …';
+    try { const r = await sendForm(data()); finish(r, title(), text()); }
+    catch (err) { $('.msg', form).textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal.'; }
+    btn.disabled = false; btn.textContent = t;
+  };
+  clubF.addEventListener('submit', e => { e.preventDefault(); submit(clubF,
+    [[$('#clName'), v => v.length > 1, 'deinen Namen'], [$('#clMail'), mailOk, 'eine gültige E-Mail'], [$('#clConsent'), v => v, 'dein Einverständnis']],
+    () => ({ subject: 'Neues Club-Mitglied: ' + $('#clName').value.trim(), Formular: 'Soluna Club', Name: $('#clName').value.trim(), email: $('#clMail').value.trim(), Geburtstag: $('#clBday').value || '–', Mitgliedsnummer: memberNo }),
+    () => 'Willkommen im Club, ' + $('#clName').value.trim().split(' ')[0] + '!',
+    () => `Deine Mitgliedsnummer ist ${memberNo}. Zeig sie beim nächsten Besuch, dann wartet dein Willkommensgeschenk auf dich.`); });
+  giftF.addEventListener('submit', e => { e.preventDefault(); submit(giftF,
+    [[$('#gFrom'), v => v.length > 1, 'deinen Namen'], [$('#gMail'), mailOk, 'eine gültige E-Mail'], [$('#gConsent'), v => v, 'dein Einverständnis']],
+    () => ({ subject: `Geschenkkarte ${amount} € von ${$('#gFrom').value.trim()}`, Formular: 'Geschenkkarte', Betrag: amount + ' €', Fuer: $('#gTo').value.trim() || '–', Von: $('#gFrom').value.trim(), Nachricht: $('#gMsg').value.trim() || '–', email: $('#gMail').value.trim(), Telefon: $('#gTel').value.trim() || '–' }),
+    () => 'Deine Geschenkkarte ist reserviert!',
+    () => `Wir bereiten deine Soluna Geschenkkarte über ${amount} € vor und melden uns, sobald sie abholbereit ist. Bezahlt wird bequem im Café.`); });
+  $('#cdAgain').addEventListener('click', () => { done.hidden = true; clubF.reset(); giftF.reset(); paint(); });
+  paint(); put();
+}
+
+/* ---- Events: Swipe-Kartenstapel ---- */
+{
+  const deck = $('#deck'); let order = $$('.ecard', deck), drag = null, busy = false;
+  const lay = () => order.forEach((c, i) => { c.style.zIndex = 10 - i; c.style.opacity = i > 2 ? 0 : 1; c.style.transform = `translateY(${i * 16}px) scale(${1 - i * .05}) rotate(${i ? (i % 2 ? 2.5 : -2.5) : 0}deg)`; c.setAttribute('aria-hidden', i > 0); });
+  const fly = (dir = -1) => { if (busy) return; busy = true; const top = order[0]; top.classList.remove('drag');
+    top.style.transform = `translateX(${dir * 140}%) rotate(${dir * 22}deg)`; top.style.opacity = 0;
+    setTimeout(() => { order.push(order.shift()); top.style.transition = 'none'; lay(); void top.offsetWidth; top.style.transition = ''; busy = false; }, 450); };
+  deck.addEventListener('pointerdown', e => { const top = order[0]; if (!e.target.closest('.ecard') || busy) return; drag = { x: e.clientX, y: e.clientY }; top.classList.add('drag'); deck.setPointerCapture(e.pointerId); });
+  deck.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; order[0].style.transform = `translate(${dx}px,${dy * .2}px) rotate(${dx * .06}deg)`; drag.dx = dx; });
+  const up = () => { if (!drag) return; const dx = drag.dx || 0; drag = null; if (Math.abs(dx) > 90) fly(Math.sign(dx)); else { order[0].classList.remove('drag'); lay(); } };
+  deck.addEventListener('pointerup', up); deck.addEventListener('pointercancel', up);
+  deck.tabIndex = 0; deck.addEventListener('keydown', e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') fly(e.key === 'ArrowRight' ? 1 : -1); });
+  $('#deckNext').addEventListener('click', () => fly(-1));
+  const ev = $('#evForm');
+  $('#evDate').min = new Date().toISOString().slice(0, 10);
+  $('#deckAsk').addEventListener('click', () => { $('#evPkg').textContent = order[0].dataset.p; ev.hidden = false; $('.evdone', ev).hidden = true; ev.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => $('#evDate').focus({ preventScroll: true }), 600); });
+  ev.addEventListener('submit', async e => { e.preventDefault();
+    if (!need(ev, [[$('#evDate'), v => !!v, 'ein Datum'], [$('#evGuests'), v => +v >= 5, 'die Gästezahl (ab 5)'], [$('#evName'), v => v.length > 1, 'deinen Namen'], [$('#evTel'), v => /[\d\s+()/-]{6,}/.test(v), 'deine Telefonnummer'], [$('#evMail'), mailOk, 'eine gültige E-Mail'], [$('#evConsent'), v => v, 'dein Einverständnis']])) return;
+    const btn = $('button[type=submit]', ev); btn.disabled = true;
+    try {
+      const r = await sendForm({ subject: `Event-Anfrage ${$('#evPkg').textContent}, ${$('#evDate').value}`, Formular: 'Event', Paket: $('#evPkg').textContent, Datum: $('#evDate').value, Gaeste: $('#evGuests').value, Ort: $('#evWhere').value, Name: $('#evName').value.trim(), Telefon: $('#evTel').value.trim(), email: $('#evMail').value.trim(), Nachricht: $('#evNote').value.trim() || '–' });
+      const d = $('.evdone', ev); d.hidden = false; d.textContent = `Danke, ${$('#evName').value.trim().split(' ')[0]}! Wir melden uns mit Ideen und einem Angebot für dein Fest.` + (r === 'demo' ? ' (Vorschau: Es wurde nichts versendet, weil noch kein Empfänger eingerichtet ist.)' : '');
+    } catch (err) { $('.msg', ev).textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal.'; }
+    btn.disabled = false;
+  });
+  lay();
+}
 
 /* ---- Öffnungsstatus ---- */
 if (h >= 22) $('#openNow span').textContent = 'Jetzt geschlossen · Bis morgen!';

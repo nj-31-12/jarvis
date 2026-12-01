@@ -7,8 +7,26 @@ Kein Build nötig: `index.html` und den Ordner `img/` auf einen beliebigen Websp
 - `video/rundgang.mp4` (2 MB, ohne Ton): Film durch das Café. Läuft am Handy als Hintergrund im Startbild und auf allen Geräten im Bogen-Rahmen im Bereich „Ambiente“. Er wird erst geladen, wenn er sichtbar ist. Bei „Datensparen“ oder „reduzierter Bewegung“ startet er nicht automatisch.
 - Innenfotos: `innen-olivenbaum`, `bar`, `soluna-schild`, `bogen-nischen`, `innen-fenster`.
 
+## Inhalte aus Instagram (@soluna.ab)
+Aus der Bildschirmaufnahme übernommen: Stulle der Woche (Mo–Sa), Serpme Delux für 2, Frühstücksteller, Sucuk Toast, Triple Choc Cookies, Vitrine, Q&A-Antworten (Angebot, Verlobungen/Events, Eventservice mit Matcha-, Coffee- und Cocktail-Bar, @events.soluna). Bilder: `img/woche-*`, `serpme-delux`, `fruehstuecksteller`, `triple-choc-cookies`, `vitrine-torten`, `terrasse-abend`.
+Bitte prüfen: Belag der Stullen (aus den Fotos abgelesen) und der Freitag (im Reel nicht zu sehen, als „Überraschung“ gesetzt).
+
+## Extra 2: Soluna Card (Kundengewinnung)
+Bereich `#card`: 3D-Karte zum Neigen, Umdrehen (Tippen) und Wischen zwischen zwei Karten.
+- **Soluna Club:** Gäste melden sich mit Name, E-Mail und optional Geburtstag an und bekommen sofort eine Mitgliedsnummer. Das Café baut damit eine eigene Kundenliste auf (Newsletter, Geburtstagsaktionen, Events). Für E-Mail-Werbung braucht es ein Double-Opt-in, z. B. über Mailchimp oder Brevo.
+- **Geschenkkarte:** Betrag 25–100 €, Empfänger und Nachricht erscheinen live auf der Karte; Anfrage geht ans Café, bezahlt und abgeholt wird vor Ort. Das bringt Umsatz im Voraus und neue Gäste.
+- Vom Café festzulegen: was das Willkommensgeschenk ist und was es zum Geburtstag gibt.
+
+## Events & Bars
+Bereich `#events`: Swipe-Kartenstapel mit vier Paketen (Iced Matcha Bar, Iced Coffee Bar, Cocktail & Refresher Bar, Feiern im Soluna) und Anfrageformular (Datum, Gäste, Ort, Kontakt). Inhalte aus den Instagram-Q&As.
+
+## Fragen & Antworten
+Bereich `#fragen`: Antworten aus den Instagram-Q&As, spart Rückfragen per Telefon und DM.
+
+Alle Formulare (Reservierung, Club, Geschenkkarte, Event) nutzen denselben Empfänger aus `RES` (siehe unten).
+
 ## 3D-Kuchenvitrine
-Bereich `#karte`: sechs drehbare 3D-Kuchen (Pistazien-Cheesecake, Red Velvet, Mango-Mousse, Schokoladentorte, Beeren-Cheesecake, Baklava) auf einem Steinpodest. Mit Ziehen drehen, per Auswahl oder Pfeilen wechseln. Code: `js/cakes.js`. Lädt erst, wenn man in die Nähe scrollt.
+Bereich `#karte`: sieben drehbare 3D-Modelle (Pistazien-Cheesecake, Red Velvet, Mango-Mousse, Schokoladentorte, Beeren-Cheesecake, Baklava, Triple Choc Cookie) auf einem Steinpodest. Mit Ziehen drehen, per Auswahl oder Pfeilen wechseln. Code: `js/cakes.js`. Lädt erst, wenn man in die Nähe scrollt.
 
 ## 3D-Rundgang
 Button „3D-Rundgang starten“ (Bereich `#rundgang`, direkt aufrufbar mit `…/#3d`).
@@ -58,7 +76,7 @@ npm install
 npx playwright install chromium   # einmalig
 npm test
 ```
-Geprüft werden (102 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
+Geprüft werden (117 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
 alle Bilder und Dateien vorhanden, Barrierefreiheit nach WCAG 2.1 AA mit axe im Tag- und Nachtmodus,
 die komplette Reservierung (Pflichtfelder, E-Mail, große Gruppen, vergangene Uhrzeiten, Versand, Serverfehler),
 Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404, SEO-Grundlagen und der 3D-Rundgang (Laden, Stationen, Laufen, Wände, Schließen).

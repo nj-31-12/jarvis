@@ -13,6 +13,7 @@ export const CAKES = [
   { id: 'schoko', name: 'Schokoladentorte', tag: 'Für Schokofans', text: 'Saftiger Schokoladenboden, dunkle Ganache und Schokoladenspäne.' },
   { id: 'beeren', name: 'Beeren-Cheesecake', tag: 'Fruchtig', text: 'Gebackener Cheesecake mit Beerenkompott, Heidelbeeren, Himbeeren und Brombeeren.' },
   { id: 'baklava', name: 'Baklava', tag: 'Hausgemacht', text: 'Hauchdünner Teig, Butter, Sirup und viel gehackte Pistazie.' },
+  { id: 'cookie', name: 'Triple Choc Cookie', tag: 'Neu', text: 'Frisch gebacken, außen knusprig, innen weich, mit dunkler und weißer Schokolade.' },
 ];
 
 let renderer, scene, camera, root, holder, current = -1, raf = 0, visible = false, drag = null, spin = 0, vel = .004, last = 0, switching = null;
@@ -49,6 +50,8 @@ function mats() {
     gold: phys({ color: 0xd8b04a, metalness: .9, roughness: .3 }),
     pastry: phys({ map: speckleTex('#d49a45', ['#a86a26', '#e9bd6e'], 900, 1, 4), roughness: .45, clearcoat: .7, clearcoatRoughness: .3 }),
     pistCrumb: phys({ color: 0x6f8f2e, roughness: .9 }),
+    cookie: phys({ map: speckleTex('#3a2116', ['#2a160d', '#4f2e1e', '#5c3826'], 1400, 1, 4), roughness: .85 }),
+    whiteChoc: phys({ color: 0xf1e4c8, roughness: .45 }), darkChip: phys({ color: 0x1a0d08, roughness: .25, clearcoat: .6 }),
   };
 }
 const mesh = (geo, mat, p, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; p.add(m); return m; };
@@ -130,6 +133,17 @@ function build(id) {
       for (let k = 1; k < 5; k++) { const line = mesh(new THREE.ExtrudeGeometry(s, { depth: .002, bevelEnabled: false }).rotateX(-Math.PI / 2), phys({ color: 0xf1c77a, roughness: .6 }), g, x, k * .01, z); line.scale.setScalar(1.01); line.rotation.y = b.rotation.y; }
       scatter(g, new THREE.DodecahedronGeometry(.005, 0), M.pistCrumb, 70, o => { o.position.set(x + rnd(-.025, .025), .056, z + rnd(-.035, .035)); o.rotation.set(rnd(0, 3), rnd(0, 3), 0); });
     });
+  }
+  else if (id === 'cookie') {
+    const ck = (x, y, z, s, rx, rz, chunks) => {
+      const geo = new THREE.CylinderGeometry(.11, .113, .024, 56, 3); const p = geo.attributes.position;
+      for (let i = 0; i < p.count; i++) { const px = p.getX(i), pz = p.getZ(i), py = p.getY(i), r = Math.hypot(px, pz), a = Math.atan2(pz, px), e = 1 + Math.sin(a * 7 + x * 9) * .035 + Math.sin(a * 13) * .015;
+        p.setXYZ(i, px * e, py > 0 ? py + (1 - r / .113) * .016 + Math.sin(px * 70) * Math.cos(pz * 64) * .004 : py, pz * e); }
+      geo.computeVertexNormals(); const m = mesh(geo, M.cookie, g, x, y, z); m.scale.setScalar(s); m.rotation.set(rx, 0, rz);
+      if (chunks) { scatter(g, new THREE.BoxGeometry(.02, .013, .016), M.whiteChoc, 9, o => { const a = rnd(0, 6.28), rr = rnd(.01, .085) * s; o.position.set(x + Math.cos(a) * rr, y + .018 * s + (1 - rr / (.113 * s)) * .012, z + Math.sin(a) * rr); o.rotation.set(rnd(-.4, .4), rnd(0, 3), rnd(-.4, .4)); });
+        scatter(g, new THREE.DodecahedronGeometry(.008, 0), M.darkChip, 14, o => { const a = rnd(0, 6.28), rr = rnd(.01, .09) * s; o.position.set(x + Math.cos(a) * rr, y + .017 * s + (1 - rr / (.113 * s)) * .012, z + Math.sin(a) * rr); o.scale.setScalar(rnd(.7, 1.3)); }); }
+    };
+    ck(-.03, .014, .02, 1.15, 0, 0, false); ck(.0, .044, 0, 1.1, 0, 0, true); ck(.22, .06, -.08, 1, .1, -.55, false);
   }
   g.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;
