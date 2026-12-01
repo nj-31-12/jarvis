@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.soluna-aschaffenburg.de/sitemap.xml

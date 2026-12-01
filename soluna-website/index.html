@@ -2,16 +2,27 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soluna – Café & Restaurant Aschaffenburg</title>
-<meta name="description" content="Soluna Café & Restaurant in Aschaffenburg: türkisches Frühstück, hausgemachte Patisserie, Matcha-Kreationen und warme Küche. Daimlerstraße 4, 63741 Aschaffenburg.">
+<meta name="description" content="Soluna Café &amp; Restaurant in Aschaffenburg: türkisches Frühstück, Patisserie, Matcha und warme Küche. Jetzt online einen Tisch reservieren.">
 <meta property="og:title" content="Soluna – Café & Restaurant">
 <meta property="og:description" content="Von Sonnenaufgang bis Mondschein. Frühstück, Patisserie & Matcha in Aschaffenburg.">
-<meta property="og:image" content="img/logo-wand.jpg">
+<meta property="og:image" content="https://www.soluna-aschaffenburg.de/img/logo-wand.jpg">
 <meta name="theme-color" content="#2a1d15">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="canonical" href="https://www.soluna-aschaffenburg.de/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/logo-wand-720.webp" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/logo-wand.webp" media="(min-width: 761px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Soluna – Café & Restaurant",
  "address":{"@type":"PostalAddress","streetAddress":"Daimlerstraße 4","postalCode":"63741","addressLocality":"Aschaffenburg","addressCountry":"DE"},
@@ -19,8 +30,11 @@
  "hasMap":"https://maps.app.goo.gl/gokPSnHZR5LH18uC6"}
 </script>
 <style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;font-display:swap;src:url(fonts/cormorant-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/jost.woff2) format("woff2")}
 :root{
-  --bg:#f5ede3; --bg2:#ebdfd0; --ink:#2a1d15; --ink-soft:#6b5444; --gold:#b9853f; --gold-2:#e2b673;
+  --bg:#f5ede3; --bg2:#ebdfd0; --ink:#2a1d15; --ink-soft:#6b5444; --gold:#86591f; --gold-2:#e2b673;
   --card:#fffaf4; --line:rgba(42,29,21,.14); --glow:rgba(226,182,115,.55);
   --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
@@ -35,6 +49,23 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 img{display:block;max-width:100%}
 a{color:inherit}
 ::selection{background:var(--gold);color:#fff}
+
+/* ---------- Zugänglichkeit ---------- */
+.skip{position:fixed;left:1rem;top:-4rem;z-index:200;background:var(--ink);color:var(--bg);padding:.8rem 1.2rem;border-radius:8px;text-decoration:none;transition:top .3s}
+.skip:focus{top:1rem}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.mcard:focus-visible,.htrack figure:focus-visible{outline-offset:4px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Ohne JavaScript: alles sofort sichtbar */
+html:not(.js) #loader,html:not(.js) .cursor,html:not(.js) .cursor-dot{display:none}
+html:not(.js) .reveal,html:not(.js) .hero h1 span,html:not(.js) .hero .sub,html:not(.js) .hero .meta,html:not(.js) .hero .ctas{opacity:1;transform:none}
+html:not(.js) .line-mask>span{transform:none}
+html:not(.js) .stack .a,html:not(.js) .stack .b{clip-path:none}
+html:not(.js) .stack img{transform:none}
+html:not(.js) .scrub .w{opacity:1}
+html:not(.js) .hgal{height:auto}html:not(.js) .hgal .sticky{position:relative;height:auto;padding:4rem 0}html:not(.js) .htrack{overflow-x:auto}
+html:not(.js) .tabs,html:not(.js) #resForm{display:none}
+.nojs-res{display:none}html:not(.js) .nojs-res{display:block;padding:3rem}
 
 /* ---------- Preloader ---------- */
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
@@ -91,6 +122,8 @@ body.menu-open .burger span:last-child{top:16px;transform:rotate(-45deg)}
 @media (max-width:860px){
   nav{position:fixed;inset:0;background:#1c130d;color:#f3e6d6;display:grid;place-items:center;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .8s var(--ease)}
   body.menu-open nav{clip-path:circle(150% at calc(100% - 40px) 34px)}
+  nav{visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
+  body.menu-open nav{visibility:visible;transition:clip-path .8s var(--ease)}
   nav ul{flex-direction:column;text-align:center;gap:1.6rem}
   nav a{font-family:var(--serif);font-size:2.4rem;letter-spacing:.06em;text-transform:none}
   .burger{display:block;z-index:2}
@@ -99,7 +132,7 @@ body.menu-open .burger span:last-child{top:16px;transform:rotate(-45deg)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;color:#f6ebdd;isolation:isolate}
-.hero .bg{position:absolute;inset:-6%;background:url(img/logo-wand.jpg) center 40%/cover;z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
+.hero .bg{position:absolute;inset:-6%;background:url(img/logo-wand.jpg) center 40%/cover;background-image:image-set(url(img/logo-wand.webp) type("image/webp"),url(img/logo-wand.jpg) type("image/jpeg"));z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
 body.loaded .hero .bg{transform:scale(1.06)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,rgba(226,182,115,.18),transparent 60%),linear-gradient(180deg,rgba(23,16,12,.55),rgba(23,16,12,.15) 40%,rgba(23,16,12,.85))}
 #dust{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
@@ -149,7 +182,8 @@ h2 em{color:var(--gold)}
 .about{padding:clamp(6rem,14vw,11rem) 0;overflow-x:clip}
 .about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .scrub{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.3;margin-top:2rem}
-.scrub .w{opacity:.14;transition:opacity .3s}
+.scrub .w{opacity:.42;transition:opacity .4s,color .4s}
+.scrub .w.on{color:var(--ink)}
 .scrub .w.on{opacity:1}
 .about p.small{margin-top:2rem;color:var(--ink-soft);max-width:46ch}
 .stack{position:relative;aspect-ratio:4/5}
@@ -178,7 +212,7 @@ h2 em{color:var(--gold)}
 .panel ul{list-style:none;display:grid;gap:.5rem;margin-top:.4rem}
 .panel li{display:flex;gap:.8rem;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:.45rem}
 .panel li::before{content:"✦";color:var(--gold);font-size:.7rem}
-@media (max-width:860px){.panel .card{grid-template-columns:1fr;grid-template-rows:46% 54%;height:82svh}.panel .num{top:auto;bottom:1rem}}
+@media (max-width:860px){.panel .card{grid-template-columns:1fr;grid-template-rows:44% 56%;height:82svh}.panel .num{top:auto;bottom:1rem;font-size:4rem}.panel .txt{gap:.7rem;padding:1.4rem 1.3rem;justify-content:flex-start}.panel ul{display:none}.panel p{font-size:.92rem}}
 
 /* ---------- Menu cards ---------- */
 .menu{padding:clamp(5rem,10vw,8rem) 0;background:var(--bg2);transition:background .9s}
@@ -198,7 +232,7 @@ h2 em{color:var(--gold)}
 .mcard:hover .shine{opacity:1}
 .mcard .info{padding:1.2rem 1.3rem 1.4rem;transform:translateZ(30px)}
 .mcard .tag{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
-.mcard h4{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;margin:.3rem 0}
+.mcard h3{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;margin:.3rem 0}
 .mcard p{font-size:.9rem;color:var(--ink-soft)}
 .mcard.pop{animation:pop .7s var(--ease) both}
 @media (max-width:600px){.tabs button{padding:.6rem .85rem;font-size:.66rem;letter-spacing:.12em}}
@@ -226,6 +260,7 @@ h2 em{color:var(--gold)}
 .fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;color:var(--gold)}
 .fact span{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft)}
 @media (max-width:760px){.facts .row{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}}
+@media (max-width:400px){.fact{padding:1.4rem .3rem}.fact b{font-size:2.1rem}.fact span{letter-spacing:.12em}}
 
 /* ---------- Visit ---------- */
 .visit{padding:0 0 clamp(5rem,10vw,8rem)}
@@ -242,7 +277,7 @@ h2 em{color:var(--gold)}
 @keyframes ping{70%{box-shadow:0 0 0 10px rgba(123,199,123,0)}100%{box-shadow:0 0 0 0 rgba(123,199,123,0)}}
 .visit .map{position:relative;min-height:340px}
 .visit iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.35) saturate(.85) contrast(.95)}
-.visit .map-consent{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;background:linear-gradient(rgba(28,19,13,.55),rgba(28,19,13,.8)),url(img/fruehstueck-tuerkisch.jpg) center/cover}
+.visit .map-consent{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;background:linear-gradient(rgba(28,19,13,.55),rgba(28,19,13,.8)),url(img/fruehstueck-tuerkisch-720.webp) center/cover}
 .visit .map-consent p{font-size:.85rem;opacity:.85;max-width:36ch;margin:1rem auto}
 @media (max-width:860px){.visit .box{grid-template-columns:1fr}}
 
@@ -323,6 +358,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
 </style>
 </head>
 <body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
 
 <div id="loader" aria-hidden="true">
   <div class="half top"></div><div class="half bot"></div>
@@ -355,8 +391,8 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </ul></nav>
   <div class="head-r">
     <a class="btn fill res-btn magnetic" href="#reservieren">Reservieren</a>
-    <button class="toggle" id="toggle" aria-label="Tag- und Nachtmodus wechseln" title="Sol / Luna"><i></i></button>
-    <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span></button>
+    <button class="toggle" id="toggle" aria-label="Nachtmodus" aria-pressed="false" title="Sol / Luna"><i></i></button>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
   </div>
 </header>
 
@@ -379,6 +415,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   <a class="scroll-cue" href="#geschichte" style="color:inherit;text-decoration:none">Scroll<i></i></a>
 </section>
 
+<div id="inhalt" tabindex="-1"></div>
 <div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
 
 <section class="about" id="geschichte">
@@ -389,8 +426,8 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <p class="small reveal">Helle Räume, viel Grün, eine Terrasse für die warmen Tage und eine Vitrine, an der man nicht vorbeikommt. Barrierefrei zugänglich, mitten in Aschaffenburg.</p>
     </div>
     <div class="stack" data-io>
-      <figure class="a"><img src="img/vitrine.jpg" alt="Kuchenvitrine mit Torten und Mousse-Törtchen" loading="lazy"></figure>
-      <figure class="b"><img src="img/matcha-latte.jpg" alt="Matcha Latte im hellen Gastraum" loading="lazy"></figure>
+      <figure class="a"><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 760px) 92vw, 50vw" width="738" height="925" decoding="async" alt="Kuchenvitrine mit Torten und Mousse-Törtchen" loading="lazy"></figure>
+      <figure class="b"><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Matcha Latte im hellen Gastraum" loading="lazy"></figure>
       <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="63" stroke-width="1"/><defs><path id="circ" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Sol · Luna · Café · Restaurant · </textPath></text><text x="65" y="74" text-anchor="middle" style="font-family:var(--serif);font-size:26px;letter-spacing:0;fill:var(--gold)">✦</text></svg>
     </div>
   </div>
@@ -403,7 +440,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div>
 
   <div class="panel"><div class="card">
-    <div class="media"><img src="img/fruehstueck-tuerkisch.jpg" alt="Türkisches Frühstück mit Menemen, Käse, Oliven und Simit" loading="lazy"></div>
+    <div class="media"><img src="img/fruehstueck-tuerkisch.jpg" srcset="img/fruehstueck-tuerkisch-720.webp 720w, img/fruehstueck-tuerkisch.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Türkisches Frühstück mit Menemen, Käse, Oliven und Simit" loading="lazy"></div>
     <div class="txt"><span class="num">01</span>
       <div class="label">Morgens</div>
       <h3>Frühstück, das den Tisch füllt</h3>
@@ -413,7 +450,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div></div>
 
   <div class="panel"><div class="card">
-    <div class="media"><img src="img/pistazien-cheesecake.jpg" alt="Pistazien-Cheesecake mit Schokoladensauce" loading="lazy"></div>
+    <div class="media"><img src="img/pistazien-cheesecake.jpg" srcset="img/pistazien-cheesecake-720.webp 720w, img/pistazien-cheesecake.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Pistazien-Cheesecake mit Schokoladensauce" loading="lazy"></div>
     <div class="txt"><span class="num">02</span>
       <div class="label">Nachmittags</div>
       <h3>Patisserie aus der Vitrine</h3>
@@ -423,7 +460,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div></div>
 
   <div class="panel"><div class="card">
-    <div class="media"><img src="img/matcha-duo.jpg" alt="Iced Matcha Latte und Erdbeer-Matcha" loading="lazy"></div>
+    <div class="media"><img src="img/matcha-duo.jpg" srcset="img/matcha-duo-720.webp 720w, img/matcha-duo.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1115" decoding="async" alt="Iced Matcha Latte und Erdbeer-Matcha" loading="lazy"></div>
     <div class="txt"><span class="num">03</span>
       <div class="label">Immer</div>
       <h3>Matcha in Schichten</h3>
@@ -450,14 +487,14 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       </div>
     </div>
     <div class="cards" id="cards">
-      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-tuerkisch.jpg" alt="Türkisches Frühstück" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h4>Türkisches Frühstück</h4><p>Menemen in der Kupferpfanne, Käse, Oliven, Sucuk, Honig, Kaymak und Çay.</p></div></article>
-      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-lachs.jpg" alt="Lachs-Frühstücksteller" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h4>Lachs-Teller</h4><p>Räucherlachs, Ei, Feta, Oliven, Honig und Frischkäse, dazu Brot aus dem Korb.</p></div></article>
-      <article class="mcard" data-c="su"><div class="ph"><img src="img/pistazien-cheesecake.jpg" alt="Pistazien-Cheesecake" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Pistazien-Cheesecake</h4><p>Cremig, mit gemahlener Pistazie on top und Schokoladensauce.</p></div></article>
-      <article class="mcard" data-c="su"><div class="ph"><img src="img/kuchen-tisch.jpg" alt="Red Velvet, Pistazien-Cheesecake und Mango-Mousse" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Red Velvet &amp; Mousse</h4><p>Schichttorte mit Erdbeeren und das glänzende Mango-Törtchen.</p></div></article>
-      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-duo.jpg" alt="Erdbeer-Matcha und Iced Matcha" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h4>Strawberry Matcha</h4><p>Erdbeerpüree, Milch und Matcha in drei Schichten auf Eis.</p></div></article>
-      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-latte.jpg" alt="Warmer Matcha Latte" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h4>Matcha Latte</h4><p>Warm und cremig, mit Matcha-Staub auf dem Milchschaum.</p></div></article>
-      <article class="mcard" data-c="ku"><div class="ph"><img src="img/salat.jpg" alt="Salat mit Hähnchen, Croutons und Dressing" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Küche</div><h4>Hähnchen-Salat</h4><p>Knackiger Salat, Hähnchenstreifen, Croutons, Tomate und hausgemachtes Dressing.</p></div></article>
-      <article class="mcard" data-c="su"><div class="ph"><img src="img/vitrine.jpg" alt="Kuchenvitrine" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Die Vitrine</h4><p>Torten, Törtchen und Baklava. Jeden Tag ein bisschen anders.</p></div></article>
+      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-tuerkisch.jpg" srcset="img/fruehstueck-tuerkisch-720.webp 720w, img/fruehstueck-tuerkisch.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Türkisches Frühstück" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h3>Türkisches Frühstück</h3><p>Menemen in der Kupferpfanne, Käse, Oliven, Sucuk, Honig, Kaymak und Çay.</p></div></article>
+      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-lachs.jpg" srcset="img/fruehstueck-lachs-720.webp 720w, img/fruehstueck-lachs.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Lachs-Frühstücksteller" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h3>Lachs-Teller</h3><p>Räucherlachs, Ei, Feta, Oliven, Honig und Frischkäse, dazu Brot aus dem Korb.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/pistazien-cheesecake.jpg" srcset="img/pistazien-cheesecake-720.webp 720w, img/pistazien-cheesecake.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Pistazien-Cheesecake" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h3>Pistazien-Cheesecake</h3><p>Cremig, mit gemahlener Pistazie on top und Schokoladensauce.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/kuchen-tisch.jpg" srcset="img/kuchen-tisch-720.webp 720w, img/kuchen-tisch.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Red Velvet, Pistazien-Cheesecake und Mango-Mousse" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h3>Red Velvet &amp; Mousse</h3><p>Schichttorte mit Erdbeeren und das glänzende Mango-Törtchen.</p></div></article>
+      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-duo.jpg" srcset="img/matcha-duo-720.webp 720w, img/matcha-duo.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1115" decoding="async" alt="Erdbeer-Matcha und Iced Matcha" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h3>Strawberry Matcha</h3><p>Erdbeerpüree, Milch und Matcha in drei Schichten auf Eis.</p></div></article>
+      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Warmer Matcha Latte" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h3>Matcha Latte</h3><p>Warm und cremig, mit Matcha-Staub auf dem Milchschaum.</p></div></article>
+      <article class="mcard" data-c="ku"><div class="ph"><img src="img/salat.jpg" srcset="img/salat-720.webp 720w, img/salat.webp 1316w" sizes="(max-width: 600px) 92vw, 300px" width="1316" height="1642" decoding="async" alt="Salat mit Hähnchen, Croutons und Dressing" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Küche</div><h3>Hähnchen-Salat</h3><p>Knackiger Salat, Hähnchenstreifen, Croutons, Tomate und hausgemachtes Dressing.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 600px) 92vw, 300px" width="738" height="925" decoding="async" alt="Kuchenvitrine" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h3>Die Vitrine</h3><p>Torten, Törtchen und Baklava. Jeden Tag ein bisschen anders.</p></div></article>
     </div>
   </div>
 </section>
@@ -469,16 +506,16 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <div class="count" id="hcount">01 / 08</div>
     </div>
     <div class="htrack" id="htrack">
-      <figure><img src="img/kuchen-tisch.jpg" alt="Kuchen und Matcha am Tisch" loading="lazy"><figcaption>Kaffeeklatsch</figcaption></figure>
-      <figure><img src="img/fruehstueck-tuerkisch.jpg" alt="Frühstück auf der Terrasse" loading="lazy"><figcaption>Terrasse</figcaption></figure>
+      <figure><img src="img/kuchen-tisch.jpg" srcset="img/kuchen-tisch-720.webp 720w, img/kuchen-tisch.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Kuchen und Matcha am Tisch" loading="lazy"><figcaption>Kaffeeklatsch</figcaption></figure>
+      <figure><img src="img/fruehstueck-tuerkisch.jpg" srcset="img/fruehstueck-tuerkisch-720.webp 720w, img/fruehstueck-tuerkisch.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Frühstück auf der Terrasse" loading="lazy"><figcaption>Terrasse</figcaption></figure>
       <div class="bigword">sol</div>
-      <figure><img src="img/matcha-latte.jpg" alt="Gastraum mit Matcha" loading="lazy"><figcaption>Der Gastraum</figcaption></figure>
-      <figure><img src="img/vitrine.jpg" alt="Kuchenvitrine" loading="lazy"><figcaption>Die Vitrine</figcaption></figure>
-      <figure><img src="img/fruehstueck-lachs.jpg" alt="Lachs-Frühstück" loading="lazy"><figcaption>Lachs-Teller</figcaption></figure>
+      <figure><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Gastraum mit Matcha" loading="lazy"><figcaption>Der Gastraum</figcaption></figure>
+      <figure><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 760px) 80vw, 48vh" width="738" height="925" decoding="async" alt="Kuchenvitrine" loading="lazy"><figcaption>Die Vitrine</figcaption></figure>
+      <figure><img src="img/fruehstueck-lachs.jpg" srcset="img/fruehstueck-lachs-720.webp 720w, img/fruehstueck-lachs.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Lachs-Frühstück" loading="lazy"><figcaption>Lachs-Teller</figcaption></figure>
       <div class="bigword">luna</div>
-      <figure><img src="img/salat.jpg" alt="Salat" loading="lazy"><figcaption>Frisch gemacht</figcaption></figure>
-      <figure><img src="img/matcha-duo.jpg" alt="Matcha-Drinks" loading="lazy"><figcaption>Matcha-Duo</figcaption></figure>
-      <figure><img src="img/logo-wand.jpg" alt="Soluna Logo an der Wand" loading="lazy"><figcaption>Soluna</figcaption></figure>
+      <figure><img src="img/salat.jpg" srcset="img/salat-720.webp 720w, img/salat.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Salat" loading="lazy"><figcaption>Frisch gemacht</figcaption></figure>
+      <figure><img src="img/matcha-duo.jpg" srcset="img/matcha-duo-720.webp 720w, img/matcha-duo.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1115" decoding="async" alt="Matcha-Drinks" loading="lazy"><figcaption>Matcha-Duo</figcaption></figure>
+      <figure><img src="img/logo-wand.jpg" srcset="img/logo-wand-720.webp 720w, img/logo-wand.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Soluna Logo an der Wand" loading="lazy"><figcaption>Soluna</figcaption></figure>
     </div>
     <div class="hbar"><i id="hbar"></i></div>
   </div>
@@ -501,12 +538,13 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   <div class="wrap">
     <div class="box reveal" id="resBox">
       <div class="side">
-        <img src="img/kuchen-tisch.jpg" alt="Gedeckter Tisch mit Kuchen und Matcha" loading="lazy">
+        <img src="img/kuchen-tisch.jpg" srcset="img/kuchen-tisch-720.webp 720w, img/kuchen-tisch.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Gedeckter Tisch mit Kuchen und Matcha" loading="lazy">
         <div class="label" style="color:#e2b673">Reservierung</div>
         <h2>Dein Tisch <em>wartet.</em></h2>
         <p>Wähle Tag, Uhrzeit und Personen. Wir bestätigen deine Reservierung so schnell wie möglich per E-Mail oder Telefon.</p>
       </div>
 
+      <div class="nojs-res"><p>Bitte aktiviere JavaScript, um online zu reservieren, oder ruf uns einfach an.</p></div>
       <form id="resForm" novalidate>
         <fieldset class="fs">
           <legend><b>1</b>Wann?</legend>
@@ -522,17 +560,17 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
           <div class="row2" style="align-items:center">
             <div class="stepper"><button type="button" id="pMinus" aria-label="Eine Person weniger">−</button><output id="pCount" aria-live="polite">2</output><button type="button" id="pPlus" aria-label="Eine Person mehr">+</button><span class="hint">Personen</span></div>
             <div class="chips" id="area" role="radiogroup" aria-label="Bereich">
-              <button type="button" class="chip on" data-v="Egal">Egal</button>
-              <button type="button" class="chip" data-v="Innen">Innen</button>
-              <button type="button" class="chip" data-v="Terrasse">Terrasse ☀</button>
+              <button type="button" class="chip on" role="radio" aria-checked="true" data-v="Egal">Egal</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="Innen">Innen</button>
+              <button type="button" class="chip" role="radio" aria-checked="false" data-v="Terrasse">Terrasse ☀</button>
             </div>
           </div>
           <p class="hint" id="bigGroup" hidden>Ab 13 Personen planen wir gern persönlich mit dir: <a href="#besuch">ruf uns einfach an</a>.</p>
           <div class="chips" id="occasion" aria-label="Anlass (optional)">
-            <button type="button" class="chip" data-v="Frühstück">Frühstück</button>
-            <button type="button" class="chip" data-v="Geburtstag">Geburtstag 🎂</button>
-            <button type="button" class="chip" data-v="Date">Date</button>
-            <button type="button" class="chip" data-v="Geschäftlich">Geschäftlich</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Frühstück">Frühstück</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Geburtstag">Geburtstag 🎂</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Date">Date</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="Geschäftlich">Geschäftlich</button>
           </div>
         </fieldset>
 
@@ -545,7 +583,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
           </div>
           <div class="field"><textarea id="rNote" name="nachricht" placeholder=" " rows="2"></textarea><label for="rNote">Wünsche, Allergien, Kinderstuhl …</label></div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label class="consent"><input type="checkbox" id="rConsent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung gespeichert werden. Mehr in der <a href="#datenschutz" style="color:var(--gold)">Datenschutzerklärung</a>.</span></label>
+          <label class="consent"><input type="checkbox" id="rConsent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung gespeichert werden. Mehr in der <a href="datenschutz.html" style="color:var(--gold)">Datenschutzerklärung</a>.</span></label>
         </fieldset>
 
         <p class="res-summary" id="resSum" aria-live="polite"></p>
@@ -601,12 +639,12 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     <div class="foot-big">SOLUNA</div>
     <div class="foot-row">
       <span>© <span id="yr"></span> Soluna – Café &amp; Restaurant · Daimlerstraße 4, 63741 Aschaffenburg</span>
-      <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#start">Nach oben ↑</a></span>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#start">Nach oben ↑</a></span>
     </div>
   </div>
 </footer>
 
-<div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><button aria-label="Schließen">✕</button><img alt=""></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><button aria-label="Schließen">✕</button><img alt="" hidden></div>
 
 <script>
 (() => {
@@ -618,8 +656,9 @@ const root = document.documentElement;
 let saved = null; try { saved = localStorage.getItem('soluna-theme'); } catch (e) {}
 const h = new Date().getHours();
 if (saved ? saved === 'night' : (h >= 18 || h < 6)) root.classList.add('night');
-$('#toggle').addEventListener('click', () => {
-  root.classList.toggle('night');
+const tg = $('#toggle'); tg.setAttribute('aria-pressed', root.classList.contains('night'));
+tg.addEventListener('click', () => {
+  tg.setAttribute('aria-pressed', root.classList.toggle('night'));
   try { localStorage.setItem('soluna-theme', root.classList.contains('night') ? 'night' : 'day'); } catch (e) {}
 });
 
@@ -736,14 +775,22 @@ $$('button', tabs).forEach(b => b.addEventListener('click', () => {
 
 /* ---- Lightbox ---- */
 const lb = $('#lb'), lbi = $('img', lb);
-$$('.mcard img, .htrack img, .stack img').forEach(img => img.closest('.mcard, figure').addEventListener('click', () => { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('on'); }));
-const closeLb = () => lb.classList.remove('on');
+let lbFrom = null;
+const openLb = (img, from) => { lbi.src = img.currentSrc || img.src; lbi.alt = img.alt; lbi.hidden = false; lb.classList.add('on'); lbFrom = from; $('button', lb).focus(); };
+$$('.mcard img, .htrack img, .stack img').forEach(img => {
+  const host = img.closest('.mcard, figure');
+  host.tabIndex = 0; host.setAttribute('role', 'button'); host.setAttribute('aria-haspopup', 'dialog');
+  host.addEventListener('click', () => openLb(img, host));
+  host.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img, host); } });
+});
+const closeLb = () => { if (!lb.classList.contains('on')) return; lb.classList.remove('on'); lbFrom && lbFrom.focus(); };
 lb.addEventListener('click', e => { if (e.target !== lbi) closeLb(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); document.body.classList.remove('menu-open'); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); setMenu(false); } });
 
 /* ---- Mobile Menü ---- */
-$('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
-$$('#nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+const setMenu = v => { document.body.classList.toggle('menu-open', v); $('#burger').setAttribute('aria-expanded', v); };
+$('#burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+$$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
 /* ---- Karte erst nach Klick (DSGVO) ---- */
 $('#loadMap').addEventListener('click', () => {
@@ -757,6 +804,7 @@ $('#loadMap').addEventListener('click', () => {
    email:    Fallback, öffnet das E-Mail-Programm des Gastes mit fertigem Text
    Zeiten:   erste/letzte Reservierungszeit, Takt in Minuten, Ruhetage (0 = Sonntag)            */
 const RES = { endpoint: '', accessKey: '', email: '', first: '09:00', last: '21:00', step: 30, closedDays: [], maxPersons: 12 };
+if (window.__RES_TEST__) window.__setResEndpoint = u => { RES.endpoint = u; };
 
 const rf = $('#resForm'), rDate = $('#rDate'), slotsBox = $('#slots'), pc = $('#pCount');
 const state = { time: '', persons: 2, area: 'Egal', occasion: [] };
@@ -780,10 +828,10 @@ const renderSlots = () => {
   for (let m = toMin(RES.first); m <= toMin(RES.last); m += RES.step) {
     if (isToday && m < nowM + 60) continue;
     const t = `${pad(m / 60 | 0)}:${pad(m % 60)}`, b = document.createElement('button');
-    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('role', 'radio');
+    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
     b.style.animation = `pop .5s var(--ease) ${k++ * .025}s both`;
-    if (t === state.time && !b.disabled) b.classList.add('on');
-    b.onclick = () => { $$('.chip', slotsBox).forEach(x => x.classList.remove('on')); b.classList.add('on'); state.time = t; update(); };
+    if (t === state.time) { b.classList.add('on'); b.setAttribute('aria-checked', 'true'); }
+    b.onclick = () => { $$('.chip', slotsBox).forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); b.classList.add('on'); b.setAttribute('aria-checked', 'true'); state.time = t; update(); };
     slotsBox.appendChild(b);
   }
   if (!k) slotsBox.innerHTML = '<p class="hint">Für heute sind keine Zeiten mehr frei. Wähle gern einen anderen Tag.</p>';
@@ -795,8 +843,8 @@ rDate.addEventListener('change', renderSlots);
 const setP = v => { state.persons = Math.max(1, Math.min(RES.maxPersons + 1, v)); pc.textContent = state.persons > RES.maxPersons ? RES.maxPersons + '+' : state.persons; pc.classList.remove('bump'); void pc.offsetWidth; pc.classList.add('bump'); $('#bigGroup').hidden = state.persons <= RES.maxPersons; update(); };
 $('#pMinus').onclick = () => setP(state.persons - 1);
 $('#pPlus').onclick = () => setP(state.persons + 1);
-$$('#area .chip').forEach(b => b.onclick = () => { $$('#area .chip').forEach(x => x.classList.remove('on')); b.classList.add('on'); state.area = b.dataset.v; update(); });
-$$('#occasion .chip').forEach(b => b.onclick = () => { b.classList.toggle('on'); state.occasion = $$('#occasion .chip.on').map(x => x.dataset.v); });
+$$('#area .chip').forEach(b => b.onclick = () => { $$('#area .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-checked', 'false'); }); b.classList.add('on'); b.setAttribute('aria-checked', 'true'); state.area = b.dataset.v; update(); });
+$$('#occasion .chip').forEach(b => b.onclick = () => { b.setAttribute('aria-pressed', b.classList.toggle('on')); state.occasion = $$('#occasion .chip.on').map(x => x.dataset.v); });
 
 const fmtDate = v => new Date(v + 'T00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
 function update() {
@@ -847,7 +895,7 @@ rf.addEventListener('submit', async e => {
   $('#resBox').classList.add('done');
   $('#resBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 });
-$('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => x.classList.remove('on')); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
+$('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
 
 /* ---- Öffnungsstatus ---- */
 if (h >= 22) $('#openNow span').textContent = 'Jetzt geschlossen · Bis morgen!';
