@@ -246,6 +246,64 @@ h2 em{color:var(--gold)}
 .visit .map-consent p{font-size:.85rem;opacity:.85;max-width:36ch;margin:1rem auto}
 @media (max-width:860px){.visit .box{grid-template-columns:1fr}}
 
+/* ---------- Reservierung ---------- */
+.nav-cta{display:none}
+.res-btn{padding:.65rem 1.2rem;font-size:.68rem}
+@media (max-width:860px){.res-btn{display:none}.nav-cta{display:block}}
+.res{padding:clamp(5rem,10vw,8rem) 0}
+.res .box{display:grid;grid-template-columns:.85fr 1.15fr;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.4)}
+.res .side{position:relative;min-height:320px;overflow:hidden;color:#f6ebdd;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.6rem,4vw,3rem)}
+.res .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.12);transition:transform 2s var(--ease)}
+.res .box.in .side img{transform:scale(1)}
+.res .side::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(23,16,12,.1),rgba(23,16,12,.85))}
+.res .side{isolation:isolate}
+.res .side h2{color:#f6ebdd}
+.res .side p{opacity:.85;margin-top:1rem;max-width:34ch}
+.res form{padding:clamp(1.6rem,4vw,3.2rem);display:grid;gap:1.6rem}
+.fs{border:0;display:grid;gap:.8rem}
+.fs legend{font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.8rem;display:flex;gap:.6rem;align-items:center}
+.fs legend b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--gold);font-weight:500;letter-spacing:0;font-size:.7rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.field{position:relative}
+.field input,.field textarea,.field select{width:100%;font:inherit;font-weight:400;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:1.35rem 0 .55rem;outline:none;border-radius:0;transition:border-color .4s;color-scheme:light}
+html.night .field input,html.night .field textarea{color-scheme:dark}
+.field textarea{resize:vertical;min-height:70px}
+.field label{position:absolute;left:0;top:1.2rem;font-size:.95rem;color:var(--ink-soft);pointer-events:none;transition:transform .35s var(--ease),font-size .35s,color .35s;transform-origin:0 0}
+.field input:focus~label,.field input:not(:placeholder-shown)~label,.field textarea:focus~label,.field textarea:not(:placeholder-shown)~label,.field.fixed label{transform:translateY(-1.15rem);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.field::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.field:focus-within::after{transform:scaleX(1)}
+.field.err::after{transform:scaleX(1);background:#c4553e}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:inherit;font-size:.82rem;padding:.55rem .95rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .35s,color .35s,border-color .35s,transform .35s var(--ease)}
+.chip:hover{border-color:var(--gold);transform:translateY(-2px)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.3;cursor:not-allowed;transform:none;text-decoration:line-through}
+.slots{max-height:132px;overflow:auto;padding:.2rem .1rem;scrollbar-width:thin}
+.stepper{display:flex;align-items:center;gap:1rem}
+.stepper button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.3rem;cursor:pointer;transition:border-color .3s,background .3s}
+.stepper button:hover{border-color:var(--gold);background:var(--glow)}
+.stepper output{font-family:var(--serif);font-size:2.4rem;min-width:2.2ch;text-align:center;line-height:1}
+.stepper output.bump{animation:bump .4s var(--ease)}
+@keyframes bump{40%{transform:scale(1.35);color:var(--gold)}}
+.hint{font-size:.82rem;color:var(--ink-soft)}
+.hint a{color:var(--gold)}
+.consent{display:flex;gap:.7rem;align-items:flex-start;font-size:.82rem;color:var(--ink-soft);cursor:pointer}
+.consent input{accent-color:var(--gold);width:18px;height:18px;margin-top:.15rem;flex:0 0 auto}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.res-summary{font-family:var(--serif);font-size:1.25rem;font-style:italic;min-height:1.6em;color:var(--ink)}
+.res .submit{justify-self:start;cursor:pointer;font-family:inherit}
+.res .submit[disabled]{opacity:.6;pointer-events:none}
+.res .msg{color:#c4553e;font-size:.85rem;min-height:1.2em}
+.res-done{display:none;padding:clamp(2rem,5vw,4rem);text-align:center;align-content:center;gap:1rem}
+.res .box.done form{display:none}.res .box.done .res-done{display:grid}
+.res-done svg{width:110px;height:110px;margin:0 auto}
+.res-done circle{fill:none;stroke:var(--gold);stroke-width:2;stroke-dasharray:314;stroke-dashoffset:314;animation:draw 1.2s var(--ease) forwards}
+.res-done path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .7s var(--ease) .9s forwards}
+.res-done h3{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4vw,3rem)}
+.res-done .demo{font-size:.75rem;color:var(--ink-soft);border:1px dashed var(--line);padding:.6rem 1rem;border-radius:8px;justify-self:center}
+@media (max-width:860px){.res .box{grid-template-columns:1fr}.res .side{min-height:260px}}
+@media (max-width:480px){.row2{grid-template-columns:1fr}}
+
 /* ---------- Footer ---------- */
 footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
 .foot-big{font-family:var(--serif);font-size:clamp(5rem,24vw,22rem);line-height:.8;letter-spacing:.05em;text-align:center;background:linear-gradient(180deg,var(--ink) 30%,transparent);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;user-select:none}
@@ -293,8 +351,10 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     <li><a href="#karte">Karte</a></li>
     <li><a href="#galerie">Galerie</a></li>
     <li><a href="#besuch">Besuch</a></li>
+    <li class="nav-cta"><a href="#reservieren">Tisch reservieren</a></li>
   </ul></nav>
   <div class="head-r">
+    <a class="btn fill res-btn magnetic" href="#reservieren">Reservieren</a>
     <button class="toggle" id="toggle" aria-label="Tag- und Nachtmodus wechseln" title="Sol / Luna"><i></i></button>
     <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span></button>
   </div>
@@ -312,8 +372,8 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     <p class="sub">Von Sonnenaufgang bis Mondschein.</p>
     <p class="meta">Frühstück · Patisserie · Matcha · Küche</p>
     <div class="ctas">
-      <a class="btn fill magnetic" href="#karte">Zur Karte</a>
-      <a class="btn magnetic" href="https://maps.app.goo.gl/gokPSnHZR5LH18uC6" target="_blank" rel="noopener">Route planen</a>
+      <a class="btn fill magnetic" href="#reservieren">Tisch reservieren</a>
+      <a class="btn magnetic" href="#karte">Zur Karte</a>
     </div>
   </div>
   <a class="scroll-cue" href="#geschichte" style="color:inherit;text-decoration:none">Scroll<i></i></a>
@@ -433,6 +493,74 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <div class="fact reveal"><b>€<span data-count="10">0</span>–<span data-count="20">0</span></b><span>pro Person</span></div>
       <div class="fact reveal"><b>☀</b><span>Sonnenterrasse</span></div>
       <div class="fact reveal"><b>♿</b><span>Barrierefrei</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="reservieren">
+  <div class="wrap">
+    <div class="box reveal" id="resBox">
+      <div class="side">
+        <img src="img/kuchen-tisch.jpg" alt="Gedeckter Tisch mit Kuchen und Matcha" loading="lazy">
+        <div class="label" style="color:#e2b673">Reservierung</div>
+        <h2>Dein Tisch <em>wartet.</em></h2>
+        <p>Wähle Tag, Uhrzeit und Personen. Wir bestätigen deine Reservierung so schnell wie möglich per E-Mail oder Telefon.</p>
+      </div>
+
+      <form id="resForm" novalidate>
+        <fieldset class="fs">
+          <legend><b>1</b>Wann?</legend>
+          <div class="row2">
+            <div class="field fixed"><input type="date" id="rDate" name="datum" required><label for="rDate">Datum</label></div>
+            <div class="field fixed"><input type="text" id="rTimeShow" readonly placeholder=" " tabindex="-1" aria-hidden="true"><label for="rTimeShow">Uhrzeit</label></div>
+          </div>
+          <div class="chips slots" id="slots" role="radiogroup" aria-label="Uhrzeit wählen"></div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><b>2</b>Wie viele &amp; wo?</legend>
+          <div class="row2" style="align-items:center">
+            <div class="stepper"><button type="button" id="pMinus" aria-label="Eine Person weniger">−</button><output id="pCount" aria-live="polite">2</output><button type="button" id="pPlus" aria-label="Eine Person mehr">+</button><span class="hint">Personen</span></div>
+            <div class="chips" id="area" role="radiogroup" aria-label="Bereich">
+              <button type="button" class="chip on" data-v="Egal">Egal</button>
+              <button type="button" class="chip" data-v="Innen">Innen</button>
+              <button type="button" class="chip" data-v="Terrasse">Terrasse ☀</button>
+            </div>
+          </div>
+          <p class="hint" id="bigGroup" hidden>Ab 13 Personen planen wir gern persönlich mit dir: <a href="#besuch">ruf uns einfach an</a>.</p>
+          <div class="chips" id="occasion" aria-label="Anlass (optional)">
+            <button type="button" class="chip" data-v="Frühstück">Frühstück</button>
+            <button type="button" class="chip" data-v="Geburtstag">Geburtstag 🎂</button>
+            <button type="button" class="chip" data-v="Date">Date</button>
+            <button type="button" class="chip" data-v="Geschäftlich">Geschäftlich</button>
+          </div>
+        </fieldset>
+
+        <fieldset class="fs">
+          <legend><b>3</b>Deine Daten</legend>
+          <div class="field"><input type="text" id="rName" name="name" placeholder=" " autocomplete="name" required><label for="rName">Name *</label></div>
+          <div class="row2">
+            <div class="field"><input type="tel" id="rTel" name="telefon" placeholder=" " autocomplete="tel" required><label for="rTel">Telefon *</label></div>
+            <div class="field"><input type="email" id="rMail" name="email" placeholder=" " autocomplete="email" required><label for="rMail">E-Mail *</label></div>
+          </div>
+          <div class="field"><textarea id="rNote" name="nachricht" placeholder=" " rows="2"></textarea><label for="rNote">Wünsche, Allergien, Kinderstuhl …</label></div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent"><input type="checkbox" id="rConsent" required><span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Reservierung gespeichert werden. Mehr in der <a href="#datenschutz" style="color:var(--gold)">Datenschutzerklärung</a>.</span></label>
+        </fieldset>
+
+        <p class="res-summary" id="resSum" aria-live="polite"></p>
+        <p class="msg" id="resMsg" role="alert"></p>
+        <button class="btn fill submit" type="submit" id="resSubmit">Reservierung anfragen</button>
+      </form>
+
+      <div class="res-done" aria-live="polite">
+        <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="50"/><path d="M34 57l14 14 28-30"/></svg>
+        <h3>Danke, <span id="doneName"></span>!</h3>
+        <p class="hint" id="doneText"></p>
+        <p class="hint">Deine Reservierung ist erst fest, wenn wir sie bestätigt haben.</p>
+        <p class="demo" id="doneDemo" hidden>Vorschau: Diese Anfrage wurde nicht versendet, weil noch kein Empfänger eingerichtet ist.</p>
+        <button class="btn dark" type="button" id="resAgain" style="justify-self:center;cursor:pointer;font-family:inherit">Neue Anfrage</button>
+      </div>
     </div>
   </div>
 </section>
@@ -621,6 +749,105 @@ $$('#nav a').forEach(a => a.addEventListener('click', () => document.body.classL
 $('#loadMap').addEventListener('click', () => {
   $('#map').innerHTML = '<iframe title="Karte: Soluna, Daimlerstraße 4, Aschaffenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Soluna%20Cafe%20%26%20Restaurant%2C%20Daimlerstra%C3%9Fe%204%2C%2063741%20Aschaffenburg&z=16&output=embed"></iframe>';
 });
+
+/* ---- Reservierung ----
+   Empfänger einrichten (eins davon reicht):
+   endpoint: Formular-Dienst, z. B. https://formspree.io/f/XXXX oder https://api.web3forms.com/submit
+   accessKey: nur für Web3Forms nötig
+   email:    Fallback, öffnet das E-Mail-Programm des Gastes mit fertigem Text
+   Zeiten:   erste/letzte Reservierungszeit, Takt in Minuten, Ruhetage (0 = Sonntag)            */
+const RES = { endpoint: '', accessKey: '', email: '', first: '09:00', last: '21:00', step: 30, closedDays: [], maxPersons: 12 };
+
+const rf = $('#resForm'), rDate = $('#rDate'), slotsBox = $('#slots'), pc = $('#pCount');
+const state = { time: '', persons: 2, area: 'Egal', occasion: [] };
+const pad = n => String(n).padStart(2, '0');
+const toMin = t => { const [a, b] = t.split(':'); return a * 60 + +b; };
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const today = new Date(); rDate.min = iso(today);
+const maxD = new Date(); maxD.setDate(maxD.getDate() + 90); rDate.max = iso(maxD);
+let start = new Date(today);
+const now0 = today.getHours() * 60 + today.getMinutes();
+if (now0 + 60 > toMin(RES.last)) start.setDate(start.getDate() + 1);
+while (RES.closedDays.includes(start.getDay())) start.setDate(start.getDate() + 1);
+rDate.value = iso(start);
+
+const renderSlots = () => {
+  slotsBox.innerHTML = '';
+  const d = new Date(rDate.value + 'T00:00'), isToday = rDate.value === iso(new Date());
+  if (RES.closedDays.includes(d.getDay())) { slotsBox.innerHTML = '<p class="hint">An diesem Tag haben wir Ruhetag.</p>'; state.time = ''; update(); return; }
+  const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+  let k = 0;
+  for (let m = toMin(RES.first); m <= toMin(RES.last); m += RES.step) {
+    if (isToday && m < nowM + 60) continue;
+    const t = `${pad(m / 60 | 0)}:${pad(m % 60)}`, b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = t; b.setAttribute('role', 'radio');
+    b.style.animation = `pop .5s var(--ease) ${k++ * .025}s both`;
+    if (t === state.time && !b.disabled) b.classList.add('on');
+    b.onclick = () => { $$('.chip', slotsBox).forEach(x => x.classList.remove('on')); b.classList.add('on'); state.time = t; update(); };
+    slotsBox.appendChild(b);
+  }
+  if (!k) slotsBox.innerHTML = '<p class="hint">Für heute sind keine Zeiten mehr frei. Wähle gern einen anderen Tag.</p>';
+  if (!$('.chip.on', slotsBox)) state.time = '';
+  update();
+};
+rDate.addEventListener('change', renderSlots);
+
+const setP = v => { state.persons = Math.max(1, Math.min(RES.maxPersons + 1, v)); pc.textContent = state.persons > RES.maxPersons ? RES.maxPersons + '+' : state.persons; pc.classList.remove('bump'); void pc.offsetWidth; pc.classList.add('bump'); $('#bigGroup').hidden = state.persons <= RES.maxPersons; update(); };
+$('#pMinus').onclick = () => setP(state.persons - 1);
+$('#pPlus').onclick = () => setP(state.persons + 1);
+$$('#area .chip').forEach(b => b.onclick = () => { $$('#area .chip').forEach(x => x.classList.remove('on')); b.classList.add('on'); state.area = b.dataset.v; update(); });
+$$('#occasion .chip').forEach(b => b.onclick = () => { b.classList.toggle('on'); state.occasion = $$('#occasion .chip.on').map(x => x.dataset.v); });
+
+const fmtDate = v => new Date(v + 'T00:00').toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
+function update() {
+  $('#rTimeShow').value = state.time ? state.time + ' Uhr' : '';
+  $('#resSum').textContent = rDate.value && state.time
+    ? `${fmtDate(rDate.value)}, ${state.time} Uhr · ${state.persons > RES.maxPersons ? 'Gruppe' : state.persons + (state.persons === 1 ? ' Person' : ' Personen')}${state.area !== 'Egal' ? ' · ' + state.area : ''}`
+    : 'Wähle eine Uhrzeit.';
+}
+renderSlots();
+
+rf.addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('#resMsg'); msg.textContent = '';
+  $$('.field', rf).forEach(f => f.classList.remove('err'));
+  if (rf.elements.website.value) return;
+  const bad = [];
+  if (!state.time) bad.push('eine Uhrzeit');
+  if (state.persons > RES.maxPersons) { msg.textContent = 'Für große Gruppen ruf uns bitte direkt an.'; return; }
+  [['rName', v => v.trim().length > 1, 'deinen Namen'], ['rTel', v => /[\d\s+()/-]{6,}/.test(v), 'deine Telefonnummer'], ['rMail', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v), 'eine gültige E-Mail']]
+    .forEach(([id, ok, t]) => { const el = $('#' + id); if (!ok(el.value)) { bad.push(t); el.parentElement.classList.add('err'); } });
+  if (!$('#rConsent').checked) bad.push('dein Einverständnis zum Datenschutz');
+  if (bad.length) { msg.textContent = 'Bitte ergänze noch ' + bad.join(', ') + '.'; return; }
+
+  const data = {
+    subject: `Tischreservierung ${fmtDate(rDate.value)}, ${state.time} Uhr, ${state.persons} P.`,
+    Datum: fmtDate(rDate.value), Uhrzeit: state.time, Personen: state.persons, Bereich: state.area,
+    Anlass: state.occasion.join(', ') || '–', Name: rf.elements.name.value.trim(), Telefon: rf.elements.telefon.value.trim(),
+    email: rf.elements.email.value.trim(), Nachricht: rf.elements.nachricht.value.trim() || '–'
+  };
+  const btn = $('#resSubmit'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+  let demo = false;
+  try {
+    if (RES.endpoint) {
+      const r = await fetch(RES.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(RES.accessKey ? { access_key: RES.accessKey, ...data } : data) });
+      if (!r.ok) throw new Error(r.status);
+    } else if (RES.email) {
+      const body = Object.entries(data).filter(([k]) => k !== 'subject').map(([k, v]) => `${k}: ${v}`).join('\n');
+      location.href = `mailto:${RES.email}?subject=${encodeURIComponent(data.subject)}&body=${encodeURIComponent(body)}`;
+    } else demo = true;
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Reservierung anfragen';
+    msg.textContent = 'Das Senden hat nicht geklappt. Bitte versuch es noch einmal oder ruf uns an.'; return;
+  }
+  btn.disabled = false; btn.textContent = 'Reservierung anfragen';
+  $('#doneName').textContent = data.Name.split(' ')[0];
+  $('#doneText').textContent = `Wir haben deine Anfrage für ${data.Datum} um ${data.Uhrzeit} Uhr (${data.Personen} ${data.Personen === 1 ? 'Person' : 'Personen'}) erhalten und melden uns bei dir.`;
+  $('#doneDemo').hidden = !demo;
+  $('#resBox').classList.add('done');
+  $('#resBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+});
+$('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => x.classList.remove('on')); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
 
 /* ---- Öffnungsstatus ---- */
 if (h >= 22) $('#openNow span').textContent = 'Jetzt geschlossen · Bis morgen!';
