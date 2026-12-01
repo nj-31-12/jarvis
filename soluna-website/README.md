@@ -25,19 +25,13 @@ Bereich `#fragen`: Antworten aus den Instagram-Q&As, spart Rückfragen per Telef
 
 Alle Formulare (Reservierung, Club, Geschenkkarte, Event) nutzen denselben Empfänger aus `RES` (siehe unten).
 
-## 3D-Kuchenvitrine
-Bereich `#karte`: sieben drehbare 3D-Modelle (Pistazien-Cheesecake, Red Velvet, Mango-Mousse, Schokoladentorte, Beeren-Cheesecake, Baklava, Triple Choc Cookie) auf einem Steinpodest. Mit Ziehen drehen, per Auswahl oder Pfeilen wechseln. Code: `js/cakes.js`. Lädt erst, wenn man in die Nähe scrollt.
-
-## 3D-Rundgang
-Button „3D-Rundgang starten“ (Bereich `#rundgang`, direkt aufrufbar mit `…/#3d`).
-- Nachgebaut nach den echten Fotos und dem Video: Holzwolle-Decke mit Downlights, Lichthof mit Olivenbaum und grüner Samt-Lounge, Bar mit Putzfront und LED, goldenes SOLUNA-Schild über zwei Vitrinen, Halbmond-Relief, beleuchtete Bogen-Nischen mit Lederstühlen, Bouclé-Stühle, Fensterfront, Schiebetüren, Terrasse mit Lichterkette
-- Realistisches Licht: Spiegelungen im Boden (Environment Map), Leucht-Effekt (Bloom) und Schatten am Computer; am Handy eine leichtere Variante
-- Gäste an den Tischen (trinken, reden, schauen sich um), eine Bedienung mit Tablett läuft durch den Raum und bleibt an Tischen stehen, eine Barista hinter der Bar
-- 8 Stationen mit Infokarten, Pfeile zum Durchklicken, „Tisch reservieren“ direkt aus dem Rundgang
-- Steuerung: Ziehen/Wischen zum Umsehen, Klicken/Tippen zum Gehen, W A S D oder Pfeiltasten, Mausrad
-- Tag/Nacht-Schalter wirkt auch im 3D-Raum (Sonne vs. Lampen, Sterne, Mond)
-- Three.js liegt lokal in `vendor/` und lädt erst beim Klick (die Startseite bleibt schnell)
-- Code: `js/tour.js`. Läuft nur über einen Webserver, nicht per Doppelklick auf die Datei.
+## Live-Videos (Story-Player)
+Bereich `#live`: echte Videos im Instagram-Story-Stil in einem Bogen-Rahmen, mit Fortschrittsbalken, Tippen/Wischen zum Weiterschalten, Kapitel-Liste und Pause-Knopf. Startet automatisch, wenn der Bereich sichtbar ist, und lädt erst dann.
+1. Ein Gang durchs Café (`video/rundgang.mp4`)
+2. Frisch aus der Vitrine (`video/live-vitrine.mp4`)
+3. Serpme wird angerichtet (`video/live-serpme.mp4`)
+4. Die Stulle der Woche (`video/live-woche.mp4`)
+Die Clips stammen aus der Instagram-Bildschirmaufnahme (ohne Instagram-Oberfläche, ohne Ton). Weitere Videos: Datei nach `video/` legen und im Skript bei `CLIPS` sowie in der Kapitel-Liste ergänzen.
 
 ## Animationen
 - Preloader mit gezeichnetem Sonne/Mond-Logo und aufgehendem Vorhang
@@ -67,7 +61,6 @@ Button „3D-Rundgang starten“ (Bereich `#rundgang`, direkt aufrufbar mit `…
 | `favicon.*`, `apple-touch-icon.png`, `icon-512.png`, `site.webmanifest` | Icons für Browser und Handy-Startbildschirm |
 | `robots.txt`, `sitemap.xml` | für Suchmaschinen |
 | `.htaccess` | Caching, Komprimierung, 404 und Sicherheits-Header auf Apache-Webspace |
-| `js/tour.js`, `vendor/` | 3D-Rundgang und Three.js |
 | `tests/run.js` | automatische Tests |
 
 ## Tests
@@ -76,10 +69,10 @@ npm install
 npx playwright install chromium   # einmalig
 npm test
 ```
-Geprüft werden (117 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
+Geprüft werden (101 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
 alle Bilder und Dateien vorhanden, Barrierefreiheit nach WCAG 2.1 AA mit axe im Tag- und Nachtmodus,
 die komplette Reservierung (Pflichtfelder, E-Mail, große Gruppen, vergangene Uhrzeiten, Versand, Serverfehler),
-Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404, SEO-Grundlagen und der 3D-Rundgang (Laden, Stationen, Laufen, Wände, Schließen).
+Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404, SEO-Grundlagen, Stulle der Woche, Soluna Card, Events und der Live-Video-Player.
 
 Lighthouse (lokal gemessen): Performance 99, Barrierefreiheit 100, Best Practices 100, SEO 100.
 

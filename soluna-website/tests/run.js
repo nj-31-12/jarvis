@@ -128,10 +128,6 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     ok(await page.isVisible('#lb.on'), 'Bild öffnet mit Enter');
     await page.keyboard.press('Escape');
     ok(!(await page.isVisible('#lb.on')) && await page.evaluate(() => !!document.activeElement.closest('.stack')), 'Escape schließt und Fokus kehrt zurück');
-    await page.locator('#karte').scrollIntoViewIfNeeded(); await page.click('.cake-list button[data-i="2"]'); await page.waitForTimeout(1200);
-    ok((await page.textContent('#cakeName')) === 'Mango-Mousse' && await page.getAttribute('.cake-list button[data-i="2"]', 'aria-selected') === 'true', 'Kuchen-Auswahl wechselt Name und Markierung');
-    await page.click('#cakeNext'); await page.waitForTimeout(1200);
-    ok((await page.textContent('#cakeName')) === 'Schokoladentorte', 'Pfeil zeigt den nächsten Kuchen');
     const before = await page.getAttribute('#toggle', 'aria-pressed'); await page.click('#toggle');
     ok(before !== await page.getAttribute('#toggle', 'aria-pressed'), 'Tag/Nacht-Schalter meldet seinen Zustand');
     await page.close();
@@ -219,63 +215,26 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     await page.close();
   }
 
-  console.log('\n7 · 3D-Kuchenvitrine');
+  console.log('\n7 · Live-Videos');
   {
-    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
     const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
+    const bad = []; page.on('response', r => r.status() >= 400 && bad.push(r.url()));
     await page.goto(URL); await page.waitForTimeout(2600);
-    ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('cakes.js')))), '3D-Kuchen laden erst beim Hinscrollen');
-    await page.evaluate(() => document.getElementById('karte').scrollIntoView()); await page.waitForFunction(() => window.__cakes, null, { timeout: 30000 }).catch(() => {});
-    await page.waitForTimeout(4000);
-    const shot = await page.locator('#cakeStage').screenshot();
-    ok(shot.length > 40000, '3D-Kuchen werden gezeichnet', shot.length + ' Bytes');
-    for (const i of [1, 5]) { await page.click(`.cake-list button[data-i="${i}"]`); await page.waitForTimeout(1500); }
-    ok(await page.evaluate(() => window.__cakes.current) === 5, 'Kuchenmodell wechselt mit der Auswahl');
-    await page.click('.cake-list button[data-i="6"]'); await page.waitForTimeout(1500);
-    ok(await page.evaluate(() => window.__cakes.current) === 6, 'Triple Choc Cookie in 3D');
-    ok(!errs.length, 'keine Fehler in der Kuchenvitrine', errs.join(' | '));
-    await page.close();
-  }
-
-  console.log('\n8 · 3D-Rundgang');
-  for (const [w, h] of [[1280, 800], [390, 844]]) {
-    const page = await browser.newPage({ viewport: { width: w, height: h } });
-    const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
-    await page.goto(URL); await page.waitForTimeout(2600);
-    const before = await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('three.module')));
-    ok(!before, `${w}px: 3D-Bibliothek wird erst beim Klick geladen`);
-    await page.click('#tourBtn');
-    await page.waitForFunction(() => document.querySelector('#tour .t-load.done'), null, { timeout: 30000 }).catch(() => {});
-    ok(await page.isVisible('#tour.on canvas'), `${w}px: Rundgang öffnet als Vollbild`);
-    const px = await page.evaluate(() => { const c = document.querySelector('#tour canvas'); const g = c.getContext('webgl2', { preserveDrawingBuffer: true }) || c.getContext('webgl'); return !!g; });
-    ok(px, `${w}px: WebGL läuft`);
-    await page.waitForTimeout(6000);
-    await page.screenshot({ path: path.join(require('os').tmpdir(), `tour-${w}.png`) });
-    const shot = await page.screenshot({ clip: { x: 0, y: h * .3, width: w, height: h * .3 } });
-    ok(shot.length > 15000, `${w}px: 3D-Szene ist gezeichnet (nicht leer)`, shot.length + ' Bytes');
-    await page.evaluate(() => window.__tour._debug.goSpot(3)); await page.waitForFunction(() => !window.__tour._debug.st.tween, null, { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(1500);
-    ok(await page.isVisible('#tour .t-card.on') && (await page.textContent('#tour .t-card .t-tag')).includes('Patisserie'), `${w}px: Station „Vitrine“ zeigt Infokarte`);
-    const pos = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-    ok(Math.abs(pos[0] + 1) < .2 && Math.abs(pos[2] + 2.5) < .2, `${w}px: Kamera fährt zur Vitrine`, pos.map(v => v.toFixed(2)).join(','));
-    await page.click('#tour .t-nav button[data-go="1"]'); await page.waitForTimeout(500);
-    ok((await page.textContent('#tour .t-nav span')).includes('Bar'), `${w}px: Pfeil springt zur nächsten Station`);
-    if (w > 800) {
-      await page.evaluate(() => window.__tour._debug.goSpot(3)); await page.waitForFunction(() => !window.__tour._debug.st.tween, null, { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(500);
-      const p0 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-      await page.keyboard.down('w'); await page.waitForTimeout(1500); await page.keyboard.up('w');
-      const p1 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-      ok(p1[2] < p0[2] - .3, 'Taste W läuft vorwärts', `${p0[2].toFixed(2)} → ${p1[2].toFixed(2)}`);
-      await page.keyboard.down('w'); await page.waitForTimeout(6000); await page.keyboard.up('w');
-      const p2 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-      ok(p2[2] > -5.6, 'man läuft nicht durch Vitrine und Wand', p2[2].toFixed(2));
-      await page.click('#tour .t-card .t-x').catch(() => {}); await page.waitForTimeout(600);
-      await page.keyboard.press('Escape'); await page.waitForTimeout(300);
-      if (await page.isVisible('#tour.on')) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
-      ok(!(await page.isVisible('#tour.on')), 'Escape schließt den Rundgang');
-    }
-    const ppl = await page.evaluate(() => { let n = 0; window.__tour._debug.scene.traverse(o => { if (o.geometry && o.geometry.type === 'CapsuleGeometry') n++; }); return n; });
-    ok(ppl > 100, `${w}px: Gäste und Bedienung sind im Café`, ppl + ' Körperteile');
-    ok(!errs.length, `${w}px: keine Fehler im Rundgang`, errs.join(' | '));
+    ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('.mp4')))), 'Videos laden erst, wenn man hinscrollt');
+    await page.locator('#liveFrame').scrollIntoViewIfNeeded(); await page.waitForTimeout(2500);
+    ok(await page.evaluate(() => { const v = document.getElementById('liveVid'); return v.src.includes('rundgang') && !v.paused; }), 'Erstes Video startet automatisch im Bild');
+    await page.click('.lnext'); await page.waitForTimeout(1500);
+    ok(await page.evaluate(() => document.getElementById('liveVid').src.includes('live-vitrine')) && (await page.textContent('#liveTitle')).includes('Vitrine'), 'Tippen rechts zeigt das nächste Video');
+    await page.click('.chapters button[data-i="3"]'); await page.waitForTimeout(1500);
+    ok(await page.evaluate(() => document.getElementById('liveVid').src.includes('live-woche')) && await page.getAttribute('.chapters button[data-i="3"]', 'aria-current') === 'true', 'Kapitel-Liste springt zum gewählten Video');
+    await page.waitForTimeout(6500);
+    ok(await page.evaluate(() => window.__live.cur) === 0, 'nach dem letzten Video geht es automatisch weiter', 'aktuell ' + await page.evaluate(() => window.__live.cur));
+    await page.click('#livePlay'); await page.waitForTimeout(300);
+    ok(await page.evaluate(() => document.getElementById('liveVid').paused) && (await page.getAttribute('#livePlay', 'aria-label')).includes('abspielen'), 'Pause-Knopf hält das Video an');
+    for (const f of ['rundgang', 'live-vitrine', 'live-serpme', 'live-woche']) ok(fs.existsSync(path.join(ROOT, 'video', f + '.mp4')), `video/${f}.mp4 vorhanden`);
+    ok(!errs.length && !bad.length, 'keine Fehler beim Abspielen', [...errs, ...bad].join(' | '));
+    ok(!(await page.$('#tourBtn')) && !(await page.$('#cakeStage')), '3D-Rundgang und 3D-Kuchen sind entfernt');
     await page.close();
   }
 

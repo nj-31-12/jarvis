@@ -228,24 +228,6 @@ h2 em{color:var(--gold)}
 .amb-strip figure:nth-child(even){transform:translateY(2.2rem)}
 @media (max-width:860px){.amb .grid{grid-template-columns:1fr}.arch-frame{max-width:340px;margin:0 auto}.amb-strip{grid-template-columns:1fr 1fr}.amb-strip figure:nth-child(even){transform:translateY(1.4rem)}}
 
-/* ---------- 3D-Rundgang Teaser ---------- */
-.tour{padding:0 0 clamp(4rem,8vw,6rem)}
-.tour .box{position:relative;border-radius:18px;overflow:hidden;min-height:min(78svh,640px);display:grid;place-items:center;text-align:center;color:#f6ebdd;isolation:isolate;padding:3rem 1.2rem}
-.tour .box::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 60%,rgba(226,182,115,.22),transparent 60%),linear-gradient(180deg,rgba(18,12,9,.55),rgba(18,12,9,.85))}
-.tour .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.15);transition:transform 6s var(--ease)}
-.tour .box.in img{transform:scale(1.02)}
-.tour .doorway{width:min(260px,52vw);aspect-ratio:3/4;margin:0 auto 1.6rem;position:relative;border:1px solid rgba(226,182,115,.6);border-radius:130px 130px 6px 6px;perspective:700px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 0 60px rgba(226,182,115,.25) inset}
-.tour .doorway::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,rgba(255,214,150,.55),transparent 65%);opacity:0;transition:opacity 1.2s}
-.tour .doorway i{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(226,182,115,.35);transition:transform 1.4s var(--ease);transform-origin:left center}
-.tour .doorway i:last-child{transform-origin:right center}
-.tour .box:hover .doorway i:first-child,.tour .box.in .doorway i:first-child{transform:rotateY(-70deg)}
-.tour .box:hover .doorway i:last-child,.tour .box.in .doorway i:last-child{transform:rotateY(70deg)}
-.tour .box.in .doorway::after,.tour .box:hover .doorway::after{opacity:1}
-.tour h2{color:#f6ebdd}
-.tour p{max-width:44ch;margin:1rem auto 2rem;opacity:.88}
-.tour .btn{cursor:pointer;font-family:inherit}
-.tour small{display:block;margin-top:1.2rem;font-size:.7rem;letter-spacing:.15em;opacity:.6}
-
 /* ---------- Signature sticky stack ---------- */
 .sig{padding-bottom:10vh}
 .sig-head{padding:4rem 0 3rem}
@@ -262,29 +244,28 @@ h2 em{color:var(--gold)}
 .panel li::before{content:"✦";color:var(--gold);font-size:.7rem}
 @media (max-width:860px){.panel .card{grid-template-columns:1fr;grid-template-rows:44% 56%;height:82svh}.panel .num{top:auto;bottom:1rem;font-size:4rem}.panel .txt{gap:.7rem;padding:1.4rem 1.3rem;justify-content:flex-start}.panel ul{display:none}.panel p{font-size:.92rem}}
 
-/* ---------- 3D-Kuchenvitrine ---------- */
-.cake3d{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center;margin-top:2.5rem}
-.cake-stage{position:relative;aspect-ratio:1/1;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3a2a1f,#1a120d 70%);box-shadow:0 50px 90px -45px rgba(0,0,0,.6),inset 0 0 0 1px rgba(226,182,115,.25);touch-action:pan-y}
-.cake-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
-.cake-stage canvas:active{cursor:grabbing}
-.cake-halo{position:absolute;left:50%;top:18%;width:70%;aspect-ratio:1;transform:translateX(-50%);background:radial-gradient(circle,rgba(226,182,115,.22),transparent 65%);pointer-events:none}
-.cake-hint{position:absolute;left:50%;bottom:1.1rem;transform:translateX(-50%);color:#e9d8c2;font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7;pointer-events:none;white-space:nowrap}
-.cake-count{font-family:var(--serif);color:var(--ink-soft);font-size:1.05rem}
-.cake-count span{color:var(--gold);font-size:1.6rem}
-.cake-info .tag{font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-top:1.2rem}
-.cake-info h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.02;margin:.4rem 0 .8rem}
-.cake-info p{color:var(--ink-soft);max-width:40ch}
-.cake-info h3,.cake-info p,.cake-info .tag{transition:opacity .4s,transform .5s var(--ease)}
-.cake-info.swap h3,.cake-info.swap #cakeText,.cake-info.swap .tag{opacity:0;transform:translateY(10px)}
-.cake-list{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.8rem 0 1.2rem}
-.cake-list button{font:inherit;font-size:.78rem;padding:.6rem 1rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:background .35s,color .35s,border-color .35s}
-.cake-list button:hover{border-color:var(--gold)}
-.cake-list button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cake-arrows{display:flex;gap:.6rem}
-.cake-arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.4rem;cursor:pointer;transition:border-color .3s,background .3s}
-.cake-arrows button:hover{border-color:var(--gold);background:var(--glow)}
-.cake-note{font-size:.85rem;margin-top:1.4rem;font-style:italic}
-@media (max-width:860px){.cake3d{grid-template-columns:1fr}.cake-stage{max-width:520px;width:100%;margin:0 auto}}
+/* ---------- Live-Player (Story-Stil) ---------- */
+.arch-frame video{background:#1a120d}
+.lbars{position:absolute;left:14%;right:14%;top:13%;z-index:3;display:flex;gap:5px}
+.lbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+.lbars b{display:block;height:100%;width:0;background:#fff}
+.ltap{position:absolute;top:0;bottom:0;z-index:2;width:38%;background:transparent;border:0;cursor:pointer}
+.ltap.lprev{left:0}.ltap.lnext{right:0;width:62%}
+.lcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:4rem 1.4rem 1.3rem;background:linear-gradient(transparent,rgba(18,12,9,.85));color:#f6ebdd;pointer-events:none}
+.lcap small{display:block;font-size:.6rem;letter-spacing:.3em;opacity:.75}
+.lcap b{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.1;display:block;margin-top:.2rem;transition:opacity .4s}
+.arch-frame .play{z-index:4}
+.arch-frame video{transition:opacity .35s}
+.arch-frame.switching video{opacity:.25}
+.live-lead{color:var(--ink-soft);max-width:42ch;margin-top:1.2rem}
+.chapters{list-style:none;display:grid;gap:.4rem;margin:2rem 0 2.4rem}
+.chapters button{width:100%;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-bottom:1px solid var(--line);padding:1rem 0 1.1rem;cursor:pointer;position:relative}
+.chapters b{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:1.3rem;line-height:1.1}
+.chapters strong{display:block;font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.1;transition:color .3s}
+.chapters em{font-style:normal;font-size:.86rem;color:var(--ink-soft)}
+.chapters button:hover strong,.chapters button[aria-current="true"] strong{color:var(--gold)}
+.cbar{position:absolute;left:0;right:0;bottom:-1px;height:2px;overflow:hidden}
+.cbar u{display:block;height:100%;width:0;background:var(--gold);text-decoration:none}
 
 /* ---------- Stulle der Woche: 3D-Coverflow ---------- */
 .week{padding:clamp(5rem,10vw,8rem) 0;overflow:hidden}
@@ -535,8 +516,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </a>
   <nav id="nav"><ul>
     <li><a href="#woche">Woche</a></li>
-    <li><a href="#karte">Kuchen 3D</a></li>
-    <li><a href="#rundgang">3D-Rundgang</a></li>
+    <li><a href="#live">Live</a></li>
     <li><a href="#card">Soluna Card</a></li>
     <li><a href="#events">Events</a></li>
     <li><a href="#besuch">Besuch</a></li>
@@ -562,7 +542,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     <p class="meta">Frühstück · Patisserie · Matcha · Events</p>
     <div class="ctas">
       <a class="btn fill magnetic" href="#reservieren">Tisch reservieren</a>
-      <a class="btn magnetic" href="#karte">Zur Karte</a>
+      <a class="btn magnetic" href="#live">▶ Live ansehen</a>
     </div>
   </div>
   <a class="scroll-cue" href="#geschichte" style="color:inherit;text-decoration:none">Scroll<i></i></a>
@@ -586,41 +566,31 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </div>
 </section>
 
-<section class="amb" id="ambiente">
+<section class="amb" id="live">
   <div class="wrap">
     <div class="grid">
       <div class="amb-wrap reveal">
         <div class="arch-glow" aria-hidden="true"></div>
-        <div class="arch-frame">
-          <video id="ambVid" muted playsinline loop preload="none" poster="video/rundgang-poster.jpg" aria-label="Kurzer Film: ein Gang durch das Soluna"></video>
-          <button class="play" id="ambPlay" type="button" aria-label="Film pausieren">❚❚</button>
+        <div class="arch-frame" id="liveFrame">
+          <video id="liveVid" muted playsinline preload="none" poster="video/rundgang-poster.jpg" aria-label="Live-Videos aus dem Soluna"></video>
+          <div class="lbars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+          <button class="ltap lprev" type="button" aria-label="Vorheriges Video"></button>
+          <button class="ltap lnext" type="button" aria-label="Nächstes Video"></button>
+          <div class="lcap" aria-live="polite"><small id="liveNo">01 / 04</small><b id="liveTitle">Ein Gang durchs Café</b></div>
+          <button class="play" id="livePlay" type="button" aria-label="Video pausieren">❚❚</button>
         </div>
       </div>
       <div>
-        <div class="label reveal">Ambiente</div>
-        <h2 class="reveal"><span class="line-mask"><span>Ein Raum zum</span></span><span class="line-mask"><span><em>Ankommen.</em></span></span></h2>
-        <ul>
-          <li class="reveal"><b>I</b><div><h3>Der Olivenbaum im Lichthof</h3><p>Unter dem Glasdach, rundherum die grüne Samt-Lounge. Das Herz des Soluna.</p></div></li>
-          <li class="reveal"><b>II</b><div><h3>Goldenes Licht, warme Materialien</h3><p>Holzwolle-Decke, Putz mit Struktur, Bouclé und Leder. Abends leuchtet alles golden.</p></div></li>
-          <li class="reveal"><b>III</b><div><h3>Die Bogen-Nischen</h3><p>Beleuchtete Bögen und Lederstühle für ruhige Stunden zu zweit.</p></div></li>
-        </ul>
-        <button class="btn dark magnetic reveal" type="button" data-tour>▶&nbsp; Selbst durchgehen in 3D</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="tour" id="rundgang">
-  <div class="wrap">
-    <div class="box" data-io>
-      <img src="img/bar.jpg" srcset="img/bar-720.webp 720w, img/bar.webp 1152w" sizes="100vw" width="1152" height="2048" decoding="async" alt="" loading="lazy">
-      <div>
-        <div class="doorway" aria-hidden="true"><i></i><i></i></div>
-        <div class="label" style="color:#e2b673;justify-content:center">Virtueller Rundgang</div>
-        <h2>Komm <em>rein.</em></h2>
-        <p>Geh in 3D über die Terrasse durch die Tür, schau in die Vitrine, an die Matcha-Bar und such dir deinen Lieblingstisch aus.</p>
-        <button class="btn fill magnetic" id="tourBtn" type="button">▶&nbsp; 3D-Rundgang starten</button>
-        <small>Illustrierte 3D-Ansicht · funktioniert am Handy und am Computer</small>
+        <div class="label reveal">Einblick</div>
+        <h2 class="reveal"><span class="line-mask"><span>Live aus</span></span><span class="line-mask"><span><em>dem Soluna.</em></span></span></h2>
+        <p class="reveal live-lead">Echte Aufnahmen aus dem Café, so wie auf unserem Instagram. Tippe rechts für das nächste Video oder wähle direkt.</p>
+        <ol class="chapters">
+          <li class="reveal"><button type="button" data-i="0"><b>01</b><span><strong>Ein Gang durchs Café</strong><em>Olivenbaum, Bar, Lounge und Vitrine</em></span><i class="cbar"><u></u></i></button></li>
+          <li class="reveal"><button type="button" data-i="1"><b>02</b><span><strong>Frisch aus der Vitrine</strong><em>Torten, Mousse-Törtchen und Lotus-Kreationen</em></span><i class="cbar"><u></u></i></button></li>
+          <li class="reveal"><button type="button" data-i="2"><b>03</b><span><strong>Serpme wird angerichtet</strong><em>Der Frühstückstisch für zwei entsteht</em></span><i class="cbar"><u></u></i></button></li>
+          <li class="reveal"><button type="button" data-i="3"><b>04</b><span><strong>Die Stulle der Woche</strong><em>Jeden Tag ein anderes Brot</em></span><i class="cbar"><u></u></i></button></li>
+        </ol>
+        <a class="btn dark reveal" href="https://www.instagram.com/soluna.ab/" target="_blank" rel="noopener">Mehr auf @soluna.ab</a>
       </div>
     </div>
   </div>
@@ -678,37 +648,12 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
         <article class="fcard" data-day="2"><img src="img/woche-dienstag.jpg" srcset="img/woche-dienstag-720.webp 640w, img/woche-dienstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Dienstag: Stulle mit Rinderschinken und Frischkäse" loading="lazy" decoding="async"><div class="fmeta"><b>Dienstag</b><span>Rinderschinken auf Frischkäse</span></div></article>
         <article class="fcard" data-day="3"><img src="img/woche-mittwoch.jpg" srcset="img/woche-mittwoch-720.webp 640w, img/woche-mittwoch.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Mittwoch: Stulle mit Avocado und Tomate" loading="lazy" decoding="async"><div class="fmeta"><b>Mittwoch</b><span>Avocado, Tomate &amp; Balsamico</span></div></article>
         <article class="fcard" data-day="4"><img src="img/woche-donnerstag.jpg" srcset="img/woche-donnerstag-720.webp 640w, img/woche-donnerstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Donnerstag: Stulle mit Räucherlachs" loading="lazy" decoding="async"><div class="fmeta"><b>Donnerstag</b><span>Räucherlachs, Salat &amp; Kresse</span></div></article>
-        <article class="fcard fsurprise" data-day="5"><div class="fsun" aria-hidden="true">☀</div><div class="fmeta"><b>Freitag</b><span>Überraschung des Hauses. Frag einfach am Tresen.</span></div></article>
+        <article class="fcard" data-day="5"><img src="img/woche-freitag.jpg" srcset="img/woche-freitag-720.webp 640w, img/woche-freitag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Freitag: Stulle mit gegrillter Paprika, Aubergine und Parmesan" loading="lazy" decoding="async"><div class="fmeta"><b>Freitag</b><span>Gegrillte Paprika, Aubergine &amp; Parmesan</span></div></article>
         <article class="fcard" data-day="6"><img src="img/woche-samstag.jpg" srcset="img/woche-samstag-720.webp 640w, img/woche-samstag.webp 1056w" sizes="(max-width: 760px) 70vw, 340px" width="1056" height="1692" alt="Samstag: Stulle mit Burrata und Pesto" loading="lazy" decoding="async"><div class="fmeta"><b>Samstag</b><span>Burrata Deluxe mit Pesto</span></div></article>
       </div>
       <button class="flow-btn prev" type="button" aria-label="Vorheriger Tag">‹</button>
       <button class="flow-btn next" type="button" aria-label="Nächster Tag">›</button>
       <div class="flow-dots" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
-
-<section class="menu" id="karte">
-  <div class="wrap">
-    <div class="label reveal">Aus der Vitrine</div>
-    <h2 class="reveal"><span class="line-mask"><span>Unsere Kuchen</span></span><span class="line-mask"><span><em>in 3D.</em></span></span></h2>
-    <div class="cake3d reveal">
-      <div class="cake-stage" id="cakeStage">
-        <canvas aria-label="3D-Modell des gewählten Kuchens. Zum Drehen ziehen."></canvas>
-        <div class="cake-halo" aria-hidden="true"></div>
-        <p class="cake-hint" aria-hidden="true">↔ Ziehen zum Drehen</p>
-      </div>
-      <div class="cake-info">
-        <div class="cake-count"><span id="cakeNo">01</span> / 07</div>
-        <div class="tag" id="cakeTag">Bestseller</div>
-        <h3 id="cakeName">Pistazien-Cheesecake</h3>
-        <p id="cakeText">Cremiger Cheesecake mit Pistazienstücken, gemahlener Pistazie obendrauf und Schokoladensauce.</p>
-        <div class="cake-list" role="tablist" aria-label="Kuchen auswählen">
-          <button role="tab" aria-selected="true" data-i="0">Pistazie</button><button role="tab" aria-selected="false" data-i="1">Red Velvet</button><button role="tab" aria-selected="false" data-i="2">Mango</button><button role="tab" aria-selected="false" data-i="3">Schoko</button><button role="tab" aria-selected="false" data-i="4">Beeren</button><button role="tab" aria-selected="false" data-i="5">Baklava</button><button role="tab" aria-selected="false" data-i="6">Cookie</button>
-        </div>
-        <div class="cake-arrows"><button type="button" id="cakePrev" aria-label="Vorheriger Kuchen">‹</button><button type="button" id="cakeNext" aria-label="Nächster Kuchen">›</button></div>
-        <p class="cake-note">Die Vitrine wechselt täglich. Frag gern nach dem Kuchen des Tages.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -1041,7 +986,7 @@ $$('[data-count]').forEach(el => cio.observe(el));
 /* ---- Cursor ---- */
 const cur = $('.cursor'), dot = $('.cursor-dot'); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
 addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`; });
-$$('.stack figure, .cake-stage').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+$$('.stack figure').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
 
 /* ---- Magnetische Buttons ---- */
 if (matchMedia('(pointer:fine)').matches) $$('.magnetic').forEach(b => {
@@ -1173,59 +1118,52 @@ rf.addEventListener('submit', async e => {
 });
 $('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
 
-/* ---- 3D-Kuchenvitrine (lädt, wenn der Bereich näher kommt) ---- */
-let cakeApi = null, cakeIdx = 0;
-const cakeInfo = $('.cake-info'), cakeBtns = $$('.cake-list button');
-const cakeData = [
-  ['Bestseller', 'Pistazien-Cheesecake', 'Cremiger Cheesecake mit Pistazienstücken, gemahlener Pistazie obendrauf und Schokoladensauce.'],
-  ['Schichttorte', 'Red Velvet', 'Rote Biskuitschichten, zarte Frischkäsecreme, frische Erdbeeren und Himbeeren.'],
-  ['Fruchtform', 'Mango-Mousse', 'Luftige Mango-Mousse mit glänzendem Spiegel, geformt wie eine echte Mango.'],
-  ['Für Schokofans', 'Schokoladentorte', 'Saftiger Schokoladenboden, dunkle Ganache und Schokoladenspäne.'],
-  ['Fruchtig', 'Beeren-Cheesecake', 'Gebackener Cheesecake mit Beerenkompott, Heidelbeeren, Himbeeren und Brombeeren.'],
-  ['Hausgemacht', 'Baklava', 'Hauchdünner Teig, Butter, Sirup und viel gehackte Pistazie.'],
-  ['Neu', 'Triple Choc Cookie', 'Frisch gebacken, außen knusprig, innen weich, mit dunkler und weißer Schokolade.']];
-const setCake = i => {
-  cakeIdx = (i + cakeData.length) % cakeData.length;
-  cakeBtns.forEach((b, k) => b.setAttribute('aria-selected', k === cakeIdx));
-  cakeInfo.classList.add('swap');
-  setTimeout(() => { const [t, n, x] = cakeData[cakeIdx]; $('#cakeTag').textContent = t; $('#cakeName').textContent = n; $('#cakeText').textContent = x; $('#cakeNo').textContent = String(cakeIdx + 1).padStart(2, '0'); cakeInfo.classList.remove('swap'); }, 250);
-  if (cakeApi) cakeApi.show(cakeIdx);
-};
-cakeBtns.forEach(b => b.addEventListener('click', () => setCake(+b.dataset.i)));
-$('#cakePrev').addEventListener('click', () => setCake(cakeIdx - 1));
-$('#cakeNext').addEventListener('click', () => setCake(cakeIdx + 1));
-const cakeIO = new IntersectionObserver(async ([e]) => {
-  if (!e.isIntersecting) return; cakeIO.disconnect();
-  try { const m = await import('./js/cakes.js'); cakeApi = m.initCakes($('#cakeStage')); window.__cakes = cakeApi; if (cakeApi && cakeIdx) cakeApi.show(cakeIdx); if (!cakeApi) $('.cake-hint').textContent = '3D wird von diesem Browser nicht unterstützt'; }
-  catch (err) { $('.cake-hint').textContent = '3D-Ansicht nur online verfügbar'; }
-}, { rootMargin: '300px' });
-cakeIO.observe($('#cakeStage'));
-
-/* ---- Videos: erst laden, wenn sichtbar; am Handy als Hero ---- */
+/* ---- Live-Videos im Story-Stil; am Handy der Rundgang als Hero ---- */
 const saveData = navigator.connection && navigator.connection.saveData;
-const VID = 'video/rundgang.mp4';
-const ambVid = $('#ambVid'), ambPlay = $('#ambPlay');
-if (!reduce && !saveData) {
-  const vio = new IntersectionObserver(es => es.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (!v.src) v.src = VID; v.play().catch(() => {}); } else if (v.src) v.pause();
-  }), { threshold: .25 });
-  vio.observe(ambVid);
-  if (matchMedia('(max-width: 760px)').matches) { const hv = $('#heroVid'); hv.addEventListener('playing', () => hv.classList.add('on'), { once: true }); vio.observe(hv); }
+{
+  const hv = $('#heroVid');
+  if (!reduce && !saveData && matchMedia('(max-width: 760px)').matches) {
+    const hio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!hv.src) hv.src = 'video/rundgang.mp4'; hv.play().catch(() => {}); } else if (hv.src) hv.pause(); }, { threshold: .25 });
+    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true }); hio.observe(hv);
+  }
+  const CLIPS = [
+    ['video/rundgang.mp4', 'video/rundgang-poster.jpg', 'Ein Gang durchs Café'],
+    ['video/live-vitrine.mp4', 'video/live-vitrine.jpg', 'Frisch aus der Vitrine'],
+    ['video/live-serpme.mp4', 'video/live-serpme.jpg', 'Serpme wird angerichtet'],
+    ['video/live-woche.mp4', 'video/live-woche.jpg', 'Die Stulle der Woche']];
+  const v = $('#liveVid'), frame = $('#liveFrame'), bars = $$('.lbars b'), chaps = $$('.chapters button'), playBtn = $('#livePlay');
+  let cur = 0, inView = false, paused = reduce || saveData, loaded = false;
+  const setBtn = () => { playBtn.textContent = paused ? '▶' : '❚❚'; playBtn.setAttribute('aria-label', paused ? 'Video abspielen' : 'Video pausieren'); };
+  const prog = () => {
+    const k = v.duration ? v.currentTime / v.duration : 0;
+    bars.forEach((b, i) => b.style.width = (i < cur ? 100 : i === cur ? k * 100 : 0) + '%');
+    chaps.forEach((c, i) => { $('u', c).style.width = (i === cur ? k * 100 : 0) + '%'; c.setAttribute('aria-current', i === cur); });
+  };
+  const load = (i, auto = true) => {
+    cur = (i + CLIPS.length) % CLIPS.length; const [src, poster, title] = CLIPS[cur];
+    frame.classList.add('switching');
+    v.poster = poster; v.src = src; loaded = true;
+    $('#liveTitle').textContent = title; $('#liveNo').textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(CLIPS.length).padStart(2, '0');
+    prog();
+    if (auto && inView && !paused) v.play().catch(() => {});
+    const nxt = CLIPS[(cur + 1) % CLIPS.length][0]; const pre = document.createElement('link'); pre.rel = 'prefetch'; pre.href = nxt; document.head.appendChild(pre);
+  };
+  v.addEventListener('playing', () => frame.classList.remove('switching'));
+  v.addEventListener('loadeddata', () => frame.classList.remove('switching'));
+  v.addEventListener('timeupdate', prog);
+  v.addEventListener('ended', () => load(cur + 1));
+  let swiped = 0;
+  $('.lnext').addEventListener('click', () => { if (Date.now() - swiped < 400) return; paused = false; setBtn(); load(cur + 1); });
+  $('.lprev').addEventListener('click', () => { if (Date.now() - swiped < 400) return; paused = false; setBtn(); load(cur - 1); });
+  chaps.forEach(c => c.addEventListener('click', () => { paused = false; setBtn(); load(+c.dataset.i); if (innerWidth < 900) frame.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }));
+  playBtn.addEventListener('click', () => { if (!loaded) load(cur, false); paused = !paused; setBtn(); paused ? v.pause() : v.play().catch(() => {}); });
+  let sx = null; frame.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { swiped = Date.now(); paused = false; setBtn(); load(cur + (dx < 0 ? 1 : -1)); } });
+  frame.tabIndex = -1;
+  new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !paused) { if (!loaded) load(cur); else v.play().catch(() => {}); } else if (!inView) v.pause(); }, { threshold: .35 }).observe(frame);
+  setBtn(); window.__live = { get cur() { return cur; }, load };
 }
-ambPlay.addEventListener('click', () => { if (!ambVid.src) ambVid.src = VID; if (ambVid.paused) { ambVid.play(); ambPlay.textContent = '❚❚'; ambPlay.setAttribute('aria-label', 'Film pausieren'); } else { ambVid.pause(); ambPlay.textContent = '▶'; ambPlay.setAttribute('aria-label', 'Film abspielen'); } });
-if (reduce || saveData) { ambPlay.textContent = '▶'; ambPlay.setAttribute('aria-label', 'Film abspielen'); }
 
-/* ---- 3D-Rundgang (lädt erst beim Klick) ---- */
-const tourBtn = $('#tourBtn');
-tourBtn.addEventListener('click', async () => {
-  const txt = tourBtn.innerHTML; tourBtn.textContent = 'Wird geladen …';
-  try { const m = await import('./js/tour.js'); m.openTour(); window.__tour = m; }
-  catch (e) { alert('Der 3D-Rundgang läuft nur, wenn die Seite online aufgerufen wird.'); }
-  tourBtn.innerHTML = txt;
-});
-$$('[data-tour]').forEach(b => b.addEventListener('click', () => tourBtn.click()));
-if (location.hash === '#3d') tourBtn.click();
 
 /* ---- Gemeinsamer Versand für alle Formulare (nutzt RES-Einstellungen) ---- */
 const sendForm = async data => {
