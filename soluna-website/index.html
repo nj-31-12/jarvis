@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluna – Café & Restaurant Aschaffenburg</title>
+<meta name="description" content="Soluna Café & Restaurant in Aschaffenburg: türkisches Frühstück, hausgemachte Patisserie, Matcha-Kreationen und warme Küche. Daimlerstraße 4, 63741 Aschaffenburg.">
+<meta property="og:title" content="Soluna – Café & Restaurant">
+<meta property="og:description" content="Von Sonnenaufgang bis Mondschein. Frühstück, Patisserie & Matcha in Aschaffenburg.">
+<meta property="og:image" content="img/logo-wand.jpg">
+<meta name="theme-color" content="#2a1d15">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Soluna – Café & Restaurant",
+ "address":{"@type":"PostalAddress","streetAddress":"Daimlerstraße 4","postalCode":"63741","addressLocality":"Aschaffenburg","addressCountry":"DE"},
+ "priceRange":"€10–20","servesCuisine":["Frühstück","Patisserie","Türkisch","Café"],
+ "hasMap":"https://maps.app.goo.gl/gokPSnHZR5LH18uC6"}
+</script>
+<style>
+:root{
+  --bg:#f5ede3; --bg2:#ebdfd0; --ink:#2a1d15; --ink-soft:#6b5444; --gold:#b9853f; --gold-2:#e2b673;
+  --card:#fffaf4; --line:rgba(42,29,21,.14); --glow:rgba(226,182,115,.55);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html.night{
+  --bg:#17100c; --bg2:#21170f; --ink:#f3e6d6; --ink-soft:#bda58e; --gold:#e2b673; --gold-2:#f6d59c;
+  --card:#22180f; --line:rgba(243,230,214,.14); --glow:rgba(226,182,115,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;transition:background .9s var(--ease),color .9s var(--ease)}
+img{display:block;max-width:100%}
+a{color:inherit}
+::selection{background:var(--gold);color:#fff}
+
+/* ---------- Preloader ---------- */
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+#loader .half{position:absolute;left:0;right:0;height:50.5%;background:#1c130d;transition:transform 1.1s var(--ease)}
+#loader .top{top:0}#loader .bot{bottom:0}
+#loader .mark{position:relative;z-index:2;text-align:center;color:#f3e6d6;transition:opacity .5s,transform 1s var(--ease)}
+#loader svg{width:120px;height:120px;overflow:visible}
+#loader .draw{fill:none;stroke:#e2b673;stroke-width:1.6;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s var(--ease) forwards}
+#loader .rays{transform-origin:60px 60px;animation:spin 6s linear infinite}
+#loader .rays line{stroke:#e2b673;stroke-width:1.4;stroke-linecap:round;opacity:0;animation:fade .4s forwards}
+#loader .word{font-family:var(--serif);letter-spacing:.6em;font-size:1rem;margin-top:1.2rem;padding-left:.6em}
+#loader .word span{display:inline-block;opacity:0;transform:translateY(12px);animation:up .7s var(--ease) forwards}
+#loader .count{font-size:.7rem;letter-spacing:.3em;opacity:.5;margin-top:.6rem}
+body.loaded #loader .top{transform:translateY(-100%)}
+body.loaded #loader .bot{transform:translateY(100%)}
+body.loaded #loader .mark{opacity:0;transform:scale(1.3)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fade{to{opacity:1}}
+@keyframes up{to{opacity:1;transform:none}}
+
+/* ---------- Cursor ---------- */
+.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:90;border-radius:50%;transform:translate(-50%,-50%);display:none}
+@media (pointer:fine){.cursor,.cursor-dot{display:block}}
+.cursor{width:38px;height:38px;border:1px solid var(--gold);transition:width .35s var(--ease),height .35s var(--ease),background .35s;mix-blend-mode:difference}
+.cursor.big{width:86px;height:86px;background:rgba(226,182,115,.25)}
+.cursor-dot{width:5px;height:5px;background:var(--gold)}
+.cursor .lbl{position:absolute;inset:0;display:grid;place-items:center;font-size:.6rem;letter-spacing:.2em;color:#fff;opacity:0;transition:opacity .3s}
+.cursor.big .lbl{opacity:1}
+
+/* ---------- Progress & Nav ---------- */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--gold),var(--gold-2));z-index:60}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:1.1rem clamp(1rem,4vw,3rem);transition:padding .5s var(--ease),background .5s,backdrop-filter .5s,transform .5s var(--ease);color:#f6ebdd}
+header.solid{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-block:.7rem;color:var(--ink);border-bottom:1px solid var(--line)}
+header.hide{transform:translateY(-100%)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--serif);font-size:1.5rem;letter-spacing:.28em;font-weight:500}
+.brand svg{width:30px;height:30px}
+nav ul{display:flex;gap:2rem;list-style:none}
+nav a{text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;position:relative;padding:.3rem 0}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.head-r{display:flex;align-items:center;gap:1rem}
+.toggle{width:62px;height:30px;border-radius:30px;border:1px solid currentColor;background:transparent;position:relative;cursor:pointer;color:inherit}
+.toggle i{position:absolute;top:3px;left:4px;width:22px;height:22px;border-radius:50%;background:#f2c46d;box-shadow:0 0 14px #f2c46d;transition:transform .6s var(--ease),background .6s,box-shadow .6s}
+.toggle i::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--bg);transform:translate(130%,-40%) scale(.2);transition:transform .6s var(--ease)}
+html.night .toggle i{transform:translateX(30px);background:#f3e6d6;box-shadow:0 0 14px rgba(243,230,214,.6)}
+html.night .toggle i::after{transform:translate(35%,-25%) scale(.9);background:var(--bg)}
+header:not(.solid) .toggle i::after{background:#2a1d15}
+.burger{display:none;background:none;border:0;color:inherit;width:34px;height:34px;cursor:pointer;position:relative}
+.burger span{position:absolute;left:5px;right:5px;height:1.5px;background:currentColor;transition:transform .4s var(--ease),top .4s}
+.burger span:first-child{top:12px}.burger span:last-child{top:21px}
+body.menu-open .burger span:first-child{top:16px;transform:rotate(45deg)}
+body.menu-open .burger span:last-child{top:16px;transform:rotate(-45deg)}
+@media (max-width:860px){
+  nav{position:fixed;inset:0;background:#1c130d;color:#f3e6d6;display:grid;place-items:center;clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .8s var(--ease)}
+  body.menu-open nav{clip-path:circle(150% at calc(100% - 40px) 34px)}
+  nav ul{flex-direction:column;text-align:center;gap:1.6rem}
+  nav a{font-family:var(--serif);font-size:2.4rem;letter-spacing:.06em;text-transform:none}
+  .burger{display:block;z-index:2}
+  body.menu-open header{color:#f3e6d6;background:transparent;backdrop-filter:none;border-color:transparent}
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;color:#f6ebdd;isolation:isolate}
+.hero .bg{position:absolute;inset:-6%;background:url(img/logo-wand.jpg) center 40%/cover;z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
+body.loaded .hero .bg{transform:scale(1.06)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,rgba(226,182,115,.18),transparent 60%),linear-gradient(180deg,rgba(23,16,12,.55),rgba(23,16,12,.15) 40%,rgba(23,16,12,.85))}
+#dust{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero-in{text-align:center;padding:0 1rem}
+.eyebrow{font-size:.72rem;letter-spacing:.45em;text-transform:uppercase;color:var(--gold-2)}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(4.2rem,17vw,15rem);line-height:.9;letter-spacing:.08em;margin:.8rem 0 .4rem;display:flex;justify-content:center;perspective:800px}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(80%) rotateX(-80deg);transform-origin:50% 100%;transition:transform 1.4s var(--ease),opacity 1.2s;text-shadow:0 0 40px rgba(226,182,115,.35)}
+.hero h1 .o{position:relative;color:transparent;width:.78em}
+.hero h1 .o svg{position:absolute;left:50%;top:52%;width:.82em;height:.82em;transform:translate(-50%,-50%);overflow:visible}
+.o .sunrays{transform-origin:50px 50px;animation:spin 30s linear infinite}
+body.loaded .hero h1 span{opacity:1;transform:none}
+.hero .sub{font-family:var(--serif);font-style:italic;font-size:clamp(1.2rem,2.6vw,1.9rem);opacity:0;transform:translateY(20px);transition:1.2s var(--ease) 1.2s}
+.hero .meta{margin-top:.6rem;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;opacity:0;transition:1.2s var(--ease) 1.4s}
+.hero .ctas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2.2rem;opacity:0;transform:translateY(20px);transition:1.2s var(--ease) 1.6s}
+body.loaded .hero .sub,body.loaded .hero .meta,body.loaded .hero .ctas{opacity:1;transform:none}
+.btn{--c:var(--gold-2);display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.9rem;border-radius:99px;border:1px solid var(--c);text-decoration:none;font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--c);border-radius:inherit;transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1}
+.btn:hover{color:#1c130d}.btn:hover::before{transform:none}
+.btn.fill{background:var(--c);color:#1c130d}.btn.fill::before{background:#fff}
+.btn.dark{--c:var(--ink);color:var(--ink)}.btn.dark:hover{color:var(--bg)}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.7rem;opacity:.8}
+.scroll-cue i{width:1px;height:54px;background:linear-gradient(var(--gold-2),transparent);animation:cue 2s var(--ease) infinite;transform-origin:top}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Marquee ---------- */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:1.3rem 0;background:var(--bg2);transition:background .9s}
+.marquee .track{display:flex;width:max-content;animation:mq 32s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(1.8rem,4vw,3.2rem);font-style:italic;padding:0 1.6rem;white-space:nowrap}
+.marquee b{color:var(--gold);font-weight:400;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- Generic ---------- */
+section{position:relative}
+.wrap{width:min(1200px,100% - 2rem);margin-inline:auto}
+.label{font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:.8rem}
+.label::before{content:"";width:34px;height:1px;background:currentColor}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.5vw,5.6rem);line-height:1;letter-spacing:-.01em}
+h2 em{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.line-mask{display:block;overflow:hidden;padding-bottom:.08em}
+.line-mask>span{display:block;transform:translateY(105%);transition:transform 1.2s var(--ease)}
+.in .line-mask>span,.line-mask.in>span{transform:none}
+.line-mask:nth-child(2)>span{transition-delay:.12s}.line-mask:nth-child(3)>span{transition-delay:.24s}
+
+/* ---------- About ---------- */
+.about{padding:clamp(6rem,14vw,11rem) 0;overflow-x:clip}
+.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.scrub{font-family:var(--serif);font-size:clamp(1.6rem,3.2vw,2.6rem);line-height:1.3;margin-top:2rem}
+.scrub .w{opacity:.14;transition:opacity .3s}
+.scrub .w.on{opacity:1}
+.about p.small{margin-top:2rem;color:var(--ink-soft);max-width:46ch}
+.stack{position:relative;aspect-ratio:4/5}
+.stack figure{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.stack figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.3);transition:transform 1.8s var(--ease)}
+.stack .a{inset:0 18% 18% 0;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s var(--ease)}
+.stack .b{inset:45% 0 0 40%;clip-path:inset(0 0 100% 0);transition:clip-path 1.5s var(--ease) .3s;border:6px solid var(--bg)}
+.stack.in .a,.stack.in .b{clip-path:inset(0)}
+.stack.in img{transform:scale(1)}
+.stamp{position:absolute;left:-2.5rem;bottom:6%;width:130px;height:130px;z-index:3;animation:spin 18s linear infinite}
+.stamp text{font-family:var(--sans);font-size:10.5px;letter-spacing:3.2px;fill:var(--ink);text-transform:uppercase}
+.stamp circle{fill:var(--bg);stroke:var(--gold)}
+@media (max-width:860px){.about .grid{grid-template-columns:1fr}.stamp{left:auto;right:.5rem;bottom:-1rem;width:100px;height:100px}}
+
+/* ---------- Signature sticky stack ---------- */
+.sig{padding-bottom:10vh}
+.sig-head{padding:4rem 0 3rem}
+.panel{position:sticky;top:0;height:100svh;display:grid;place-items:center;padding:6rem 1rem 2rem}
+.panel .card{width:min(1200px,100%);height:min(78svh,720px);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1.15fr 1fr;background:var(--card);box-shadow:0 40px 80px -30px rgba(0,0,0,.45);transform-origin:50% 0;will-change:transform;border:1px solid var(--line)}
+.panel .media{position:relative;overflow:hidden}
+.panel .media img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.panel .txt{padding:clamp(1.6rem,4vw,4rem);display:flex;flex-direction:column;justify-content:center;gap:1.2rem;position:relative}
+.panel .num{font-family:var(--serif);font-size:clamp(5rem,12vw,10rem);line-height:.8;color:transparent;-webkit-text-stroke:1px var(--gold);position:absolute;top:1.5rem;right:2rem;opacity:.5}
+.panel h3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,4.6vw,4rem);line-height:1}
+.panel p{color:var(--ink-soft);max-width:40ch}
+.panel ul{list-style:none;display:grid;gap:.5rem;margin-top:.4rem}
+.panel li{display:flex;gap:.8rem;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:.45rem}
+.panel li::before{content:"✦";color:var(--gold);font-size:.7rem}
+@media (max-width:860px){.panel .card{grid-template-columns:1fr;grid-template-rows:46% 54%;height:82svh}.panel .num{top:auto;bottom:1rem}}
+
+/* ---------- Menu cards ---------- */
+.menu{padding:clamp(5rem,10vw,8rem) 0;background:var(--bg2);transition:background .9s}
+.menu-top{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+.tabs{display:flex;gap:.4rem;flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;position:relative;padding:.35rem;border:1px solid var(--line);border-radius:99px}
+.tabs button{flex:0 0 auto;white-space:nowrap;position:relative;z-index:1;background:none;border:0;color:var(--ink);font:inherit;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;padding:.7rem 1.2rem;border-radius:99px;cursor:pointer;transition:color .4s}
+.tabs button.on{color:var(--bg)}
+.tabs .pill{position:absolute;top:.35rem;bottom:.35rem;border-radius:99px;background:var(--ink);transition:left .55s var(--ease),width .55s var(--ease)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.6rem;perspective:1200px}
+.mcard{position:relative;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);transform-style:preserve-3d;transition:transform .5s var(--ease),opacity .5s,box-shadow .5s;cursor:pointer}
+.mcard:hover{box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
+.mcard.gone{opacity:0;transform:scale(.85) translateY(30px);pointer-events:none;position:absolute;visibility:hidden}
+.mcard .ph{aspect-ratio:4/5;overflow:hidden}
+.mcard .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.mcard:hover .ph img{transform:scale(1.08)}
+.mcard .shine{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,236,200,.35),transparent 45%);opacity:0;transition:opacity .4s;mix-blend-mode:soft-light}
+.mcard:hover .shine{opacity:1}
+.mcard .info{padding:1.2rem 1.3rem 1.4rem;transform:translateZ(30px)}
+.mcard .tag{font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.mcard h4{font-family:var(--serif);font-weight:500;font-size:1.6rem;line-height:1.1;margin:.3rem 0}
+.mcard p{font-size:.9rem;color:var(--ink-soft)}
+.mcard.pop{animation:pop .7s var(--ease) both}
+@media (max-width:600px){.tabs button{padding:.6rem .85rem;font-size:.66rem;letter-spacing:.12em}}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(15deg)}}
+
+/* ---------- Horizontal gallery ---------- */
+.hgal{height:360vh}
+.hgal .sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2rem}
+.hgal .head{padding:0 clamp(1rem,4vw,3rem);display:flex;justify-content:space-between;align-items:end;gap:1rem}
+.hgal .count{font-family:var(--serif);font-size:1.2rem;color:var(--ink-soft)}
+.htrack{display:flex;gap:2vw;padding:0 clamp(1rem,4vw,3rem);will-change:transform}
+.htrack figure{flex:0 0 auto;height:58svh;border-radius:10px;overflow:hidden;position:relative}
+.htrack figure:nth-child(odd){margin-top:6svh}
+.htrack figure img{height:100%;width:auto;object-fit:cover;transform:scale(1.15);will-change:transform}
+.htrack figcaption{position:absolute;left:1rem;bottom:1rem;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.3rem;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.htrack .bigword{flex:0 0 auto;align-self:center;font-family:var(--serif);font-size:clamp(5rem,14vw,13rem);font-style:italic;color:transparent;-webkit-text-stroke:1px var(--gold);padding:0 3vw;line-height:1}
+.hbar{margin:0 clamp(1rem,4vw,3rem);height:1px;background:var(--line);position:relative}
+.hbar i{position:absolute;inset:0;background:var(--gold);transform-origin:0;transform:scaleX(0)}
+
+/* ---------- Facts ---------- */
+.facts{padding:clamp(5rem,10vw,8rem) 0;text-align:center}
+.facts .row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3.5rem}
+.fact{padding:2rem 1rem;border-left:1px solid var(--line)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,5vw,4.2rem);line-height:1;color:var(--gold)}
+.fact span{font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-soft)}
+@media (max-width:760px){.facts .row{grid-template-columns:1fr 1fr}.fact:nth-child(3){border-left:0}}
+
+/* ---------- Visit ---------- */
+.visit{padding:0 0 clamp(5rem,10vw,8rem)}
+.visit .box{display:grid;grid-template-columns:1fr 1.1fr;border-radius:16px;overflow:hidden;background:#1c130d;color:#f3e6d6;min-height:560px}
+.visit .left{padding:clamp(2rem,5vw,4.5rem);display:flex;flex-direction:column;gap:1.6rem;position:relative;overflow:hidden}
+.visit .left::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-180px;top:-180px;background:radial-gradient(circle,rgba(226,182,115,.35),transparent 65%);animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.2);opacity:.6}}
+.visit h2{color:#f3e6d6}
+.visit dl{display:grid;gap:1.1rem}
+.visit dt{font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:#e2b673}
+.visit dd{font-family:var(--serif);font-size:1.45rem;line-height:1.3}
+.open-now{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase}
+.open-now i{width:8px;height:8px;border-radius:50%;background:#7bc77b;box-shadow:0 0 0 0 rgba(123,199,123,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(123,199,123,0)}100%{box-shadow:0 0 0 0 rgba(123,199,123,0)}}
+.visit .map{position:relative;min-height:340px}
+.visit iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.35) saturate(.85) contrast(.95)}
+.visit .map-consent{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;background:linear-gradient(rgba(28,19,13,.55),rgba(28,19,13,.8)),url(img/fruehstueck-tuerkisch.jpg) center/cover}
+.visit .map-consent p{font-size:.85rem;opacity:.85;max-width:36ch;margin:1rem auto}
+@media (max-width:860px){.visit .box{grid-template-columns:1fr}}
+
+/* ---------- Footer ---------- */
+footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
+.foot-big{font-family:var(--serif);font-size:clamp(5rem,24vw,22rem);line-height:.8;letter-spacing:.05em;text-align:center;background:linear-gradient(180deg,var(--ink) 30%,transparent);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;user-select:none}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-top:2rem;font-size:.8rem;color:var(--ink-soft)}
+.foot-row a{text-decoration:none}.foot-row a:hover{color:var(--gold)}
+
+/* ---------- Lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:80;background:rgba(15,10,7,.92);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .5s}
+#lb.on{opacity:1;pointer-events:auto}
+#lb img{max-width:92vw;max-height:86vh;border-radius:8px;transform:scale(.9);transition:transform .6s var(--ease)}
+#lb.on img{transform:none}
+#lb button{position:absolute;top:1.2rem;right:1.4rem;background:none;border:1px solid #e2b673;color:#e2b673;width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="mark">
+    <svg viewBox="0 0 120 120">
+      <g class="rays"></g>
+      <circle class="draw" cx="60" cy="60" r="30"/>
+      <path class="draw" style="animation-delay:.4s" d="M74 36a30 30 0 1 0 0 48a24 24 0 1 1 0-48z"/>
+    </svg>
+    <div class="word"></div>
+    <div class="count">0%</div>
+  </div>
+</div>
+
+<div class="cursor"><span class="lbl">Ansehen</span></div><div class="cursor-dot"></div>
+<div id="progress"></div>
+
+<header id="top">
+  <a class="brand" href="#start" aria-label="Soluna Startseite">
+    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><circle cx="50" cy="50" r="22"/><path d="M62 30a22 22 0 1 0 0 40a17 17 0 1 1 0-40z" fill="currentColor" stroke="none" opacity=".85"/><g stroke-linecap="round"><line x1="50" y1="8" x2="50" y2="18"/><line x1="50" y1="82" x2="50" y2="92"/><line x1="8" y1="50" x2="18" y2="50"/><line x1="20" y1="20" x2="27" y2="27"/><line x1="20" y1="80" x2="27" y2="73"/></g></svg>
+    SOLUNA
+  </a>
+  <nav id="nav"><ul>
+    <li><a href="#geschichte">Über uns</a></li>
+    <li><a href="#signature">Highlights</a></li>
+    <li><a href="#karte">Karte</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#besuch">Besuch</a></li>
+  </ul></nav>
+  <div class="head-r">
+    <button class="toggle" id="toggle" aria-label="Tag- und Nachtmodus wechseln" title="Sol / Luna"><i></i></button>
+    <button class="burger" id="burger" aria-label="Menü öffnen"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="start">
+<section class="hero">
+  <div class="bg" id="heroBg"></div>
+  <canvas id="dust"></canvas>
+  <div class="hero-in">
+    <div class="eyebrow">Café &amp; Restaurant · Aschaffenburg</div>
+    <h1 aria-label="Soluna">
+      <span>S</span><span class="o"><svg viewBox="0 0 100 100" fill="none" stroke="#e2b673" stroke-width="2.4"><g class="sunrays" stroke-linecap="round"></g><circle cx="50" cy="50" r="30"/><path d="M66 24a30 30 0 1 0 0 52a24 24 0 1 1 0-52z" fill="#e2b673" stroke="none" opacity=".9"/></svg>O</span><span>L</span><span>U</span><span>N</span><span>A</span>
+    </h1>
+    <p class="sub">Von Sonnenaufgang bis Mondschein.</p>
+    <p class="meta">Frühstück · Patisserie · Matcha · Küche</p>
+    <div class="ctas">
+      <a class="btn fill magnetic" href="#karte">Zur Karte</a>
+      <a class="btn magnetic" href="https://maps.app.goo.gl/gokPSnHZR5LH18uC6" target="_blank" rel="noopener">Route planen</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#geschichte" style="color:inherit;text-decoration:none">Scroll<i></i></a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section class="about" id="geschichte">
+  <div class="wrap grid">
+    <div>
+      <div class="label reveal">Unsere Geschichte</div>
+      <p class="scrub" id="scrub">Bei Soluna treffen sich Sonne und Mond. Morgens ein reich gedeckter Frühstückstisch in der Sonne, nachmittags Pistazie, Matcha und frische Patisserie, abends warme Küche bei goldenem Licht. Ein Ort zum Ankommen, Teilen und Bleiben.</p>
+      <p class="small reveal">Helle Räume, viel Grün, eine Terrasse für die warmen Tage und eine Vitrine, an der man nicht vorbeikommt. Barrierefrei zugänglich, mitten in Aschaffenburg.</p>
+    </div>
+    <div class="stack" data-io>
+      <figure class="a"><img src="img/vitrine.jpg" alt="Kuchenvitrine mit Torten und Mousse-Törtchen" loading="lazy"></figure>
+      <figure class="b"><img src="img/matcha-latte.jpg" alt="Matcha Latte im hellen Gastraum" loading="lazy"></figure>
+      <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="63" stroke-width="1"/><defs><path id="circ" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Sol · Luna · Café · Restaurant · </textPath></text><text x="65" y="74" text-anchor="middle" style="font-family:var(--serif);font-size:26px;letter-spacing:0;fill:var(--gold)">✦</text></svg>
+    </div>
+  </div>
+</section>
+
+<section class="sig" id="signature">
+  <div class="wrap sig-head">
+    <div class="label reveal">Signature</div>
+    <h2 class="reveal"><span class="line-mask"><span>Drei Gründe,</span></span><span class="line-mask"><span><em>wiederzukommen.</em></span></span></h2>
+  </div>
+
+  <div class="panel"><div class="card">
+    <div class="media"><img src="img/fruehstueck-tuerkisch.jpg" alt="Türkisches Frühstück mit Menemen, Käse, Oliven und Simit" loading="lazy"></div>
+    <div class="txt"><span class="num">01</span>
+      <div class="label">Morgens</div>
+      <h3>Frühstück, das den Tisch füllt</h3>
+      <p>Der ganze Tisch voller kleiner Schalen, frisches Brot aus dem Korb und dazu Çay im Tulpenglas. Am schönsten auf der Terrasse.</p>
+      <ul><li>Türkisches Frühstück mit Menemen</li><li>Lachs-Frühstücksteller</li><li>Frisches Brot &amp; Simit</li></ul>
+    </div>
+  </div></div>
+
+  <div class="panel"><div class="card">
+    <div class="media"><img src="img/pistazien-cheesecake.jpg" alt="Pistazien-Cheesecake mit Schokoladensauce" loading="lazy"></div>
+    <div class="txt"><span class="num">02</span>
+      <div class="label">Nachmittags</div>
+      <h3>Patisserie aus der Vitrine</h3>
+      <p>Pistazien-Cheesecake mit knuspriger Krume, Red Velvet mit frischen Erdbeeren und glänzende Mousse-Törtchen in Fruchtform.</p>
+      <ul><li>Pistazien-Cheesecake</li><li>Red Velvet mit Beeren</li><li>Mango-Mousse</li></ul>
+    </div>
+  </div></div>
+
+  <div class="panel"><div class="card">
+    <div class="media"><img src="img/matcha-duo.jpg" alt="Iced Matcha Latte und Erdbeer-Matcha" loading="lazy"></div>
+    <div class="txt"><span class="num">03</span>
+      <div class="label">Immer</div>
+      <h3>Matcha in Schichten</h3>
+      <p>Grün, weiß, rot: Erdbeer-Matcha auf Eis, klassischer Iced Matcha Latte oder warm in der dunklen Tasse.</p>
+      <ul><li>Strawberry Matcha</li><li>Iced Matcha Latte</li><li>Matcha Latte warm</li></ul>
+    </div>
+  </div></div>
+</section>
+
+<section class="menu" id="karte">
+  <div class="wrap">
+    <div class="menu-top">
+      <div>
+        <div class="label reveal">Aus der Karte</div>
+        <h2 class="reveal"><span class="line-mask"><span>Lieblinge unserer</span></span><span class="line-mask"><span><em>Gäste</em></span></span></h2>
+      </div>
+      <div class="tabs" id="tabs">
+        <span class="pill"></span>
+        <button class="on" data-f="all">Alles</button>
+        <button data-f="fr">Frühstück</button>
+        <button data-f="su">Süßes</button>
+        <button data-f="dr">Drinks</button>
+        <button data-f="ku">Küche</button>
+      </div>
+    </div>
+    <div class="cards" id="cards">
+      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-tuerkisch.jpg" alt="Türkisches Frühstück" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h4>Türkisches Frühstück</h4><p>Menemen in der Kupferpfanne, Käse, Oliven, Sucuk, Honig, Kaymak und Çay.</p></div></article>
+      <article class="mcard" data-c="fr"><div class="ph"><img src="img/fruehstueck-lachs.jpg" alt="Lachs-Frühstücksteller" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Frühstück</div><h4>Lachs-Teller</h4><p>Räucherlachs, Ei, Feta, Oliven, Honig und Frischkäse, dazu Brot aus dem Korb.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/pistazien-cheesecake.jpg" alt="Pistazien-Cheesecake" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Pistazien-Cheesecake</h4><p>Cremig, mit gemahlener Pistazie on top und Schokoladensauce.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/kuchen-tisch.jpg" alt="Red Velvet, Pistazien-Cheesecake und Mango-Mousse" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Red Velvet &amp; Mousse</h4><p>Schichttorte mit Erdbeeren und das glänzende Mango-Törtchen.</p></div></article>
+      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-duo.jpg" alt="Erdbeer-Matcha und Iced Matcha" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h4>Strawberry Matcha</h4><p>Erdbeerpüree, Milch und Matcha in drei Schichten auf Eis.</p></div></article>
+      <article class="mcard" data-c="dr"><div class="ph"><img src="img/matcha-latte.jpg" alt="Warmer Matcha Latte" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Drinks</div><h4>Matcha Latte</h4><p>Warm und cremig, mit Matcha-Staub auf dem Milchschaum.</p></div></article>
+      <article class="mcard" data-c="ku"><div class="ph"><img src="img/salat.jpg" alt="Salat mit Hähnchen, Croutons und Dressing" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Küche</div><h4>Hähnchen-Salat</h4><p>Knackiger Salat, Hähnchenstreifen, Croutons, Tomate und hausgemachtes Dressing.</p></div></article>
+      <article class="mcard" data-c="su"><div class="ph"><img src="img/vitrine.jpg" alt="Kuchenvitrine" loading="lazy"></div><div class="shine"></div><div class="info"><div class="tag">Patisserie</div><h4>Die Vitrine</h4><p>Torten, Törtchen und Baklava. Jeden Tag ein bisschen anders.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="hgal" id="galerie">
+  <div class="sticky">
+    <div class="head">
+      <div><div class="label">Galerie</div><h2>Ein Blick <em>hinein</em></h2></div>
+      <div class="count" id="hcount">01 / 08</div>
+    </div>
+    <div class="htrack" id="htrack">
+      <figure><img src="img/kuchen-tisch.jpg" alt="Kuchen und Matcha am Tisch" loading="lazy"><figcaption>Kaffeeklatsch</figcaption></figure>
+      <figure><img src="img/fruehstueck-tuerkisch.jpg" alt="Frühstück auf der Terrasse" loading="lazy"><figcaption>Terrasse</figcaption></figure>
+      <div class="bigword">sol</div>
+      <figure><img src="img/matcha-latte.jpg" alt="Gastraum mit Matcha" loading="lazy"><figcaption>Der Gastraum</figcaption></figure>
+      <figure><img src="img/vitrine.jpg" alt="Kuchenvitrine" loading="lazy"><figcaption>Die Vitrine</figcaption></figure>
+      <figure><img src="img/fruehstueck-lachs.jpg" alt="Lachs-Frühstück" loading="lazy"><figcaption>Lachs-Teller</figcaption></figure>
+      <div class="bigword">luna</div>
+      <figure><img src="img/salat.jpg" alt="Salat" loading="lazy"><figcaption>Frisch gemacht</figcaption></figure>
+      <figure><img src="img/matcha-duo.jpg" alt="Matcha-Drinks" loading="lazy"><figcaption>Matcha-Duo</figcaption></figure>
+      <figure><img src="img/logo-wand.jpg" alt="Soluna Logo an der Wand" loading="lazy"><figcaption>Soluna</figcaption></figure>
+    </div>
+    <div class="hbar"><i id="hbar"></i></div>
+  </div>
+</section>
+
+<section class="facts">
+  <div class="wrap">
+    <div class="label reveal" style="justify-content:center">Gut zu wissen</div>
+    <h2 class="reveal"><span class="line-mask"><span>Komm einfach <em>vorbei.</em></span></span></h2>
+    <div class="row">
+      <div class="fact reveal"><b><span data-count="22">0</span>:00</b><span>Geöffnet bis</span></div>
+      <div class="fact reveal"><b>€<span data-count="10">0</span>–<span data-count="20">0</span></b><span>pro Person</span></div>
+      <div class="fact reveal"><b>☀</b><span>Sonnenterrasse</span></div>
+      <div class="fact reveal"><b>♿</b><span>Barrierefrei</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="besuch">
+  <div class="wrap">
+    <div class="box reveal">
+      <div class="left">
+        <div class="label" style="color:#e2b673">Besuch</div>
+        <h2>Wir freuen uns <em>auf dich.</em></h2>
+        <span class="open-now" id="openNow"><i></i><span>Heute geöffnet bis 22:00</span></span>
+        <dl>
+          <div><dt>Adresse</dt><dd>Daimlerstraße 4<br>63741 Aschaffenburg</dd></div>
+          <div><dt>Öffnungszeiten</dt><dd>Bis 22:00 Uhr<br><small style="font-family:var(--sans);font-size:.8rem;opacity:.7">Aktuelle Zeiten siehe Google Maps</small></dd></div>
+          <div><dt>Angebot</dt><dd>Frühstück · Patisserie · Matcha · Restaurant · Terrasse</dd></div>
+        </dl>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap">
+          <a class="btn fill magnetic" href="https://maps.app.goo.gl/gokPSnHZR5LH18uC6" target="_blank" rel="noopener">Route starten</a>
+          <a class="btn magnetic" href="https://maps.app.goo.gl/gokPSnHZR5LH18uC6" target="_blank" rel="noopener">Bewertungen</a>
+        </div>
+      </div>
+      <div class="map" id="map">
+        <div class="map-consent">
+          <div>
+            <div class="label" style="color:#e2b673;justify-content:center">Karte</div>
+            <p>Beim Laden der Karte werden Daten an Google übertragen.</p>
+            <button class="btn fill" id="loadMap" type="button" style="cursor:pointer">Karte laden</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big">SOLUNA</div>
+    <div class="foot-row">
+      <span>© <span id="yr"></span> Soluna – Café &amp; Restaurant · Daimlerstraße 4, 63741 Aschaffenburg</span>
+      <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a> · <a href="#start">Nach oben ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><button aria-label="Schließen">✕</button><img alt=""></div>
+
+<script>
+(() => {
+const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+
+/* ---- Tag/Nacht: Sol tagsüber, Luna ab 18 Uhr ---- */
+let saved = null; try { saved = localStorage.getItem('soluna-theme'); } catch (e) {}
+const h = new Date().getHours();
+if (saved ? saved === 'night' : (h >= 18 || h < 6)) root.classList.add('night');
+$('#toggle').addEventListener('click', () => {
+  root.classList.toggle('night');
+  try { localStorage.setItem('soluna-theme', root.classList.contains('night') ? 'night' : 'day'); } catch (e) {}
+});
+
+/* ---- Preloader ---- */
+const rays = $('#loader .rays');
+for (let i = 0; i < 16; i++) {
+  const a = i / 16 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l.setAttribute('x1', 60 + Math.cos(a) * 38); l.setAttribute('y1', 60 + Math.sin(a) * 38);
+  l.setAttribute('x2', 60 + Math.cos(a) * (i % 2 ? 46 : 52)); l.setAttribute('y2', 60 + Math.sin(a) * (i % 2 ? 46 : 52));
+  l.style.animationDelay = (0.6 + i * 0.04) + 's'; rays.appendChild(l);
+}
+const sr = $('.sunrays');
+for (let i = 0; i < 12; i++) {
+  const a = i / 12 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  l.setAttribute('x1', 50 + Math.cos(a) * 36); l.setAttribute('y1', 50 + Math.sin(a) * 36);
+  l.setAttribute('x2', 50 + Math.cos(a) * (i % 2 ? 42 : 48)); l.setAttribute('y2', 50 + Math.sin(a) * (i % 2 ? 42 : 48));
+  sr.appendChild(l);
+}
+$('#loader .word').innerHTML = [...'SOLUNA'].map((c, i) => `<span style="animation-delay:${.3 + i * .08}s">${c}</span>`).join('');
+const cnt = $('#loader .count'); let p = 0;
+const finish = () => { cnt.textContent = '100%'; document.body.classList.add('loaded'); setTimeout(() => $('#loader').style.display = 'none', 1300); };
+if (reduce) finish(); else {
+  const t = setInterval(() => { p = Math.min(100, p + Math.random() * 14); cnt.textContent = Math.floor(p) + '%'; if (p >= 100) { clearInterval(t); setTimeout(finish, 250); } }, 110);
+}
+$$('.hero h1 span').forEach((s, i) => s.style.transitionDelay = (.35 + i * .09) + 's');
+
+/* ---- Marquee ---- */
+const words = ['Frühstück', 'Patisserie', 'Matcha', 'Café', 'Restaurant', 'Terrasse'];
+const chunk = words.map(w => `<span>${w}</span><span><b>✦</b></span>`).join('');
+$('#mq').innerHTML = chunk + chunk + chunk + chunk;
+
+/* ---- Wort-für-Wort-Scrub ---- */
+const scrub = $('#scrub');
+scrub.innerHTML = scrub.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+const sw = $$('.w', scrub);
+
+/* ---- Reveal per IntersectionObserver ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
+$$('.reveal, [data-io]').forEach(el => io.observe(el));
+$$('.fact').forEach((f, i) => f.style.transitionDelay = i * .12 + 's');
+
+/* ---- Zähler ---- */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const end = +e.target.dataset.count, t0 = performance.now(), d = 1600;
+  const step = t => { const k = Math.min(1, (t - t0) / d), v = 1 - Math.pow(1 - k, 4); e.target.textContent = Math.round(end * v); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}), { threshold: .6 });
+$$('[data-count]').forEach(el => cio.observe(el));
+
+/* ---- Goldstaub im Hero ---- */
+const cv = $('#dust'), ctx = cv.getContext('2d'); let W, H, parts = [], mouse = { x: -999, y: -999 };
+const dpr = Math.min(2, devicePixelRatio || 1);
+const size = () => { W = cv.offsetWidth; H = cv.offsetHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+size(); addEventListener('resize', size);
+const N = innerWidth < 700 ? 45 : 110;
+for (let i = 0; i < N; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.8 + .3, vx: (Math.random() - .5) * .25, vy: -Math.random() * .4 - .1, a: Math.random() * Math.PI * 2 });
+$('.hero').addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+let heroVisible = true;
+new IntersectionObserver(([e]) => heroVisible = e.isIntersecting).observe($('.hero'));
+const dust = () => {
+  if (heroVisible) {
+    ctx.clearRect(0, 0, W, H);
+    for (const q of parts) {
+      q.a += .02; q.x += q.vx + Math.sin(q.a) * .15; q.y += q.vy;
+      const dx = q.x - mouse.x, dy = q.y - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120) { q.x += dx / d * 1.6; q.y += dy / d * 1.6; }
+      if (q.y < -10) { q.y = H + 10; q.x = Math.random() * W; }
+      if (q.x < -10) q.x = W + 10; if (q.x > W + 10) q.x = -10;
+      const g = .45 + Math.sin(q.a * 2) * .35;
+      ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, 7);
+      ctx.fillStyle = `rgba(242,200,130,${g})`; ctx.shadowBlur = 8; ctx.shadowColor = '#f2c882'; ctx.fill();
+    }
+  }
+  requestAnimationFrame(dust);
+};
+if (!reduce) dust();
+
+/* ---- Cursor ---- */
+const cur = $('.cursor'), dot = $('.cursor-dot'); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
+addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`; });
+$$('.mcard, .htrack figure, .stack figure').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+
+/* ---- Magnetische Buttons ---- */
+if (matchMedia('(pointer:fine)').matches) $$('.magnetic').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .3}px,${(e.clientY - r.top - r.height / 2) * .4}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 600); });
+});
+
+/* ---- 3D-Tilt der Karten ---- */
+$$('.mcard').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    c.style.transform = `rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 14}deg) translateY(-6px)`;
+    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+  });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+
+/* ---- Tabs ---- */
+const tabs = $('#tabs'), pill = $('.pill', tabs);
+const movePill = b => { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; };
+movePill($('button.on', tabs)); addEventListener('resize', () => movePill($('button.on', tabs)));
+document.fonts && document.fonts.ready.then(() => movePill($('button.on', tabs)));
+$$('button', tabs).forEach(b => b.addEventListener('click', () => {
+  $$('button', tabs).forEach(x => x.classList.remove('on')); b.classList.add('on'); movePill(b);
+  let k = 0;
+  $$('.mcard').forEach(c => {
+    const show = b.dataset.f === 'all' || c.dataset.c === b.dataset.f;
+    c.classList.remove('pop'); c.classList.toggle('gone', !show);
+    if (show) { void c.offsetWidth; c.style.animationDelay = (k++ * .07) + 's'; c.classList.add('pop'); }
+  });
+}));
+
+/* ---- Lightbox ---- */
+const lb = $('#lb'), lbi = $('img', lb);
+$$('.mcard img, .htrack img, .stack img').forEach(img => img.closest('.mcard, figure').addEventListener('click', () => { lbi.src = img.src; lbi.alt = img.alt; lb.classList.add('on'); }));
+const closeLb = () => lb.classList.remove('on');
+lb.addEventListener('click', e => { if (e.target !== lbi) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeLb(); document.body.classList.remove('menu-open'); } });
+
+/* ---- Mobile Menü ---- */
+$('#burger').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+$$('#nav a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-open')));
+
+/* ---- Karte erst nach Klick (DSGVO) ---- */
+$('#loadMap').addEventListener('click', () => {
+  $('#map').innerHTML = '<iframe title="Karte: Soluna, Daimlerstraße 4, Aschaffenburg" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Soluna%20Cafe%20%26%20Restaurant%2C%20Daimlerstra%C3%9Fe%204%2C%2063741%20Aschaffenburg&z=16&output=embed"></iframe>';
+});
+
+/* ---- Öffnungsstatus ---- */
+if (h >= 22) $('#openNow span').textContent = 'Jetzt geschlossen · Bis morgen!';
+$('#yr').textContent = new Date().getFullYear();
+
+/* ---- Scroll-Loop: Parallax, Sticky-Stack, horizontale Galerie ---- */
+const header = $('header'), prog = $('#progress'), heroBg = $('#heroBg');
+const panels = $$('.panel'), hgal = $('.hgal'), htrack = $('#htrack'), hbar = $('#hbar'), hcount = $('#hcount');
+const hfigs = $$('figure', htrack);
+let lastY = 0, sy = scrollY;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const loop = () => {
+  const y = scrollY, vh = innerHeight;
+  sy += (y - sy) * .12;
+  cx += (tx - cx) * .18; cy += (ty - cy) * .18;
+  cur.style.transform = `translate(${cx}px,${cy}px) translate(-50%,-50%)`;
+
+  prog.style.transform = `scaleX(${y / (document.documentElement.scrollHeight - vh)})`;
+  header.classList.toggle('solid', y > vh * .7);
+  header.classList.toggle('hide', y > lastY && y > vh && !document.body.classList.contains('menu-open'));
+  lastY = y;
+
+  if (!reduce) {
+    if (y < vh) heroBg.style.translate = `0 ${y * .35}px`;
+
+    // Wort-Scrub
+    const r = scrub.getBoundingClientRect(), k = clamp((vh * .85 - r.top) / (r.height + vh * .35), 0, 1);
+    const lit = Math.floor(k * sw.length);
+    sw.forEach((w, i) => w.classList.toggle('on', i < lit));
+
+    // Gestapelte Panels
+    panels.forEach((pn, i) => {
+      const card = pn.firstElementChild, img = $('img', pn), next = panels[i + 1];
+      const pr = pn.getBoundingClientRect();
+      img.style.transform = `translateY(${clamp(pr.top / vh, -1, 1) * -8 - 8}%)`;
+      if (next) {
+        const nt = next.getBoundingClientRect().top, kk = clamp(1 - nt / vh, 0, 1);
+        card.style.transform = `scale(${1 - kk * .08}) translateY(${-kk * 3}vh)`;
+        card.style.filter = `brightness(${1 - kk * .35})`;
+      }
+    });
+  }
+
+  // Horizontale Galerie
+  const gr = hgal.getBoundingClientRect(), total = hgal.offsetHeight - vh;
+  const gk = clamp(-gr.top / total, 0, 1), dist = htrack.scrollWidth - innerWidth;
+  htrack.style.transform = `translateX(${-gk * dist}px)`;
+  hbar.style.transform = `scaleX(${gk})`;
+  hcount.textContent = String(Math.min(hfigs.length, Math.floor(gk * hfigs.length) + 1)).padStart(2, '0') + ' / ' + String(hfigs.length).padStart(2, '0');
+  if (!reduce && gr.top < vh && gr.bottom > 0) hfigs.forEach(f => {
+    const fr = f.getBoundingClientRect(), c = (fr.left + fr.width / 2) / innerWidth - .5;
+    f.firstElementChild.style.transform = `scale(1.15) translateX(${c * -8}%)`;
+  });
+
+  requestAnimationFrame(loop);
+};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
