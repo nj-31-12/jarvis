@@ -18,7 +18,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
 (async () => {
   await new Promise(r => server.listen(0, r));
   const URL = `http://localhost:${server.address().port}/`;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
   console.log('\n1 · Layout und Fehler auf allen Bildschirmgrößen');
   for (const w of [320, 375, 414, 768, 1024, 1280, 1440, 1920]) {
@@ -178,6 +178,46 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     ok(seo.ld.address.streetAddress === 'Daimlerstraße 4', 'strukturierte Daten für Google vorhanden');
     ok(!seo.alt && !seo.wh, 'alle Bilder haben Alt-Text und feste Größe', `ohne alt: ${seo.alt}, ohne Größe: ${seo.wh}`);
     for (const f of ['robots.txt', 'sitemap.xml', 'site.webmanifest', 'favicon.svg', 'favicon.ico', 'apple-touch-icon.png', '.htaccess']) ok(fs.existsSync(path.join(ROOT, f)), `${f} vorhanden`);
+    await page.close();
+  }
+
+  console.log('\n7 · 3D-Rundgang');
+  for (const [w, h] of [[1280, 800], [390, 844]]) {
+    const page = await browser.newPage({ viewport: { width: w, height: h } });
+    const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
+    await page.goto(URL); await page.waitForTimeout(2600);
+    const before = await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('three.module')));
+    ok(!before, `${w}px: 3D-Bibliothek wird erst beim Klick geladen`);
+    await page.click('#tourBtn');
+    await page.waitForFunction(() => document.querySelector('#tour .t-load.done'), null, { timeout: 30000 }).catch(() => {});
+    ok(await page.isVisible('#tour.on canvas'), `${w}px: Rundgang öffnet als Vollbild`);
+    const px = await page.evaluate(() => { const c = document.querySelector('#tour canvas'); const g = c.getContext('webgl2', { preserveDrawingBuffer: true }) || c.getContext('webgl'); return !!g; });
+    ok(px, `${w}px: WebGL läuft`);
+    await page.waitForTimeout(6000);
+    await page.screenshot({ path: path.join(require('os').tmpdir(), `tour-${w}.png`) });
+    const shot = await page.screenshot({ clip: { x: 0, y: h * .3, width: w, height: h * .3 } });
+    ok(shot.length > 15000, `${w}px: 3D-Szene ist gezeichnet (nicht leer)`, shot.length + ' Bytes');
+    await page.evaluate(() => window.__tour._debug.goSpot(2)); await page.waitForTimeout(7000);
+    ok(await page.isVisible('#tour .t-card.on') && (await page.textContent('#tour .t-card h3')).includes('Vitrine'), `${w}px: Station „Vitrine“ zeigt Infokarte`);
+    const pos = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
+    ok(Math.abs(pos[0] + 6) < .2 && Math.abs(pos[2] + 2.7) < .2, `${w}px: Kamera fährt zur Vitrine`, pos.map(v => v.toFixed(2)).join(','));
+    await page.click('#tour .t-nav button[data-go="1"]'); await page.waitForTimeout(500);
+    ok((await page.textContent('#tour .t-nav span')).includes('Matcha'), `${w}px: Pfeil springt zur nächsten Station`);
+    if (w > 800) {
+      await page.evaluate(() => window.__tour._debug.goSpot(5)); await page.waitForTimeout(6500);
+      const p0 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
+      await page.keyboard.down('w'); await page.waitForTimeout(1500); await page.keyboard.up('w');
+      const p1 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
+      ok(p1[2] < p0[2] - .3, 'Taste W läuft vorwärts', `${p0[2].toFixed(2)} → ${p1[2].toFixed(2)}`);
+      await page.keyboard.down('w'); await page.waitForTimeout(6000); await page.keyboard.up('w');
+      const p2 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
+      ok(p2[2] > -6.7, 'man läuft nicht durch die Wand', p2[2].toFixed(2));
+      await page.click('#tour .t-card .t-x').catch(() => {}); await page.waitForTimeout(600);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+      if (await page.isVisible('#tour.on')) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
+      ok(!(await page.isVisible('#tour.on')), 'Escape schließt den Rundgang');
+    }
+    ok(!errs.length, `${w}px: keine Fehler im Rundgang`, errs.join(' | '));
     await page.close();
   }
 

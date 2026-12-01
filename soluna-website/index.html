@@ -198,6 +198,24 @@ h2 em{color:var(--gold)}
 .stamp circle{fill:var(--bg);stroke:var(--gold)}
 @media (max-width:860px){.about .grid{grid-template-columns:1fr}.stamp{left:auto;right:.5rem;bottom:-1rem;width:100px;height:100px}}
 
+/* ---------- 3D-Rundgang Teaser ---------- */
+.tour{padding:0 0 clamp(4rem,8vw,6rem)}
+.tour .box{position:relative;border-radius:18px;overflow:hidden;min-height:min(78svh,640px);display:grid;place-items:center;text-align:center;color:#f6ebdd;isolation:isolate;padding:3rem 1.2rem}
+.tour .box::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 60%,rgba(226,182,115,.22),transparent 60%),linear-gradient(180deg,rgba(18,12,9,.55),rgba(18,12,9,.85))}
+.tour .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.15);transition:transform 6s var(--ease)}
+.tour .box.in img{transform:scale(1.02)}
+.tour .doorway{width:min(260px,52vw);aspect-ratio:3/4;margin:0 auto 1.6rem;position:relative;border:1px solid rgba(226,182,115,.6);border-radius:130px 130px 6px 6px;perspective:700px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;box-shadow:0 0 60px rgba(226,182,115,.25) inset}
+.tour .doorway::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,rgba(255,214,150,.55),transparent 65%);opacity:0;transition:opacity 1.2s}
+.tour .doorway i{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(226,182,115,.35);transition:transform 1.4s var(--ease);transform-origin:left center}
+.tour .doorway i:last-child{transform-origin:right center}
+.tour .box:hover .doorway i:first-child,.tour .box.in .doorway i:first-child{transform:rotateY(-70deg)}
+.tour .box:hover .doorway i:last-child,.tour .box.in .doorway i:last-child{transform:rotateY(70deg)}
+.tour .box.in .doorway::after,.tour .box:hover .doorway::after{opacity:1}
+.tour h2{color:#f6ebdd}
+.tour p{max-width:44ch;margin:1rem auto 2rem;opacity:.88}
+.tour .btn{cursor:pointer;font-family:inherit}
+.tour small{display:block;margin-top:1.2rem;font-size:.7rem;letter-spacing:.15em;opacity:.6}
+
 /* ---------- Signature sticky stack ---------- */
 .sig{padding-bottom:10vh}
 .sig-head{padding:4rem 0 3rem}
@@ -383,6 +401,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </a>
   <nav id="nav"><ul>
     <li><a href="#geschichte">Über uns</a></li>
+    <li><a href="#rundgang">3D-Rundgang</a></li>
     <li><a href="#signature">Highlights</a></li>
     <li><a href="#karte">Karte</a></li>
     <li><a href="#galerie">Galerie</a></li>
@@ -429,6 +448,22 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <figure class="a"><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 760px) 92vw, 50vw" width="738" height="925" decoding="async" alt="Kuchenvitrine mit Torten und Mousse-Törtchen" loading="lazy"></figure>
       <figure class="b"><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Matcha Latte im hellen Gastraum" loading="lazy"></figure>
       <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="63" stroke-width="1"/><defs><path id="circ" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Sol · Luna · Café · Restaurant · </textPath></text><text x="65" y="74" text-anchor="middle" style="font-family:var(--serif);font-size:26px;letter-spacing:0;fill:var(--gold)">✦</text></svg>
+    </div>
+  </div>
+</section>
+
+<section class="tour" id="rundgang">
+  <div class="wrap">
+    <div class="box" data-io>
+      <img src="img/logo-wand.jpg" srcset="img/logo-wand-720.webp 720w, img/logo-wand.webp 1316w" sizes="100vw" width="1316" height="1642" alt="" loading="lazy" decoding="async">
+      <div>
+        <div class="doorway" aria-hidden="true"><i></i><i></i></div>
+        <div class="label" style="color:#e2b673;justify-content:center">Virtueller Rundgang</div>
+        <h2>Komm <em>rein.</em></h2>
+        <p>Geh in 3D über die Terrasse durch die Tür, schau in die Vitrine, an die Matcha-Bar und such dir deinen Lieblingstisch aus.</p>
+        <button class="btn fill magnetic" id="tourBtn" type="button">▶&nbsp; 3D-Rundgang starten</button>
+        <small>Illustrierte 3D-Ansicht · funktioniert am Handy und am Computer</small>
+      </div>
     </div>
   </div>
 </section>
@@ -896,6 +931,16 @@ rf.addEventListener('submit', async e => {
   $('#resBox').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
 });
 $('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
+
+/* ---- 3D-Rundgang (lädt erst beim Klick) ---- */
+const tourBtn = $('#tourBtn');
+tourBtn.addEventListener('click', async () => {
+  const txt = tourBtn.innerHTML; tourBtn.textContent = 'Wird geladen …';
+  try { const m = await import('./js/tour.js'); m.openTour(); window.__tour = m; }
+  catch (e) { alert('Der 3D-Rundgang läuft nur, wenn die Seite online aufgerufen wird.'); }
+  tourBtn.innerHTML = txt;
+});
+if (location.hash === '#3d') tourBtn.click();
 
 /* ---- Öffnungsstatus ---- */
 if (h >= 22) $('#openNow span').textContent = 'Jetzt geschlossen · Bis morgen!';

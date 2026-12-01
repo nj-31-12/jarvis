@@ -3,6 +3,15 @@
 Statische One-Page-Webseite für Soluna, Daimlerstraße 4, 63741 Aschaffenburg.
 Kein Build nötig: `index.html` und den Ordner `img/` auf einen beliebigen Webspace hochladen.
 
+## 3D-Rundgang
+Button „3D-Rundgang starten“ (Bereich `#rundgang`, direkt aufrufbar mit `…/#3d`).
+- Begehbare, illustrierte 3D-Nachbildung: Terrasse mit Lichterketten, Eingang mit Glastüren, Gastraum, Vitrine, Matcha-Bar, Soluna-Wand mit Leuchtschrift, Galerie mit echten Fotos
+- 8 Stationen mit Infokarten, Pfeile zum Durchklicken, „Tisch reservieren“ direkt aus dem Rundgang
+- Steuerung: Ziehen/Wischen zum Umsehen, Klicken/Tippen zum Gehen, W A S D oder Pfeiltasten, Mausrad
+- Tag/Nacht-Schalter wirkt auch im 3D-Raum (Sonne vs. Lampen, Sterne, Mond)
+- Three.js liegt lokal in `vendor/` und lädt erst beim Klick (die Startseite bleibt schnell)
+- Code: `js/tour.js`. Läuft nur über einen Webserver, nicht per Doppelklick auf die Datei.
+
 ## Animationen
 - Preloader mit gezeichnetem Sonne/Mond-Logo und aufgehendem Vorhang
 - Hero mit 3D-Buchstaben, Ken-Burns-Zoom, Parallax und interaktivem Goldstaub (Canvas)
@@ -31,6 +40,7 @@ Kein Build nötig: `index.html` und den Ordner `img/` auf einen beliebigen Websp
 | `favicon.*`, `apple-touch-icon.png`, `icon-512.png`, `site.webmanifest` | Icons für Browser und Handy-Startbildschirm |
 | `robots.txt`, `sitemap.xml` | für Suchmaschinen |
 | `.htaccess` | Caching, Komprimierung, 404 und Sicherheits-Header auf Apache-Webspace |
+| `js/tour.js`, `vendor/` | 3D-Rundgang und Three.js |
 | `tests/run.js` | automatische Tests |
 
 ## Tests
@@ -39,10 +49,10 @@ npm install
 npx playwright install chromium   # einmalig
 npm test
 ```
-Geprüft werden (76 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
+Geprüft werden (95 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
 alle Bilder und Dateien vorhanden, Barrierefreiheit nach WCAG 2.1 AA mit axe im Tag- und Nachtmodus,
 die komplette Reservierung (Pflichtfelder, E-Mail, große Gruppen, vergangene Uhrzeiten, Versand, Serverfehler),
-Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404 und SEO-Grundlagen.
+Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404, SEO-Grundlagen und der 3D-Rundgang (Laden, Stationen, Laufen, Wände, Schließen).
 
 Lighthouse (lokal gemessen): Performance 99, Barrierefreiheit 100, Best Practices 100, SEO 100.
 
