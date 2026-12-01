@@ -25,6 +25,13 @@ Bereich `#fragen`: Antworten aus den Instagram-Q&As, spart Rückfragen per Telef
 
 Alle Formulare (Reservierung, Club, Geschenkkarte, Event) nutzen denselben Empfänger aus `RES` (siehe unten).
 
+## Videos im Hintergrund (quer, weichgezeichnet)
+- Startbild: Der Rundgang-Film läuft am Computer quer und weichgezeichnet hinter „SOLUNA“, am Handy scharf im Hochformat. Er startet erst 1,5 s nach dem Laden der Seite, damit die Seite schnell bleibt.
+- Live-Bereich: Das gerade laufende Video wird zusätzlich groß, quer und stark weichgezeichnet hinter den ganzen Bereich gemalt (Ambient-Effekt), ohne zusätzlichen Download.
+
+## Rechtliches
+`impressum.html`, `datenschutz.html` (erweitert um Club/Newsletter, Geschenkkarten, Events, Videos, Instagram), `agb.html` (Reservierung, Geschenkkarten, Club, Events, Allergene), `kontakt.html`. Alle sind Vorlagen: gelb markierte Stellen ausfüllen und vor dem Livegang prüfen lassen.
+
 ## Live-Videos (Story-Player)
 Bereich `#live`: echte Videos im Instagram-Story-Stil in einem Bogen-Rahmen, mit Fortschrittsbalken, Tippen/Wischen zum Weiterschalten, Kapitel-Liste und Pause-Knopf. Startet automatisch, wenn der Bereich sichtbar ist, und lädt erst dann.
 1. Ein Gang durchs Café (`video/rundgang.mp4`)
@@ -43,7 +50,7 @@ Die Clips stammen aus der Instagram-Bildschirmaufnahme (ohne Instagram-Oberfläc
 - `prefers-reduced-motion` wird respektiert
 
 ## Vor dem Livegang (Checkliste)
-- [ ] `impressum.html` und `datenschutz.html`: alle gelb markierten Stellen ausfüllen, Datenschutz prüfen lassen
+- [ ] `impressum.html`, `datenschutz.html`, `agb.html`, `kontakt.html`: alle gelb markierten Stellen ausfüllen, rechtlich prüfen lassen
 - [ ] Öffnungszeiten, Ruhetage und Telefonnummer eintragen (Seite + `RES` im Skript)
 - [ ] Reservierungs-Empfänger einrichten (siehe unten)
 - [ ] Bildrechte klären: einige Fotos stammen von Gästen auf Google Maps
@@ -69,7 +76,7 @@ npm install
 npx playwright install chromium   # einmalig
 npm test
 ```
-Geprüft werden (101 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
+Geprüft werden (108 Tests): kein seitliches Scrollen und keine Fehler auf 8 Bildschirmbreiten von 320 bis 1920 px,
 alle Bilder und Dateien vorhanden, Barrierefreiheit nach WCAG 2.1 AA mit axe im Tag- und Nachtmodus,
 die komplette Reservierung (Pflichtfelder, E-Mail, große Gruppen, vergangene Uhrzeiten, Versand, Serverfehler),
 Tastaturbedienung, Handy-Menü, Betrieb ohne JavaScript, reduzierte Bewegung, Unterseiten, 404, SEO-Grundlagen, Stulle der Woche, Soluna Card, Events und der Live-Video-Player.

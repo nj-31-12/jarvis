@@ -204,6 +204,12 @@ h2 em{color:var(--gold)}
 .hero .bg{background-position:center 42%!important}
 .hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:brightness(.62) saturate(1.05);opacity:0;transition:opacity 1.2s}
 .hero-vid.on{opacity:1}
+@media (min-width:761px){.hero-vid{filter:blur(14px) brightness(.5) saturate(1.15);transform:scale(1.15)}.hero-vid.on{opacity:.95}}
+.amb{position:relative;isolation:isolate}
+.amb-bg{position:absolute;inset:-8%;z-index:-1;width:116%;height:116%;filter:blur(46px) saturate(1.35);opacity:0;transition:opacity 1.2s;pointer-events:none}
+.amb-bg.on{opacity:.6}
+.amb::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 30%,color-mix(in srgb,var(--bg2) 72%,transparent) 55%,color-mix(in srgb,var(--bg2) 85%,transparent));pointer-events:none}
+@media (max-width:860px){.amb::before{background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--bg2) 85%,transparent) 60%)}}
 .hero .grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
 .amb{padding:clamp(5rem,10vw,8rem) 0;background:var(--bg2);transition:background .9s;overflow:hidden}
@@ -567,6 +573,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
 </section>
 
 <section class="amb" id="live">
+  <canvas class="amb-bg" id="ambBg" width="64" height="36" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="grid">
       <div class="amb-wrap reveal">
@@ -912,7 +919,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
     <div class="foot-big">SOLUNA</div>
     <div class="foot-row">
       <span>© <span id="yr"></span> Soluna – Café &amp; Restaurant · Daimlerstraße 4, 63741 Aschaffenburg</span>
-      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="#start">Nach oben ↑</a></span>
+      <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="kontakt.html">Kontakt</a> · <a href="#start">Nach oben ↑</a></span>
     </div>
     <p class="credit">Webdesign &amp; 3D by <b>PNJ</b></p>
   </div>
@@ -1122,9 +1129,11 @@ $('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion 
 const saveData = navigator.connection && navigator.connection.saveData;
 {
   const hv = $('#heroVid');
-  if (!reduce && !saveData && matchMedia('(max-width: 760px)').matches) {
+  if (!reduce && !saveData) {
     const hio = new IntersectionObserver(([e]) => { if (e.isIntersecting) { if (!hv.src) hv.src = 'video/rundgang.mp4'; hv.play().catch(() => {}); } else if (hv.src) hv.pause(); }, { threshold: .25 });
-    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true }); hio.observe(hv);
+    hv.addEventListener('playing', () => hv.classList.add('on'), { once: true });
+    const startHero = () => setTimeout(() => hio.observe(hv), 1500);
+    document.readyState === 'complete' ? startHero() : addEventListener('load', startHero, { once: true });
   }
   const CLIPS = [
     ['video/rundgang.mp4', 'video/rundgang-poster.jpg', 'Ein Gang durchs Café'],
@@ -1161,6 +1170,10 @@ const saveData = navigator.connection && navigator.connection.saveData;
   frame.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(dx) > 50) { swiped = Date.now(); paused = false; setBtn(); load(cur + (dx < 0 ? 1 : -1)); } });
   frame.tabIndex = -1;
   new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (inView && !paused) { if (!loaded) load(cur); else v.play().catch(() => {}); } else if (!inView) v.pause(); }, { threshold: .35 }).observe(frame);
+  // Ambient: aktuelles Video quer und weichgezeichnet hinter dem Bereich
+  const bg = $('#ambBg'), bctx = bg.getContext('2d');
+  const amb = () => { if (inView && !v.paused && v.readyState >= 2) { try { bctx.drawImage(v, 0, 0, 64, 36); bg.classList.add('on'); } catch (e) {} } requestAnimationFrame(amb); };
+  if (!reduce) requestAnimationFrame(amb);
   setBtn(); window.__live = { get cur() { return cur; }, load };
 }
 

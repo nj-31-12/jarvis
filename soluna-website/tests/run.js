@@ -54,7 +54,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     ok(!v.length, `${theme === 'day' ? 'Tag' : 'Nacht'}modus ${w}px: keine schweren Verstöße`, v.map(x => `${x.id} (${x.nodes.length}): ${x.nodes[0].target}`).join(' | '));
     await ctx.close();
   }
-  for (const f of ['impressum.html', 'datenschutz.html', '404.html']) {
+  for (const f of ['impressum.html', 'datenschutz.html', 'agb.html', 'kontakt.html', '404.html']) {
     const page = await browser.newPage(); await page.goto(URL + f); await page.addScriptTag({ content: axeSrc });
     const v = (await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] }))).violations.filter(x => ['serious', 'critical'].includes(x.impact));
     ok(!v.length, `${f}: keine schweren Verstöße`, v.map(x => x.id).join(', ')); await page.close();
@@ -158,7 +158,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
   console.log('\n6 · Dateien, Unterseiten, SEO');
   {
     const page = await browser.newPage();
-    for (const f of ['impressum.html', 'datenschutz.html']) { const r = await page.goto(URL + f); ok(r.status() === 200 && (await page.title()).includes('Soluna'), `${f} erreichbar`); }
+    for (const f of ['impressum.html', 'datenschutz.html', 'agb.html', 'kontakt.html']) { const r = await page.goto(URL + f); ok(r.status() === 200 && (await page.title()).includes('Soluna'), `${f} erreichbar`); }
     const r404 = await page.goto(URL + 'gibt-es-nicht/'); ok(r404.status() === 404 && (await page.textContent('h1')).includes('Mondschein'), '404-Seite wird angezeigt');
     ok(await page.evaluate(() => [...document.styleSheets].length > 0 && getComputedStyle(document.body).fontFamily.includes('Jost')), '404-Seite hat Schriften auch in Unterordnern');
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -221,7 +221,7 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
     const bad = []; page.on('response', r => r.status() >= 400 && bad.push(r.url()));
     await page.goto(URL); await page.waitForTimeout(2600);
-    ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('.mp4')))), 'Videos laden erst, wenn man hinscrollt');
+    ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('live-')))), 'Live-Clips laden erst, wenn man hinscrollt');
     await page.locator('#liveFrame').scrollIntoViewIfNeeded(); await page.waitForTimeout(2500);
     ok(await page.evaluate(() => { const v = document.getElementById('liveVid'); return v.src.includes('rundgang') && !v.paused; }), 'Erstes Video startet automatisch im Bild');
     await page.click('.lnext'); await page.waitForTimeout(1500);
@@ -235,6 +235,11 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     for (const f of ['rundgang', 'live-vitrine', 'live-serpme', 'live-woche']) ok(fs.existsSync(path.join(ROOT, 'video', f + '.mp4')), `video/${f}.mp4 vorhanden`);
     ok(!errs.length && !bad.length, 'keine Fehler beim Abspielen', [...errs, ...bad].join(' | '));
     ok(!(await page.$('#tourBtn')) && !(await page.$('#cakeStage')), '3D-Rundgang und 3D-Kuchen sind entfernt');
+    await page.click('#livePlay'); await page.waitForTimeout(1500);
+    ok(await page.evaluate(() => document.getElementById('ambBg').classList.contains('on')), 'Video läuft weichgezeichnet im Hintergrund mit');
+    await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(2500);
+    ok(await page.evaluate(() => { const h = document.getElementById('heroVid'); return !!h.src && getComputedStyle(h).filter.includes('blur'); }), 'Startbild am Computer mit weichgezeichnetem Querformat-Video');
+    ok(await page.evaluate(() => ['agb.html', 'kontakt.html', 'impressum.html', 'datenschutz.html'].every(f => document.querySelector(`footer a[href="${f}"]`))), 'Footer verlinkt Impressum, Datenschutz, AGB und Kontakt');
     await page.close();
   }
 
