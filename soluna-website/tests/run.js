@@ -197,21 +197,21 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     await page.screenshot({ path: path.join(require('os').tmpdir(), `tour-${w}.png`) });
     const shot = await page.screenshot({ clip: { x: 0, y: h * .3, width: w, height: h * .3 } });
     ok(shot.length > 15000, `${w}px: 3D-Szene ist gezeichnet (nicht leer)`, shot.length + ' Bytes');
-    await page.evaluate(() => window.__tour._debug.goSpot(2)); await page.waitForTimeout(7000);
-    ok(await page.isVisible('#tour .t-card.on') && (await page.textContent('#tour .t-card h3')).includes('Vitrine'), `${w}px: Station „Vitrine“ zeigt Infokarte`);
+    await page.evaluate(() => window.__tour._debug.goSpot(3)); await page.waitForFunction(() => !window.__tour._debug.st.tween, null, { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(1500);
+    ok(await page.isVisible('#tour .t-card.on') && (await page.textContent('#tour .t-card .t-tag')).includes('Patisserie'), `${w}px: Station „Vitrine“ zeigt Infokarte`);
     const pos = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-    ok(Math.abs(pos[0] + 6) < .2 && Math.abs(pos[2] + 2.7) < .2, `${w}px: Kamera fährt zur Vitrine`, pos.map(v => v.toFixed(2)).join(','));
+    ok(Math.abs(pos[0] + 1) < .2 && Math.abs(pos[2] + 2.5) < .2, `${w}px: Kamera fährt zur Vitrine`, pos.map(v => v.toFixed(2)).join(','));
     await page.click('#tour .t-nav button[data-go="1"]'); await page.waitForTimeout(500);
-    ok((await page.textContent('#tour .t-nav span')).includes('Matcha'), `${w}px: Pfeil springt zur nächsten Station`);
+    ok((await page.textContent('#tour .t-nav span')).includes('Bar'), `${w}px: Pfeil springt zur nächsten Station`);
     if (w > 800) {
-      await page.evaluate(() => window.__tour._debug.goSpot(5)); await page.waitForTimeout(6500);
+      await page.evaluate(() => window.__tour._debug.goSpot(3)); await page.waitForFunction(() => !window.__tour._debug.st.tween, null, { timeout: 40000 }).catch(() => {}); await page.waitForTimeout(500);
       const p0 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
       await page.keyboard.down('w'); await page.waitForTimeout(1500); await page.keyboard.up('w');
       const p1 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
       ok(p1[2] < p0[2] - .3, 'Taste W läuft vorwärts', `${p0[2].toFixed(2)} → ${p1[2].toFixed(2)}`);
       await page.keyboard.down('w'); await page.waitForTimeout(6000); await page.keyboard.up('w');
       const p2 = await page.evaluate(() => window.__tour._debug.st.pos.toArray());
-      ok(p2[2] > -6.7, 'man läuft nicht durch die Wand', p2[2].toFixed(2));
+      ok(p2[2] > -5.6, 'man läuft nicht durch Vitrine und Wand', p2[2].toFixed(2));
       await page.click('#tour .t-card .t-x').catch(() => {}); await page.waitForTimeout(600);
       await page.keyboard.press('Escape'); await page.waitForTimeout(300);
       if (await page.isVisible('#tour.on')) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }

@@ -8,7 +8,7 @@
 <meta name="description" content="Soluna Café &amp; Restaurant in Aschaffenburg: türkisches Frühstück, Patisserie, Matcha und warme Küche. Jetzt online einen Tisch reservieren.">
 <meta property="og:title" content="Soluna – Café & Restaurant">
 <meta property="og:description" content="Von Sonnenaufgang bis Mondschein. Frühstück, Patisserie & Matcha in Aschaffenburg.">
-<meta property="og:image" content="https://www.soluna-aschaffenburg.de/img/logo-wand.jpg">
+<meta property="og:image" content="https://www.soluna-aschaffenburg.de/img/innen-olivenbaum.jpg">
 <meta name="theme-color" content="#2a1d15">
 <link rel="canonical" href="https://www.soluna-aschaffenburg.de/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -21,13 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/logo-wand-720.webp" media="(max-width: 760px)">
-<link rel="preload" as="image" href="img/logo-wand.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="video/rundgang-poster.jpg" media="(max-width: 760px)">
+<link rel="preload" as="image" href="img/innen-olivenbaum.webp" media="(min-width: 761px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CafeOrCoffeeShop","name":"Soluna – Café & Restaurant",
  "address":{"@type":"PostalAddress","streetAddress":"Daimlerstraße 4","postalCode":"63741","addressLocality":"Aschaffenburg","addressCountry":"DE"},
  "priceRange":"€10–20","servesCuisine":["Frühstück","Patisserie","Türkisch","Café"],
- "hasMap":"https://maps.app.goo.gl/gokPSnHZR5LH18uC6"}
+ "hasMap":"https://maps.app.goo.gl/gokPSnHZR5LH18uC6",
+ "image":["https://www.soluna-aschaffenburg.de/img/innen-olivenbaum.jpg","https://www.soluna-aschaffenburg.de/img/soluna-schild.jpg"]}
 </script>
 <style>
 @font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/cormorant.woff2) format("woff2")}
@@ -132,7 +133,7 @@ body.menu-open .burger span:last-child{top:16px;transform:rotate(-45deg)}
 
 /* ---------- Hero ---------- */
 .hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;color:#f6ebdd;isolation:isolate}
-.hero .bg{position:absolute;inset:-6%;background:url(img/logo-wand.jpg) center 40%/cover;background-image:image-set(url(img/logo-wand.webp) type("image/webp"),url(img/logo-wand.jpg) type("image/jpeg"));z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
+.hero .bg{position:absolute;inset:-6%;background:url(img/innen-olivenbaum.jpg) center 42%/cover;background-image:image-set(url(img/innen-olivenbaum.webp) type("image/webp"),url(img/innen-olivenbaum.jpg) type("image/jpeg"));z-index:-3;transform:scale(1.25);filter:brightness(.55) saturate(1.1);transition:transform 2.6s var(--ease)}
 body.loaded .hero .bg{transform:scale(1.06)}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 45%,rgba(226,182,115,.18),transparent 60%),linear-gradient(180deg,rgba(23,16,12,.55),rgba(23,16,12,.15) 40%,rgba(23,16,12,.85))}
 #dust{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
@@ -198,6 +199,34 @@ h2 em{color:var(--gold)}
 .stamp circle{fill:var(--bg);stroke:var(--gold)}
 @media (max-width:860px){.about .grid{grid-template-columns:1fr}.stamp{left:auto;right:.5rem;bottom:-1rem;width:100px;height:100px}}
 
+/* ---------- Hero-Video & Ambiente ---------- */
+.hero .bg{background-position:center 42%!important}
+.hero-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:brightness(.62) saturate(1.05);opacity:0;transition:opacity 1.2s}
+.hero-vid.on{opacity:1}
+.hero .grain{position:absolute;inset:-50%;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+.amb{padding:clamp(5rem,10vw,8rem) 0;background:var(--bg2);transition:background .9s;overflow:hidden}
+.amb .grid{display:grid;grid-template-columns:minmax(260px,420px) 1fr;gap:clamp(2.5rem,7vw,6.5rem);align-items:center}
+.arch-frame{position:relative;aspect-ratio:9/16;border-radius:999px 999px 18px 18px;overflow:hidden;box-shadow:0 50px 90px -40px rgba(0,0,0,.55),0 0 0 1px var(--line);isolation:isolate}
+.arch-frame::after{content:"";position:absolute;inset:10px;border-radius:999px 999px 12px 12px;border:1px solid rgba(226,182,115,.65);pointer-events:none}
+.arch-frame video,.arch-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch-frame .play{position:absolute;right:1.2rem;bottom:1.2rem;z-index:2;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(18,12,9,.45);backdrop-filter:blur(6px);color:#fff;cursor:pointer;font-size:.9rem}
+.arch-glow{position:absolute;inset:-12% -20%;z-index:-1;background:radial-gradient(ellipse at 50% 40%,var(--glow),transparent 62%);filter:blur(20px)}
+.amb-wrap{position:relative}
+.amb ul{list-style:none;display:grid;gap:1.4rem;margin:2.2rem 0 2.6rem}
+.amb li{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+.amb li b{font-family:var(--serif);font-weight:400;font-size:1.5rem;color:var(--gold);line-height:1}
+.amb li h3{font-family:var(--serif);font-weight:500;font-size:1.45rem;line-height:1.1}
+.amb li p{color:var(--ink-soft);font-size:.95rem;margin-top:.2rem}
+.amb .btn{cursor:pointer;font-family:inherit}
+.amb-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:clamp(3.5rem,7vw,5.5rem)}
+.amb-strip figure{aspect-ratio:3/4;border-radius:10px;overflow:hidden;position:relative;cursor:pointer}
+.amb-strip img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.amb-strip figure:hover img{transform:scale(1.07)}
+.amb-strip figcaption{position:absolute;left:.9rem;bottom:.8rem;color:#fff;font-family:var(--serif);font-style:italic;font-size:1.15rem;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.amb-strip figure:nth-child(even){transform:translateY(2.2rem)}
+@media (max-width:860px){.amb .grid{grid-template-columns:1fr}.arch-frame{max-width:340px;margin:0 auto}.amb-strip{grid-template-columns:1fr 1fr}.amb-strip figure:nth-child(even){transform:translateY(1.4rem)}}
+
 /* ---------- 3D-Rundgang Teaser ---------- */
 .tour{padding:0 0 clamp(4rem,8vw,6rem)}
 .tour .box{position:relative;border-radius:18px;overflow:hidden;min-height:min(78svh,640px);display:grid;place-items:center;text-align:center;color:#f6ebdd;isolation:isolate;padding:3rem 1.2rem}
@@ -257,7 +286,7 @@ h2 em{color:var(--gold)}
 @keyframes pop{from{opacity:0;transform:translateY(40px) rotateX(15deg)}}
 
 /* ---------- Horizontal gallery ---------- */
-.hgal{height:360vh}
+.hgal{height:460vh}
 .hgal .sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:2rem}
 .hgal .head{padding:0 clamp(1rem,4vw,3rem);display:flex;justify-content:space-between;align-items:end;gap:1rem}
 .hgal .count{font-family:var(--serif);font-size:1.2rem;color:var(--ink-soft)}
@@ -401,6 +430,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   </a>
   <nav id="nav"><ul>
     <li><a href="#geschichte">Über uns</a></li>
+    <li><a href="#ambiente">Ambiente</a></li>
     <li><a href="#rundgang">3D-Rundgang</a></li>
     <li><a href="#signature">Highlights</a></li>
     <li><a href="#karte">Karte</a></li>
@@ -418,6 +448,8 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
 <main id="start">
 <section class="hero">
   <div class="bg" id="heroBg"></div>
+  <video class="hero-vid" id="heroVid" muted playsinline loop preload="none" poster="video/rundgang-poster.jpg" aria-hidden="true"></video>
+  <div class="grain" aria-hidden="true"></div>
   <canvas id="dust"></canvas>
   <div class="hero-in">
     <div class="eyebrow">Café &amp; Restaurant · Aschaffenburg</div>
@@ -445,9 +477,39 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
       <p class="small reveal">Helle Räume, viel Grün, eine Terrasse für die warmen Tage und eine Vitrine, an der man nicht vorbeikommt. Barrierefrei zugänglich, mitten in Aschaffenburg.</p>
     </div>
     <div class="stack" data-io>
-      <figure class="a"><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 760px) 92vw, 50vw" width="738" height="925" decoding="async" alt="Kuchenvitrine mit Torten und Mousse-Törtchen" loading="lazy"></figure>
+      <figure class="a"><img src="img/soluna-schild.jpg" srcset="img/soluna-schild-720.webp 720w, img/soluna-schild.webp 1152w" sizes="(max-width: 760px) 92vw, 40vw" width="1152" height="2048" decoding="async" alt="Leuchtendes SOLUNA-Schild über den Kuchenvitrinen" loading="lazy"></figure>
       <figure class="b"><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 760px) 92vw, 50vw" width="1316" height="1642" decoding="async" alt="Matcha Latte im hellen Gastraum" loading="lazy"></figure>
       <svg class="stamp" viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="65" r="63" stroke-width="1"/><defs><path id="circ" d="M65,65 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Sol · Luna · Café · Restaurant · </textPath></text><text x="65" y="74" text-anchor="middle" style="font-family:var(--serif);font-size:26px;letter-spacing:0;fill:var(--gold)">✦</text></svg>
+    </div>
+  </div>
+</section>
+
+<section class="amb" id="ambiente">
+  <div class="wrap">
+    <div class="grid">
+      <div class="amb-wrap reveal">
+        <div class="arch-glow" aria-hidden="true"></div>
+        <div class="arch-frame">
+          <video id="ambVid" muted playsinline loop preload="none" poster="video/rundgang-poster.jpg" aria-label="Kurzer Film: ein Gang durch das Soluna"></video>
+          <button class="play" id="ambPlay" type="button" aria-label="Film pausieren">❚❚</button>
+        </div>
+      </div>
+      <div>
+        <div class="label reveal">Ambiente</div>
+        <h2 class="reveal"><span class="line-mask"><span>Ein Raum zum</span></span><span class="line-mask"><span><em>Ankommen.</em></span></span></h2>
+        <ul>
+          <li class="reveal"><b>I</b><div><h3>Der Olivenbaum im Lichthof</h3><p>Unter dem Glasdach, rundherum die grüne Samt-Lounge. Das Herz des Soluna.</p></div></li>
+          <li class="reveal"><b>II</b><div><h3>Goldenes Licht, warme Materialien</h3><p>Holzwolle-Decke, Putz mit Struktur, Bouclé und Leder. Abends leuchtet alles golden.</p></div></li>
+          <li class="reveal"><b>III</b><div><h3>Die Bogen-Nischen</h3><p>Beleuchtete Bögen und Lederstühle für ruhige Stunden zu zweit.</p></div></li>
+        </ul>
+        <button class="btn dark magnetic reveal" type="button" data-tour>▶&nbsp; Selbst durchgehen in 3D</button>
+      </div>
+    </div>
+    <div class="amb-strip">
+      <figure class="reveal"><img src="img/innen-olivenbaum.jpg" srcset="img/innen-olivenbaum-720.webp 720w, img/innen-olivenbaum.webp 1152w" sizes="(max-width: 860px) 46vw, 24vw" width="1152" height="2048" decoding="async" alt="Olivenbaum im Lichthof mit grüner Samt-Lounge" loading="lazy"><figcaption>Lichthof</figcaption></figure>
+      <figure class="reveal"><img src="img/bar.jpg" srcset="img/bar-720.webp 720w, img/bar.webp 1152w" sizes="(max-width: 860px) 46vw, 24vw" width="1152" height="2048" decoding="async" alt="Bar mit beleuchteter Putzfront und Regalen" loading="lazy"><figcaption>Die Bar</figcaption></figure>
+      <figure class="reveal"><img src="img/bogen-nischen.jpg" srcset="img/bogen-nischen-720.webp 720w, img/bogen-nischen.webp 1152w" sizes="(max-width: 860px) 46vw, 24vw" width="1152" height="2048" decoding="async" alt="Beleuchtete Bogen-Nischen mit Lederstühlen" loading="lazy"><figcaption>Bogen-Nischen</figcaption></figure>
+      <figure class="reveal"><img src="img/innen-fenster.jpg" srcset="img/innen-fenster-720.webp 720w, img/innen-fenster.webp 1152w" sizes="(max-width: 860px) 46vw, 24vw" width="1152" height="2048" decoding="async" alt="Gastraum an der Fensterfront mit Pflanzen" loading="lazy"><figcaption>Fensterfront</figcaption></figure>
     </div>
   </div>
 </section>
@@ -455,7 +517,7 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
 <section class="tour" id="rundgang">
   <div class="wrap">
     <div class="box" data-io>
-      <img src="img/logo-wand.jpg" srcset="img/logo-wand-720.webp 720w, img/logo-wand.webp 1316w" sizes="100vw" width="1316" height="1642" alt="" loading="lazy" decoding="async">
+      <img src="img/bar.jpg" srcset="img/bar-720.webp 720w, img/bar.webp 1152w" sizes="100vw" width="1152" height="2048" decoding="async" alt="" loading="lazy">
       <div>
         <div class="doorway" aria-hidden="true"><i></i><i></i></div>
         <div class="label" style="color:#e2b673;justify-content:center">Virtueller Rundgang</div>
@@ -538,19 +600,22 @@ footer{padding:4rem 0 2.5rem;border-top:1px solid var(--line);overflow:hidden}
   <div class="sticky">
     <div class="head">
       <div><div class="label">Galerie</div><h2>Ein Blick <em>hinein</em></h2></div>
-      <div class="count" id="hcount">01 / 08</div>
+      <div class="count" id="hcount">01 / 11</div>
     </div>
     <div class="htrack" id="htrack">
       <figure><img src="img/kuchen-tisch.jpg" srcset="img/kuchen-tisch-720.webp 720w, img/kuchen-tisch.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Kuchen und Matcha am Tisch" loading="lazy"><figcaption>Kaffeeklatsch</figcaption></figure>
       <figure><img src="img/fruehstueck-tuerkisch.jpg" srcset="img/fruehstueck-tuerkisch-720.webp 720w, img/fruehstueck-tuerkisch.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Frühstück auf der Terrasse" loading="lazy"><figcaption>Terrasse</figcaption></figure>
       <div class="bigword">sol</div>
+      <figure><img src="img/soluna-schild.jpg" srcset="img/soluna-schild-720.webp 720w, img/soluna-schild.webp 1152w" sizes="(max-width: 760px) 80vw, 33vh" width="1152" height="2048" decoding="async" alt="Soluna-Schild und Vitrinen" loading="lazy"><figcaption>Unter dem Schild</figcaption></figure>
       <figure><img src="img/matcha-latte.jpg" srcset="img/matcha-latte-720.webp 720w, img/matcha-latte.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Gastraum mit Matcha" loading="lazy"><figcaption>Der Gastraum</figcaption></figure>
       <figure><img src="img/vitrine.jpg" srcset="img/vitrine-720.webp 720w, img/vitrine.webp 738w" sizes="(max-width: 760px) 80vw, 48vh" width="738" height="925" decoding="async" alt="Kuchenvitrine" loading="lazy"><figcaption>Die Vitrine</figcaption></figure>
       <figure><img src="img/fruehstueck-lachs.jpg" srcset="img/fruehstueck-lachs-720.webp 720w, img/fruehstueck-lachs.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Lachs-Frühstück" loading="lazy"><figcaption>Lachs-Teller</figcaption></figure>
       <div class="bigword">luna</div>
+      <figure><img src="img/bar.jpg" srcset="img/bar-720.webp 720w, img/bar.webp 1152w" sizes="(max-width: 760px) 80vw, 33vh" width="1152" height="2048" decoding="async" alt="Die Bar" loading="lazy"><figcaption>Die Bar</figcaption></figure>
       <figure><img src="img/salat.jpg" srcset="img/salat-720.webp 720w, img/salat.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Salat" loading="lazy"><figcaption>Frisch gemacht</figcaption></figure>
       <figure><img src="img/matcha-duo.jpg" srcset="img/matcha-duo-720.webp 720w, img/matcha-duo.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1115" decoding="async" alt="Matcha-Drinks" loading="lazy"><figcaption>Matcha-Duo</figcaption></figure>
-      <figure><img src="img/logo-wand.jpg" srcset="img/logo-wand-720.webp 720w, img/logo-wand.webp 1316w" sizes="(max-width: 760px) 80vw, 48vh" width="1316" height="1642" decoding="async" alt="Soluna Logo an der Wand" loading="lazy"><figcaption>Soluna</figcaption></figure>
+      <figure><img src="img/innen-olivenbaum.jpg" srcset="img/innen-olivenbaum-720.webp 720w, img/innen-olivenbaum.webp 1152w" sizes="(max-width: 760px) 80vw, 33vh" width="1152" height="2048" decoding="async" alt="Olivenbaum im Lichthof" loading="lazy"><figcaption>Der Lichthof</figcaption></figure>
+      <figure><img src="img/bogen-nischen.jpg" srcset="img/bogen-nischen-720.webp 720w, img/bogen-nischen.webp 1152w" sizes="(max-width: 760px) 80vw, 33vh" width="1152" height="2048" decoding="async" alt="Bogen-Nischen" loading="lazy"><figcaption>Bogen-Nischen</figcaption></figure>
     </div>
     <div class="hbar"><i id="hbar"></i></div>
   </div>
@@ -775,7 +840,7 @@ if (!reduce) dust();
 /* ---- Cursor ---- */
 const cur = $('.cursor'), dot = $('.cursor-dot'); let cx = innerWidth / 2, cy = innerHeight / 2, tx = cx, ty = cy;
 addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; dot.style.transform = `translate(${tx}px,${ty}px) translate(-50%,-50%)`; });
-$$('.mcard, .htrack figure, .stack figure').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
+$$('.mcard, .htrack figure, .stack figure, .amb-strip figure').forEach(el => { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); });
 
 /* ---- Magnetische Buttons ---- */
 if (matchMedia('(pointer:fine)').matches) $$('.magnetic').forEach(b => {
@@ -812,7 +877,7 @@ $$('button', tabs).forEach(b => b.addEventListener('click', () => {
 const lb = $('#lb'), lbi = $('img', lb);
 let lbFrom = null;
 const openLb = (img, from) => { lbi.src = img.currentSrc || img.src; lbi.alt = img.alt; lbi.hidden = false; lb.classList.add('on'); lbFrom = from; $('button', lb).focus(); };
-$$('.mcard img, .htrack img, .stack img').forEach(img => {
+$$('.mcard img, .htrack img, .stack img, .amb-strip img').forEach(img => {
   const host = img.closest('.mcard, figure');
   host.tabIndex = 0; host.setAttribute('role', 'button'); host.setAttribute('aria-haspopup', 'dialog');
   host.addEventListener('click', () => openLb(img, host));
@@ -932,6 +997,21 @@ rf.addEventListener('submit', async e => {
 });
 $('#resAgain').onclick = () => { rf.reset(); state.occasion = []; $$('#occasion .chip').forEach(x => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); }); rDate.value = iso(start); renderSlots(); $('#resBox').classList.remove('done'); };
 
+/* ---- Videos: erst laden, wenn sichtbar; am Handy als Hero ---- */
+const saveData = navigator.connection && navigator.connection.saveData;
+const VID = 'video/rundgang.mp4';
+const ambVid = $('#ambVid'), ambPlay = $('#ambPlay');
+if (!reduce && !saveData) {
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (!v.src) v.src = VID; v.play().catch(() => {}); } else if (v.src) v.pause();
+  }), { threshold: .25 });
+  vio.observe(ambVid);
+  if (matchMedia('(max-width: 760px)').matches) { const hv = $('#heroVid'); hv.addEventListener('playing', () => hv.classList.add('on'), { once: true }); vio.observe(hv); }
+}
+ambPlay.addEventListener('click', () => { if (!ambVid.src) ambVid.src = VID; if (ambVid.paused) { ambVid.play(); ambPlay.textContent = '❚❚'; ambPlay.setAttribute('aria-label', 'Film pausieren'); } else { ambVid.pause(); ambPlay.textContent = '▶'; ambPlay.setAttribute('aria-label', 'Film abspielen'); } });
+if (reduce || saveData) { ambPlay.textContent = '▶'; ambPlay.setAttribute('aria-label', 'Film abspielen'); }
+
 /* ---- 3D-Rundgang (lädt erst beim Klick) ---- */
 const tourBtn = $('#tourBtn');
 tourBtn.addEventListener('click', async () => {
@@ -940,6 +1020,7 @@ tourBtn.addEventListener('click', async () => {
   catch (e) { alert('Der 3D-Rundgang läuft nur, wenn die Seite online aufgerufen wird.'); }
   tourBtn.innerHTML = txt;
 });
+$$('[data-tour]').forEach(b => b.addEventListener('click', () => tourBtn.click()));
 if (location.hash === '#3d') tourBtn.click();
 
 /* ---- Öffnungsstatus ---- */

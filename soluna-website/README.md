@@ -3,9 +3,14 @@
 Statische One-Page-Webseite für Soluna, Daimlerstraße 4, 63741 Aschaffenburg.
 Kein Build nötig: `index.html` und den Ordner `img/` auf einen beliebigen Webspace hochladen.
 
+## Echte Fotos und Film
+- `video/rundgang.mp4` (2 MB, ohne Ton): Film durch das Café. Läuft am Handy als Hintergrund im Startbild und auf allen Geräten im Bogen-Rahmen im Bereich „Ambiente“. Er wird erst geladen, wenn er sichtbar ist. Bei „Datensparen“ oder „reduzierter Bewegung“ startet er nicht automatisch.
+- Innenfotos: `innen-olivenbaum`, `bar`, `soluna-schild`, `bogen-nischen`, `innen-fenster`.
+
 ## 3D-Rundgang
 Button „3D-Rundgang starten“ (Bereich `#rundgang`, direkt aufrufbar mit `…/#3d`).
-- Begehbare, illustrierte 3D-Nachbildung: Terrasse mit Lichterketten, Eingang mit Glastüren, Gastraum, Vitrine, Matcha-Bar, Soluna-Wand mit Leuchtschrift, Galerie mit echten Fotos
+- Nachgebaut nach den echten Fotos und dem Video: Holzwolle-Decke mit Downlights, Lichthof mit Olivenbaum und grüner Samt-Lounge, Bar mit Putzfront und LED, goldenes SOLUNA-Schild über zwei Vitrinen, Halbmond-Relief, beleuchtete Bogen-Nischen mit Lederstühlen, Bouclé-Stühle, Fensterfront, Schiebetüren, Terrasse mit Lichterkette
+- Realistisches Licht: Spiegelungen im Boden (Environment Map), Leucht-Effekt (Bloom) und Schatten am Computer; am Handy eine leichtere Variante
 - 8 Stationen mit Infokarten, Pfeile zum Durchklicken, „Tisch reservieren“ direkt aus dem Rundgang
 - Steuerung: Ziehen/Wischen zum Umsehen, Klicken/Tippen zum Gehen, W A S D oder Pfeiltasten, Mausrad
 - Tag/Nacht-Schalter wirkt auch im 3D-Raum (Sonne vs. Lampen, Sterne, Mond)
