@@ -124,13 +124,14 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     await page.goto(URL); await page.waitForTimeout(2600);
     await page.keyboard.press('Tab');
     ok(await page.evaluate(() => document.activeElement.className) === 'skip', 'erster Tab landet auf „Zum Inhalt springen“');
-    const card = page.locator('.mcard').first(); await card.focus(); await page.keyboard.press('Enter');
+    const card = page.locator('.stack figure').first(); await card.focus(); await page.keyboard.press('Enter');
     ok(await page.isVisible('#lb.on'), 'Bild öffnet mit Enter');
     await page.keyboard.press('Escape');
-    ok(!(await page.isVisible('#lb.on')) && await page.evaluate(() => document.activeElement.classList.contains('mcard')), 'Escape schließt und Fokus kehrt zurück');
-    await page.click('#tabs button[data-f="dr"]'); await page.waitForTimeout(800);
-    const vis = await page.locator('.mcard:not(.gone)').count();
-    ok(vis === 2, 'Filter „Drinks“ zeigt nur Getränke', vis + ' Karten');
+    ok(!(await page.isVisible('#lb.on')) && await page.evaluate(() => !!document.activeElement.closest('.stack')), 'Escape schließt und Fokus kehrt zurück');
+    await page.click('.cake-list button[data-i="2"]'); await page.waitForTimeout(600);
+    ok((await page.textContent('#cakeName')) === 'Mango-Mousse' && await page.getAttribute('.cake-list button[data-i="2"]', 'aria-selected') === 'true', 'Kuchen-Auswahl wechselt Name und Markierung');
+    await page.click('#cakeNext'); await page.waitForTimeout(600);
+    ok((await page.textContent('#cakeName')) === 'Schokoladentorte', 'Pfeil zeigt den nächsten Kuchen');
     const before = await page.getAttribute('#toggle', 'aria-pressed'); await page.click('#toggle');
     ok(before !== await page.getAttribute('#toggle', 'aria-pressed'), 'Tag/Nacht-Schalter meldet seinen Zustand');
     await page.close();
@@ -181,7 +182,23 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     await page.close();
   }
 
-  console.log('\n7 · 3D-Rundgang');
+  console.log('\n7 · 3D-Kuchenvitrine');
+  {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
+    await page.goto(URL); await page.waitForTimeout(2600);
+    ok(!(await page.evaluate(() => performance.getEntriesByType('resource').some(r => r.name.includes('cakes.js')))), '3D-Kuchen laden erst beim Hinscrollen');
+    await page.evaluate(() => document.getElementById('karte').scrollIntoView()); await page.waitForFunction(() => window.__cakes, null, { timeout: 30000 }).catch(() => {});
+    await page.waitForTimeout(4000);
+    const shot = await page.locator('#cakeStage').screenshot();
+    ok(shot.length > 40000, '3D-Kuchen werden gezeichnet', shot.length + ' Bytes');
+    for (const i of [1, 5]) { await page.click(`.cake-list button[data-i="${i}"]`); await page.waitForTimeout(1500); }
+    ok(await page.evaluate(() => window.__cakes.current) === 5, 'Kuchenmodell wechselt mit der Auswahl');
+    ok(!errs.length, 'keine Fehler in der Kuchenvitrine', errs.join(' | '));
+    await page.close();
+  }
+
+  console.log('\n8 · 3D-Rundgang');
   for (const [w, h] of [[1280, 800], [390, 844]]) {
     const page = await browser.newPage({ viewport: { width: w, height: h } });
     const errs = []; page.on('pageerror', e => errs.push(e.message)); page.on('console', m => m.type() === 'error' && errs.push(m.text()));
@@ -217,6 +234,8 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
       if (await page.isVisible('#tour.on')) { await page.keyboard.press('Escape'); await page.waitForTimeout(300); }
       ok(!(await page.isVisible('#tour.on')), 'Escape schließt den Rundgang');
     }
+    const ppl = await page.evaluate(() => { let n = 0; window.__tour._debug.scene.traverse(o => { if (o.geometry && o.geometry.type === 'CapsuleGeometry') n++; }); return n; });
+    ok(ppl > 100, `${w}px: Gäste und Bedienung sind im Café`, ppl + ' Körperteile');
     ok(!errs.length, `${w}px: keine Fehler im Rundgang`, errs.join(' | '));
     await page.close();
   }

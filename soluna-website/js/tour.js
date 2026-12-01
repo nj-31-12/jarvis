@@ -393,6 +393,135 @@ function breakfast(t) {
   teaGlass(.16, y, .14, g); teaGlass(-.12, y, -.16, g);
 }
 
+/* ------------------------------ Menschen ------------------------------ */
+// Figuren im Stil von Architektur-Visualisierungen: Gäste sitzen, trinken, reden; Bedienung läuft mit Tablett.
+const SKIN = [0xf1c7a5, 0xe0ac86, 0xc68c64, 0x9a6544, 0x6e452d, 0xf6d4bb];
+const HAIR = [0x2b1d14, 0x4a3020, 0x7a5232, 0xc9a36b, 0x1a1412, 0x8a8178];
+const TOPS = [0xf1ece4, 0x2c3a4f, 0x6b6f4a, 0xb98a5a, 0x1f1f22, 0xd9b8b0, 0x8a2f3a, 0x5a6b78];
+const BOTS = [0x2a2b30, 0x3c4a5e, 0xc9bca8, 0x4a3a30, 0x1c1c1e];
+const any = a => a[(Math.random() * a.length) | 0];
+const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 6, 14);
+function limb(parent, r, l, mat, x, y, z) { const j = new THREE.Group(); j.position.set(x, y, z); parent.add(j); mesh(cap(r, l), mat, 0, -(l / 2 + r * .6), 0, j); return j; }
+function person(o = {}) {
+  const g = new THREE.Group();
+  const skin = std({ color: o.skin ?? any(SKIN), roughness: .55 }), top = std({ color: o.top ?? any(TOPS), roughness: .85 }), bot = std({ color: o.bottom ?? any(BOTS), roughness: .85 });
+  const hair = std({ color: o.hair ?? any(HAIR), roughness: .6 }), shoe = std({ color: o.shoe ?? 0x1d1a18, roughness: .4 });
+  const fem = o.female ?? Math.random() > .5, seated = o.seated !== false, hipY = seated ? .52 : .93;
+  const P = { g, seated };
+  // Becken und Beine
+  const pel = mesh(cap(.11, .1), bot, 0, hipY, seated ? -.02 : 0, g); pel.rotation.z = Math.PI / 2; pel.scale.set(1, fem ? 1.08 : 1, .9);
+  P.legs = [-1, 1].map(s => {
+    const th = limb(g, .062, .34, bot, s * .085, hipY, seated ? -.02 : 0);
+    const kn = new THREE.Group(); kn.position.y = -.43; th.add(kn); mesh(cap(.048, .34), o.skirt && fem ? skin : bot, 0, -.21, 0, kn);
+    const ft = mesh(new THREE.BoxGeometry(.085, .06, .2), shoe, 0, -.44, .05, kn); ft.geometry.translate(0, 0, 0);
+    if (seated) { th.rotation.x = -Math.PI / 2 + .08; th.rotation.y = s * .06; kn.rotation.x = Math.PI / 2 - .05; }
+    return { th, kn };
+  });
+  // Oberkörper
+  const torso = new THREE.Group(); torso.position.set(0, hipY + .05, seated ? -.04 : 0); g.add(torso); P.torso = torso;
+  if (seated) torso.rotation.x = .1;
+  const chest = mesh(cap(.13, .24), top, 0, .25, 0, torso); chest.scale.set(fem ? 1.08 : 1.22, 1, .72);
+  if (o.apron) { const ap = mesh(new THREE.CylinderGeometry(.155, .19, .55, 20, 1, true, -Math.PI * .45, Math.PI * .9), std({ color: 0x1b1b1d, roughness: .8, side: THREE.DoubleSide }), 0, .05, .0, torso); ap.scale.z = .75; }
+  mesh(cap(.042, .05), skin, 0, .5, 0, torso);
+  const head = new THREE.Group(); head.position.set(0, .64, .01); torso.add(head); P.head = head;
+  mesh(new THREE.SphereGeometry(.098, 24, 18), skin, 0, 0, 0, head).scale.set(.88, 1.08, .96);
+  mesh(new THREE.SphereGeometry(.016, 8, 6), skin, 0, -.01, .095, head).scale.set(1, 1.3, 1);
+  for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(.009, 8, 6), std({ color: 0x1a1210 }), s * .034, .018, .084, head, false);
+  const style = o.hairStyle ?? (fem ? any(['long', 'bun', 'long']) : any(['short', 'short', 'cap']));
+  const hcap = mesh(new THREE.SphereGeometry(.106, 24, 14, 0, Math.PI * 2, 0, Math.PI * .55), hair, 0, .012, -.008, head); hcap.scale.set(.92, 1.08, 1.02); hcap.rotation.x = -.25;
+  if (style === 'long') { const lh = mesh(cap(.085, .2), hair, 0, -.12, -.05, head); lh.scale.set(1.15, 1, .6); }
+  if (style === 'bun') mesh(new THREE.SphereGeometry(.05, 14, 10), hair, 0, .07, -.09, head);
+  // Arme
+  P.arms = [-1, 1].map(s => {
+    const sh = limb(torso, .043, .2, top, s * (fem ? .17 : .195), .42, 0);
+    const el = new THREE.Group(); el.position.y = -.3; sh.add(el); mesh(cap(.036, .19), skin, 0, -.13, 0, el);
+    const hand = new THREE.Group(); hand.position.y = -.27; el.add(hand); mesh(new THREE.SphereGeometry(.034, 10, 8), skin, 0, 0, 0, hand).scale.set(.85, 1.1, .6);
+    sh.rotation.z = s * .08; return { sh, el, hand };
+  });
+  return P;
+}
+function cup(hand, kind) {
+  if (kind === 'matcha') { const c = new THREE.Group(); c.position.set(0, -.02, .03); hand.add(c); mesh(cyl(.032, .03, .1, 14, true), M.glass, 0, .02, 0, c, false); mesh(cyl(.029, .029, .05, 14), std({ color: 0x8aab4c }), 0, .01, 0, c, false); mesh(cyl(.029, .029, .03, 14), std({ color: 0xf3efe6 }), 0, -.03, 0, c, false); return c; }
+  const c = new THREE.Group(); c.position.set(0, -.02, .03); hand.add(c); mesh(cyl(.034, .028, .07, 16), M.white, 0, 0, 0, c, false); mesh(new THREE.TorusGeometry(.018, .005, 6, 12), M.white, .04, 0, 0, c, false); return c;
+}
+const guests = [];
+function seat(tx, tz, ang, dist, o = {}) {
+  const P = person(o); const g = P.g;
+  g.position.set(tx + Math.sin(ang) * dist, 0, tz + Math.cos(ang) * dist); g.rotation.y = ang + Math.PI; scene.add(g);
+  // Arme auf dem Tisch
+  for (const a of P.arms) { a.sh.rotation.x = -.5; a.el.rotation.x = -1.15; }
+  P.arms[0].sh.rotation.z = -.25; P.arms[1].sh.rotation.z = .25; P.arms[0].sh.rotation.y = .3; P.arms[1].sh.rotation.y = -.3;
+  P.drink = o.drink ?? (Math.random() > .4);
+  if (P.drink) cup(P.arms[1].hand, o.cupKind ?? (Math.random() > .5 ? 'matcha' : 'coffee'));
+  P.phase = rnd(0, 20); P.talk = rnd(.6, 1.4); guests.push(P);
+  return P;
+}
+function animateGuests(t) {
+  for (const P of guests) {
+    const k = (t + P.phase) % 14;
+    // Trinken: alle 14 s für ca. 3 s
+    const sip = P.drink ? (k < 3 ? Math.sin(k / 3 * Math.PI) : 0) : 0;
+    const R = P.arms[1]; R.sh.rotation.x = -.5 - sip * .85; R.el.rotation.x = -1.15 - sip * 1.05; R.sh.rotation.y = -.3 + sip * .25;
+    P.head.rotation.x = -sip * .25 + Math.sin(t * P.talk + P.phase) * .04;
+    P.head.rotation.y = Math.sin(t * .35 + P.phase) * .35;
+    P.torso.rotation.x = .1 + Math.sin(t * .5 + P.phase) * .025;
+    const L0 = P.arms[0]; L0.el.rotation.x = -1.15 + Math.sin(t * P.talk * 1.7 + P.phase) * .12 * (k > 5 && k < 10 ? 1 : 0);
+  }
+}
+// Bedienung: läuft eine Runde durch den Gastraum, bleibt an Tischen stehen
+let waiter, route, routeLen;
+function makeWaiter() {
+  const P = person({ seated: false, female: false, top: 0xf4f1ea, bottom: 0x1b1b1d, hair: 0x2b1d14, hairStyle: 'short', apron: true });
+  scene.add(P.g); waiter = P;
+  const L = P.arms[0]; L.sh.rotation.set(-.35, 0, -.25); L.el.rotation.x = -1.45;
+  const tray = new THREE.Group(); tray.position.set(0, -.02, .02); L.hand.add(tray); tray.rotation.x = 1.8;
+  mesh(cyl(.17, .17, .012, 28), M.chrome, 0, 0, 0, tray, false);
+  const c1 = new THREE.Group(); c1.position.set(.05, .01, .03); tray.add(c1); matcha(0, 0, 0, true, c1);
+  const c2 = new THREE.Group(); c2.position.set(-.06, .01, -.02); tray.add(c2); mesh(cyl(.034, .028, .07, 16), M.white, 0, .035, 0, c2, false);
+  plate(.02, 0, -.09, .07, tray);
+  route = new THREE.CatmullRomCurve3([[-4.6, -3.9], [-2.4, -4.25], [.4, -4.25], [3.0, -3.1], [5.6, -1.0], [5.8, 1.7], [4.1, 3.7], [1.5, 4.35], [-.3, 3.6], [-2.4, .6], [-3.1, -1.9]].map(([x, z]) => new THREE.Vector3(x, 0, z)), true, 'catmullrom', .4);
+  routeLen = route.getLength();
+  P.u = 0; P.wait = 0; P.stops = [.27, .5, .83]; P.stopped = -1;
+}
+function animateWaiter(t, dt) {
+  const P = waiter; if (!P) return;
+  let moving = true;
+  if (P.wait > 0) { P.wait -= dt; moving = false; }
+  else {
+    const prevU = P.u; P.u = (P.u + dt * .95 / routeLen) % 1;
+    for (const sp of P.stops) if (prevU < sp && P.u >= sp && P.stopped !== sp) { P.wait = 3.2; P.stopped = sp; }
+  }
+  const pos = route.getPointAt(P.u), tan = route.getTangentAt(P.u);
+  P.g.position.set(pos.x, 0, pos.z);
+  const yaw = Math.atan2(tan.x, tan.z); P.g.rotation.y += Math.atan2(Math.sin(yaw - P.g.rotation.y), Math.cos(yaw - P.g.rotation.y)) * Math.min(1, dt * 5);
+  const w = moving ? Math.sin(t * 7.2) : 0;
+  P.legs.forEach((l, i) => { const s = i ? -w : w; l.th.rotation.x = s * .42; l.kn.rotation.x = Math.max(0, -s) * .6 + (moving ? .08 : 0); });
+  P.arms[1].sh.rotation.x = moving ? w * .35 : -.6; P.arms[1].el.rotation.x = moving ? -.25 : -.9;
+  P.g.position.y = moving ? Math.abs(Math.cos(t * 7.2)) * .02 : 0;
+  P.head.rotation.y = moving ? 0 : Math.sin(t * 1.5) * .2;
+  L.waiterPos = P.g.position;
+}
+function populate() {
+  const [tx, tz] = TREE; const ta = a => Math.atan2(Math.cos(a), Math.sin(a));
+  const tp = a => [tx + Math.cos(a) * 2.25, tz + Math.sin(a) * 2.25];
+  let [x, z] = tp(.35); seat(x, z, ta(.35), .74, { female: true }); seat(x, z, ta(.35) + Math.PI * .5, .74, { female: false });
+  [x, z] = tp(2.9); seat(x, z, ta(2.9), .74, { female: true, cupKind: 'matcha' });
+  [x, z] = tp(4.2); seat(x, z, ta(4.2), .74, { female: false }); seat(x, z, ta(4.2) + Math.PI * .5, .74, { female: true });
+  seat(6.2, -4.6, Math.PI, .74, { female: true }); seat(6.2, -4.6, Math.PI * .6, .74, { female: true, cupKind: 'matcha' });
+  seat(-8.1, 1.8, Math.PI * .5, .62, { female: true }); seat(-8.1, 1.8, -Math.PI * .5, .62, { female: false });
+  seat(8.4, -1.6, Math.PI / 2, .74, { female: false }); seat(8.4, -1.6, -Math.PI / 2, .74, { female: true });
+  seat(-6.6, 0, Math.PI * .5, .62, { female: true, cupKind: 'coffee' });
+  seat(7, 9.6, 0, .62, { female: true }); seat(7, 9.6, Math.PI, .62, { female: false });
+  // Barista hinter der Bar
+  const B = person({ seated: false, female: true, top: 0xf4f1ea, bottom: 0x1b1b1d, hairStyle: 'bun', apron: true });
+  B.g.position.set(-5.4, 0, -6.4); B.g.rotation.y = 0; scene.add(B.g);
+  for (const a of B.arms) { a.sh.rotation.x = -.6; a.el.rotation.x = -.9; }
+  anim.push(t => { B.arms[0].el.rotation.x = -.9 + Math.sin(t * 2.2) * .25; B.arms[1].sh.rotation.x = -.6 + Math.sin(t * 1.3) * .15; B.head.rotation.y = Math.sin(t * .4) * .5; B.torso.rotation.x = Math.sin(t * .8) * .04; });
+  makeWaiter();
+  let lastT = null;
+  anim.push(t => { const dt = lastT === null ? 0 : Math.min(.1, t - lastT); lastT = t; animateGuests(t); animateWaiter(t, dt); });
+}
+
 /* ------------------------------ Szene ------------------------------ */
 const loader = new THREE.TextureLoader();
 let pending = 0, done = 0, onAllLoaded = null;
@@ -594,6 +723,7 @@ function buildScene() {
     anim.push(t => { const k = (t * .6 + i * .13) % 1; r.scale.setScalar(1 + k * .5); r.material.opacity = .9 * (1 - k); });
   });
   anim.push(t => { for (const c of L.candles) c.scale.setScalar(.85 + Math.sin(t * 9 + c.position.x * 7) * .15); });
+  populate();
   applyTheme();
 }
 
@@ -623,6 +753,7 @@ function resolve(p, prev) {
   if (p.z > ROOM.z - .45 && p.z < ROOM.z + .45 && Math.abs(p.x) > DOOR - .15) {
     if (prev.z <= ROOM.z - .45 || prev.z >= ROOM.z + .45) p.z = prev.z; else p.x = Math.sign(p.x) * (DOOR - .15);
   }
+  if (L.waiterPos) { const dx = p.x - L.waiterPos.x, dz = p.z - L.waiterPos.z, d = Math.hypot(dx, dz); if (d < .55) { p.x = L.waiterPos.x + dx / (d || 1) * .55; p.z = L.waiterPos.z + dz / (d || 1) * .55; } }
   for (const o of obstacles) {
     if (o.box) { const [x1, x2, z1, z2] = o.box; if (p.x > x1 && p.x < x2 && p.z > z1 && p.z < z2) { const d = [p.x - x1, x2 - p.x, p.z - z1, z2 - p.z], m = Math.min(...d); if (m === d[0]) p.x = x1; else if (m === d[1]) p.x = x2; else if (m === d[2]) p.z = z1; else p.z = z2; } }
     else { const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz); if (d < o.r) { const k = o.r / (d || 1); p.x = o.x + dx * k; p.z = o.z + dz * k; } }
