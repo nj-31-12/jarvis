@@ -25,9 +25,10 @@ Bereich `#fragen`: Antworten aus den Instagram-Q&As, spart Rückfragen per Telef
 
 Alle Formulare (Reservierung, Club, Geschenkkarte, Event) nutzen denselben Empfänger aus `RES` (siehe unten).
 
-## Videos im Hintergrund (quer, weichgezeichnet)
-- Startbild: Der Rundgang-Film läuft am Computer quer und weichgezeichnet hinter „SOLUNA“, am Handy scharf im Hochformat. Er startet erst 1,5 s nach dem Laden der Seite, damit die Seite schnell bleibt.
-- Live-Bereich: Das gerade laufende Video wird zusätzlich groß, quer und stark weichgezeichnet hinter den ganzen Bereich gemalt (Ambient-Effekt), ohne zusätzlichen Download.
+## Video im Startbild
+- Computer: `video/hero-quer.mp4` (1280×720, scharf, ohne Weichzeichner): Vitrine, Serpme und Stulle der Woche im Querformat, aus der höchsten verfügbaren Auflösung (Instagram-Aufnahme, 1320 px breit) geschnitten. Startet 1,5 s nach dem Laden.
+- Handy: `video/rundgang.mp4` im Hochformat.
+- Für echtes 4K: Querformat-Clips mit dem iPhone in 4K aufnehmen (10–20 s, ruhige Kamerafahrt) und als `video/hero-quer.mp4` (z. B. 2560×1440 oder 3840×2160, H.264) ersetzen.
 
 ## Rechtliches
 `impressum.html`, `datenschutz.html` (erweitert um Club/Newsletter, Geschenkkarten, Events, Videos, Instagram), `agb.html` (Reservierung, Geschenkkarten, Club, Events, Allergene), `kontakt.html`. Alle sind Vorlagen: gelb markierte Stellen ausfüllen und vor dem Livegang prüfen lassen.

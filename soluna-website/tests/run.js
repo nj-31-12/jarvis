@@ -235,10 +235,8 @@ const ok = (c, name, info = '') => { c ? pass++ : fail++; console.log(`${c ? '  
     for (const f of ['rundgang', 'live-vitrine', 'live-serpme', 'live-woche']) ok(fs.existsSync(path.join(ROOT, 'video', f + '.mp4')), `video/${f}.mp4 vorhanden`);
     ok(!errs.length && !bad.length, 'keine Fehler beim Abspielen', [...errs, ...bad].join(' | '));
     ok(!(await page.$('#tourBtn')) && !(await page.$('#cakeStage')), '3D-Rundgang und 3D-Kuchen sind entfernt');
-    await page.click('#livePlay'); await page.waitForTimeout(1500);
-    ok(await page.evaluate(() => document.getElementById('ambBg').classList.contains('on')), 'Video läuft weichgezeichnet im Hintergrund mit');
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(2500);
-    ok(await page.evaluate(() => { const h = document.getElementById('heroVid'); return !!h.src && getComputedStyle(h).filter.includes('blur'); }), 'Startbild am Computer mit weichgezeichnetem Querformat-Video');
+    ok(await page.evaluate(() => { const h = document.getElementById('heroVid'); return h.src.includes('hero-quer') && !getComputedStyle(h).filter.includes('blur'); }), 'Startbild am Computer mit scharfem Querformat-Video');
     ok(await page.evaluate(() => ['agb.html', 'kontakt.html', 'impressum.html', 'datenschutz.html'].every(f => document.querySelector(`footer a[href="${f}"]`))), 'Footer verlinkt Impressum, Datenschutz, AGB und Kontakt');
     await page.close();
   }
