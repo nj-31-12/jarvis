@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const D=__dirname, DUR=JSON.parse(fs.readFileSync(D+'/vo/dur.json'));
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+const ctx=await b.newContext({viewport:{width:1280,height:720},recordVideo:{dir:D+'/'+(process.env.REC||'rec'),size:{width:1280,height:720}}});
+await ctx.route('http://localhost:8765/__promo.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(D+'/promo.html')}));
+const t0=Date.now();const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('http://localhost:8765/__promo.html');await p.evaluate(()=>window.ready());
+const tStart=(Date.now()-t0)/1000;
+const r=await p.evaluate(d=>window.run(d),DUR);const marks=await p.evaluate(()=>window.marks);
+const tEnd=(Date.now()-t0)/1000;
+await ctx.close();const vid=fs.readdirSync(D+'/'+(process.env.REC||'rec')).filter(f=>f.endsWith('.webm')).map(f=>D+'/'+(process.env.REC||'rec')+'/'+f).sort((a,b)=>fs.statSync(b).mtimeMs-fs.statSync(a).mtimeMs)[0];
+fs.writeFileSync(D+'/timing.json',JSON.stringify({tStart,tEnd,marks,vid},null,1));console.log(r,tStart.toFixed(2),tEnd.toFixed(2),errs,vid);await b.close();})();

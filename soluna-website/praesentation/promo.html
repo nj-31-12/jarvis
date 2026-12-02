@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Soluna Präsentation</title>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;src:url(/fonts/cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;src:url(/fonts/cormorant-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:100 900;src:url(/fonts/jost.woff2) format("woff2")}
+:root{--gold:#e2b673;--gold2:#f6d59c;--ink:#f3e6d6;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#120c09;font-family:Jost,sans-serif;color:var(--ink)}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#3a2717 0%,#1a110c 45%,#0e0907 100%)}
+.bg::after{content:"";position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px;border-radius:50%;background:radial-gradient(circle,rgba(226,182,115,.16),transparent 60%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(-220px,-80px)}to{transform:translate(260px,90px)}}
+.grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.scene{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .9s var(--ease)}
+.scene.on{opacity:1}
+/* Titel */
+.title{display:grid;place-content:center;justify-items:center;text-align:center}
+.emb{width:120px;height:120px}
+.emb .d{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:400;stroke-dashoffset:400}
+.on .emb .d{animation:draw 2s var(--ease) forwards}
+.emb .r{transform-origin:60px 60px;opacity:0}
+.on .emb .r{animation:rays 1s .9s forwards, spin 30s linear 1s infinite}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes rays{to{opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+.word{font-family:"Cormorant Garamond",serif;font-size:118px;letter-spacing:.16em;line-height:1;margin-top:16px;padding-left:.16em;display:flex}
+.word span{display:inline-block;opacity:0;transform:translateY(60%) rotateX(-70deg);text-shadow:0 0 40px rgba(226,182,115,.35)}
+.on .word span{animation:up 1.2s var(--ease) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.sub{font-size:13px;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-top:20px;opacity:0}
+.on .sub{animation:fade 1.2s 1.6s forwards}
+@keyframes fade{to{opacity:1}}
+.rule{width:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:28px auto 22px}
+.on .rule{animation:rule 1.4s 2s var(--ease) forwards}@keyframes rule{to{width:420px}}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;opacity:0;transform:translateY(14px)}
+.on .tag{animation:up 1.2s 2.5s var(--ease) forwards}
+.by{font-size:11px;letter-spacing:.45em;text-transform:uppercase;opacity:0;margin-top:14px;color:#cdb79c}
+.on .by{animation:fade 1s 3.2s forwards}.by b{color:var(--gold);font-weight:500}
+/* Geräte */
+.devs{position:absolute;inset:0;perspective:1600px}
+.laptop{position:absolute;left:70px;top:92px;width:760px;transform-style:preserve-3d;transition:transform 1.3s var(--ease),left 1.3s var(--ease),top 1.3s var(--ease),width 1.3s var(--ease),opacity 1s;transform:translateY(560px) rotateX(18deg);opacity:0}
+.laptop.in{transform:rotateY(10deg) rotateX(2deg);opacity:1}
+.laptop.big{left:200px;top:34px;width:880px;transform:none}
+.laptop.zoomL{transform:scale(1.35) translate(140px,30px)}
+.laptop.zoomR{transform:scale(1.35) translate(-130px,20px)}
+.laptop.away{transform:translateX(-140%) rotateY(30deg);opacity:0}
+.screen{position:relative;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 50px 90px -30px rgba(0,0,0,.8),0 0 0 1px rgba(226,182,115,.35),0 0 80px rgba(226,182,115,.08)}
+.bar{height:26px;background:#231912;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#4a3a2d}
+.bar span{margin-left:14px;font-size:10px;letter-spacing:.05em;color:#bfa889;background:#17100b;border-radius:6px;padding:3px 14px}
+.vp{position:relative;width:100%;aspect-ratio:1440/900;overflow:hidden;background:#f5ede3}
+.vp iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0}
+.base{height:16px;margin:0 -40px;background:linear-gradient(#3a2c22,#1d1510);border-radius:0 0 18px 18px;box-shadow:0 30px 50px -20px rgba(0,0,0,.7)}
+.phone{position:absolute;right:92px;top:120px;width:236px;transition:transform 1.3s var(--ease),right 1.3s var(--ease),top 1.3s var(--ease),width 1.3s var(--ease),opacity 1s;transform:translateY(600px) rotate(6deg);opacity:0}
+.phone.in{transform:rotate(-3deg);opacity:1}
+.phone.center{right:520px;top:50px;width:262px;transform:none}
+.phone.away{transform:translateY(600px);opacity:0}
+.pbody{border-radius:38px;padding:9px;background:linear-gradient(145deg,#4a3b30,#1a120d);box-shadow:0 50px 90px -30px rgba(0,0,0,.85),0 0 0 1px rgba(226,182,115,.4)}
+.pscr{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:390/844;background:#f5ede3}
+.pscr iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0}
+.notch{position:absolute;left:50%;top:8px;width:86px;height:22px;margin-left:-43px;border-radius:20px;background:#000;z-index:2}
+/* Bildunterschriften */
+.cap{position:absolute;left:868px;top:150px;width:360px;opacity:0;transform:translateX(30px);transition:opacity .9s var(--ease),transform .9s var(--ease),left 1s var(--ease),top 1s var(--ease)}
+.cap.on{opacity:1;transform:none}
+.cap.low{left:200px;top:auto;bottom:26px;width:880px;display:flex;align-items:end;gap:28px}
+.cap.low h2{font-size:40px}
+.cap.right{left:820px;top:170px;width:400px}
+.cap small{display:block;font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.cap h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:50px;line-height:1.02}
+.cap h2 em{color:var(--gold2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips span{font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:99px;border:1px solid rgba(226,182,115,.5);background:rgba(226,182,115,.08);opacity:0;transform:translateY(10px)}
+.cap.on .chips span{animation:up .8s var(--ease) forwards}
+.cap.on .chips span:nth-child(2){animation-delay:.25s}.cap.on .chips span:nth-child(3){animation-delay:.5s}.cap.on .chips span:nth-child(4){animation-delay:.75s}
+.cap.low .chips{margin:0 0 8px}
+/* Kapitelnummer */
+.num{position:absolute;right:36px;top:24px;font-family:"Cormorant Garamond",serif;font-size:15px;letter-spacing:.3em;color:#cdb79c;opacity:0;transition:opacity .6s}
+.num.on{opacity:.8}.num b{color:var(--gold);font-weight:500}
+/* Leistungen */
+.svc{display:grid;place-content:center;justify-items:center;text-align:center}
+.svc h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:58px;line-height:1}
+.svc h2 em{color:var(--gold2)}
+.svc .k{font-size:11px;letter-spacing:.45em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(5,200px);gap:16px;margin-top:40px;perspective:1000px}
+.sc{height:230px;border-radius:18px;padding:22px 18px;text-align:left;background:linear-gradient(160deg,rgba(255,240,215,.09),rgba(255,240,215,.02));border:1px solid rgba(226,182,115,.35);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);opacity:0;transform:rotateY(-70deg) translateY(30px);transform-origin:left center;display:flex;flex-direction:column;gap:10px}
+.svc.on .sc{animation:flipin 1s var(--ease) forwards}
+.svc.on .sc:nth-child(2){animation-delay:1.2s}.svc.on .sc:nth-child(3){animation-delay:2.4s}.svc.on .sc:nth-child(4){animation-delay:3.6s}.svc.on .sc:nth-child(5){animation-delay:4.8s}
+.svc.on .sc:nth-child(1){animation-delay:0s}
+@keyframes flipin{to{opacity:1;transform:none}}
+.sc .ic{font-size:28px}
+.sc h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:24px;line-height:1.05}
+.sc p{font-size:12.5px;line-height:1.5;color:#d4c1aa}
+.sc.hl{border-color:var(--gold);background:linear-gradient(160deg,rgba(226,182,115,.22),rgba(226,182,115,.05))}
+/* Abschluss */
+.out{display:grid;place-content:center;justify-items:center;text-align:center}
+.out .x{font-family:"Cormorant Garamond",serif;font-size:76px;letter-spacing:.12em;opacity:0;transform:scale(.9)}
+.out.on .x{animation:pop 1.4s var(--ease) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.out .x i{font-style:normal;color:var(--gold);padding:0 .3em}
+.out h3{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-size:40px;margin-top:22px;opacity:0}
+.out.on h3{animation:up 1.2s 1s var(--ease) forwards}
+.out p{font-size:12px;letter-spacing:.4em;text-transform:uppercase;color:#cdb79c;margin-top:26px;opacity:0}
+.out.on p{animation:fade 1s 2s forwards}
+.cur{position:absolute;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(226,182,115,.45);box-shadow:0 0 0 6px rgba(226,182,115,.15);opacity:0;transition:left .7s var(--ease),top .7s var(--ease),opacity .4s,transform .15s;z-index:30;pointer-events:none;margin:-11px 0 0 -11px}
+.cur.on{opacity:1}.cur.tap{transform:scale(.7)}
+.fadeall{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.2s;z-index:50;pointer-events:none}
+.fadeall.on{opacity:1}
+</style></head>
+<body>
+<div class="bg"></div><div class="grain"></div>
+
+<section class="scene title" id="sTitle">
+  <svg class="emb" viewBox="0 0 120 120"><g class="r" stroke="#e2b673" stroke-width="1.5" stroke-linecap="round"></g><circle class="d" cx="60" cy="60" r="30"/><path class="d" style="animation-delay:.4s" d="M74 36a30 30 0 1 0 0 48a24 24 0 1 1 0-48z"/></svg>
+  <div class="word"><span>S</span><span>O</span><span>L</span><span>U</span><span>N</span><span>A</span></div>
+  <div class="sub">Café &amp; Restaurant · Aschaffenburg</div>
+  <div class="rule"></div>
+  <div class="tag">Ihre neue Webseite</div>
+  <div class="by">Gestaltet von <b>PNJ</b></div>
+</section>
+
+<div class="devs" id="devs">
+  <div class="laptop" id="laptop"><div class="screen"><div class="bar"><i></i><i></i><i></i><span>soluna-aschaffenburg.de</span></div><div class="vp" id="vpL"><iframe id="fL" src="/index.html"></iframe></div></div><div class="base"></div></div>
+  <div class="phone" id="phone"><div class="pbody"><div class="pscr" id="vpP"><div class="notch"></div><iframe id="fP" src="/index.html"></iframe></div></div></div>
+</div>
+
+<div class="cap" id="cap"><small id="capK"></small><h2 id="capH"></h2><div class="chips" id="capC"></div></div>
+<div class="num" id="num"></div>
+
+<section class="scene svc" id="sSvc">
+  <div class="k">Unser Versprechen</div>
+  <h2>PNJ · Betreuung, <em>die bleibt.</em></h2>
+  <div class="grid">
+    <div class="sc hl"><div class="ic">🤝</div><h3>Persönliche Betreuung</h3><p>Ein fester Ansprechpartner, der Ihr Café kennt. Kurze Wege, ehrliche Beratung.</p></div>
+    <div class="sc"><div class="ic">✨</div><h3>Pflege &amp; Updates</h3><p>Neue Kuchen, Videos, Aktionen und Öffnungszeiten. Wir halten alles aktuell.</p></div>
+    <div class="sc"><div class="ic">⚡</div><h3>Schnelle Umsetzung</h3><p>Ihre Wünsche setzen wir zügig um, ohne lange Wartezeiten.</p></div>
+    <div class="sc"><div class="ic">🛡️</div><h3>Hosting &amp; Sicherheit</h3><p>Schnelle Ladezeiten, Datenschutz und rechtliche Seiten. Alles in einer Hand.</p></div>
+    <div class="sc"><div class="ic">📈</div><h3>Mehr Gäste</h3><p>Google-Profil, Instagram und Kundenbindung, damit aus Besuchern Stammgäste werden.</p></div>
+  </div>
+</section>
+
+<section class="scene out" id="sOut">
+  <div class="x">SOLUNA<i>×</i>PNJ</div>
+  <h3>Lassen Sie uns gemeinsam starten.</h3>
+  <p>Webdesign · Betreuung · Wachstum</p>
+</section>
+
+<div class="cur" id="cur"></div>
+<div class="fadeall" id="fadeall"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Strahlen des Emblems
+{ const g = document.querySelector('.emb .r'); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('x1', 60 + Math.cos(a) * 38); l.setAttribute('y1', 60 + Math.sin(a) * 38); l.setAttribute('x2', 60 + Math.cos(a) * (i % 2 ? 46 : 52)); l.setAttribute('y2', 60 + Math.sin(a) * (i % 2 ? 46 : 52)); g.appendChild(l); } }
+document.querySelectorAll('.word span').forEach((s, i) => s.style.animationDelay = (.5 + i * .1) + 's');
+// iframe-Skalierung
+const fit = () => { $('#fL').style.transform = `scale(${$('#vpL').clientWidth / 1440})`; $('#fP').style.transform = `scale(${$('#vpP').clientWidth / 390})`; };
+new ResizeObserver(fit).observe($('#vpL')); new ResizeObserver(fit).observe($('#vpP'));
+const W = id => $(id).contentWindow, D = id => $(id).contentDocument;
+const prep = id => { const d = D(id), st = d.createElement('style'); st.textContent = '.demo,#doneDemo,.cursor,.cursor-dot,.skip{display:none!important} html{scroll-behavior:auto!important}'; d.head.appendChild(st); try { W(id).localStorage.setItem('soluna-theme', 'night'); } catch (e) {} };
+// weiches Scrollen
+const glide = (id, y, ms = 1600) => new Promise(res => { const w = W(id), y0 = w.scrollY, t0 = performance.now(); const e = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; const st = now => { const k = Math.min(1, (now - t0) / ms); w.scrollTo(0, y0 + (y - y0) * e(k)); k < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); });
+const yOf = (id, sel, off = 0) => { const el = D(id).querySelector(sel); return el.getBoundingClientRect().top + W(id).scrollY + off; };
+// Zeiger zeigt Klicks im Laptop
+const pt = (sel) => { const el = D('#fL').querySelector(sel), r = el.getBoundingClientRect(), vr = $('#vpL').getBoundingClientRect(), s = vr.width / 1440; return [vr.left + (r.left + r.width / 2) * s, vr.top + (r.top + r.height / 2) * s]; };
+const tap = async (sel, act = true) => { const c = $('#cur'), [x, y] = pt(sel); c.style.left = x + 'px'; c.style.top = y + 'px'; c.classList.add('on'); await sleep(750); c.classList.add('tap'); if (act) D('#fL').querySelector(sel).click(); await sleep(170); c.classList.remove('tap'); clearTimeout(window.__ch); window.__ch = setTimeout(() => c.classList.remove('on'), 1400); };
+const type = async (sel, txt, ms = 70) => { const el = D('#fL').querySelector(sel); el.focus(); for (const ch of txt) { el.value += ch; el.dispatchEvent(new Event('input', { bubbles: true })); await sleep(ms); } };
+const cap = (k, h, chips = [], mode = '') => { const c = $('#cap'); c.classList.remove('on'); setTimeout(() => { c.className = 'cap ' + mode; $('#capK').textContent = k; $('#capH').innerHTML = h; $('#capC').innerHTML = chips.map(x => `<span>${x}</span>`).join(''); requestAnimationFrame(() => c.classList.add('on')); }, 450); };
+const num = (i, t) => { const n = $('#num'); n.innerHTML = `<b>${String(i).padStart(2, '0')}</b> · ${t}`; n.classList.add('on'); };
+const L = cls => { $('#laptop').className = 'laptop ' + cls; setTimeout(fit, 1350); };
+const P = cls => { $('#phone').className = 'phone ' + cls; setTimeout(fit, 1350); };
+
+window.ready = async () => { prep('#fL'); prep('#fP'); W('#fL').location.reload(); W('#fP').location.reload(); await sleep(3500); prep('#fL'); prep('#fP'); fit(); };
+
+window.marks = {};
+window.run = async (DUR) => {
+  const T0 = performance.now(); let SS = T0; const mark = k => { SS = performance.now(); window.marks[k] = (SS - T0) / 1000; };
+  const fill = async k => { const need = DUR[k] * 1000 + 1300, el = performance.now() - SS; if (need > el) await sleep(need - el); };
+  const pad = 900, S = k => DUR[k] * 1000 + pad;
+  // 1 Titel
+  mark('s1');
+  $('#sTitle').classList.add('on'); await fill('s1'); $('#sTitle').classList.remove('on'); await sleep(600);
+  // 2 Startbild: Laptop + Handy
+  mark('s2');
+  L('in'); await sleep(250); P('in'); num(1, 'Erster Eindruck');
+  cap('Erster Eindruck', 'Ihr Café <em>in Bewegung.</em>', ['Video im Startbild', 'Computer & Handy'], 'low');
+  await fill('s2');
+  // 3 Live
+  mark('s3');
+  P('away'); L('in big'); num(2, 'Live-Einblicke'); cap('Live aus dem Soluna', 'Echte Videos <em>wie Storys.</em>', ['Wischen & Tippen', 'Kapitel-Liste'], 'low');
+  await glide('#fL', yOf('#fL', '#live', -40), 1800); await sleep(2600); await tap('.lnext'); await fill('s3');
+  // 4 Stulle der Woche
+  mark('s4');
+  num(3, 'Stulle der Woche'); cap('Jeden Tag anders', 'Die Stulle <em>der Woche.</em>', ['3D-Karussell', 'Heute automatisch markiert'], 'low');
+  await glide('#fL', yOf('#fL', '#woche', 40), 1600); await sleep(1200); await tap('.flow-btn.next'); await sleep(1500); await tap('.flow-btn.next'); await fill('s4');
+  // 5 Reservierung
+  mark('s5');
+  num(4, 'Online-Reservierung'); L('in'); cap('Rund um die Uhr', 'Tisch <em>online reservieren.</em>', ['Weniger Telefonate', 'Bestätigung per Mail', 'Gruppen & Anlässe'], 'right');
+  await glide('#fL', yOf('#fL', '#reservieren', 70), 1600); await sleep(600);
+  await tap('#slots .chip:nth-child(3)'); await tap('#pPlus'); await tap('#area .chip[data-v="Terrasse"]');
+  await glide('#fL', yOf('#fL', '#rName', -260), 900); await type('#rName', 'Elif Yılmaz'); await type('#rTel', '0171 2345678', 45); await type('#rMail', 'elif@beispiel.de', 45);
+  D('#fL').querySelector('#rConsent').checked = true; await tap('#resSubmit'); await fill('s5');
+  // 6 Soluna Card
+  mark('s6');
+  num(5, 'Soluna Card'); L('in big'); cap('Kundenbindung', 'Die Soluna Card. <em>Club & Geschenk.</em>', ['Eigene Kundenliste', 'Umsatz im Voraus', 'Neue Gäste'], 'low');
+  await glide('#fL', yOf('#fL', '#c3d', -330), 1600); await sleep(500); await type('#clName', 'Elif Yılmaz', 60); await sleep(500); await tap('#c3d'); await sleep(1400); await tap('#c3d'); await sleep(900);
+  await tap('.ctabs button[data-k="gift"]'); await sleep(1100); await tap('.amounts .chip[data-v="100"]'); await type('#gTo', 'Lena', 90); await fill('s6');
+  // 7 Events
+  mark('s7');
+  num(6, 'Events & Bars'); cap('Mehr Umsatz', 'Events <em>& Bars.</em>', ['Matcha-Bar', 'Coffee-Bar', 'Cocktail-Bar'], 'low');
+  await glide('#fL', yOf('#fL', '#events', 30), 1600); await sleep(600); await tap('#deckNext'); await sleep(1200); await tap('#deckNext'); await sleep(1200); await tap('#deckAsk'); await fill('s7');
+  // 8 Handy
+  mark('s8');
+  num(7, 'Mobil & sicher'); L('away'); P('in center'); cap('Für jedes Gerät', 'Schnell, sicher <em>& mobil.</em>', ['Top-Werte bei Google Lighthouse', 'DSGVO vorbereitet', 'Impressum · Datenschutz · AGB'], 'right');
+  await sleep(900); const ph = W('#fP'), h = D('#fP').documentElement.scrollHeight; await glide('#fP', h * .55, S('s8') - 2600); await fill('s8');
+  // 9 PNJ Leistungen
+  mark('s9');
+  P('away'); $('#cap').classList.remove('on'); $('#num').classList.remove('on'); await sleep(700); $('#sSvc').classList.add('on'); await fill('s9');
+  // 10 Abschluss
+  mark('s10');
+  $('#sSvc').classList.remove('on'); await sleep(700); $('#sOut').classList.add('on'); await fill('s10'); await sleep(1200);
+  $('#fadeall').classList.add('on'); await sleep(1400);
+  return 'done';
+};
+</script>
+</body></html>
