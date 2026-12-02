@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const D=__dirname, DUR=JSON.parse(fs.readFileSync(D+'/vo/dur.json'));
+const D=__dirname, DUR=JSON.parse(fs.readFileSync(D+'/'+(process.env.VO||'vo')+'/dur.json'));
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
 const ctx=await b.newContext({viewport:{width:1280,height:720},recordVideo:{dir:D+'/'+(process.env.REC||'rec'),size:{width:1280,height:720}}});
 await ctx.route('http://localhost:8765/__promo.html',r=>r.fulfill({contentType:'text/html; charset=utf-8',body:fs.readFileSync(D+'/promo.html')}));
