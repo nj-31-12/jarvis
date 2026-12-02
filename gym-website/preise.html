@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preise & Tarife – AURA Studio für Kraft & Balance</title>
+  <meta name="description" content="Transparente Tarife ab 44 € im Monat. Tarifrechner, Leistungsvergleich und alle Extras auf einen Blick.">
+  <meta name="theme-color" content="#1c2320">
+  <meta property="og:title" content="AURA – Studio für Kraft & Balance">
+  <meta property="og:description" content="Training, das sich deinem Leben anpasst. Kostenloses Probetraining in Aalen.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c2320'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23d9c39f'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="sr-only" href="#main">Zum Inhalt springen</a>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar__status" data-open-status></span>
+      <div class="topbar__links">
+        <a data-href-phone href="#"><span data-c="phone"></span></a>
+        <a data-href-maps href="#" target="_blank" rel="noopener"><span data-c="address"></span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <a class="logo" href="index.html" aria-label="AURA Startseite"><span class="logo__mark">AURA</span><span class="logo__sub">Kraft &amp; Balance</span></a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="index.html#angebot">Angebot</a>
+        <a href="kurse.html">Kursplan</a>
+        <a href="preise.html">Preise</a>
+        <a href="index.html#methode">Methode</a>
+        <a href="index.html#studio">Studio</a>
+      </nav>
+      <div class="header__cta">
+        <a class="btn btn--ghost btn--sm" href="kurse.html">Kurs buchen</a>
+        <a class="btn btn--primary btn--sm" href="probetraining.html">Probetraining</a>
+        <button class="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="index.html#angebot">Angebot</a>
+    <a href="kurse.html">Kursplan</a>
+    <a href="preise.html">Preise</a>
+    <a href="index.html#methode">Methode</a>
+    <a href="index.html#studio">Studio</a>
+    <a class="btn btn--primary btn--block" href="probetraining.html">Kostenloses Probetraining</a>
+  </div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrumen"><a href="index.html">Start</a> / Preise</nav>
+        <span class="eyebrow">Preise &amp; Tarife</span>
+        <h1>Mitgliedschaft, <em>die zu dir passt.</em></h1>
+        <p class="lead">Drei Tarife, drei Laufzeiten, keine versteckten Kosten. Stell dir deine Mitgliedschaft zusammen und sieh sofort, was sie kostet.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div style="display:flex;justify-content:center;margin-bottom:40px">
+          <div class="segmented" data-term-toggle role="group" aria-label="Laufzeit wählen">
+            <button type="button" data-term="flex">Flex</button>
+            <button type="button" data-term="m12">12 Monate</button>
+            <button type="button" data-term="m24">24 Monate</button>
+          </div>
+        </div>
+        <div class="plans" data-plans></div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="rechner">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Tarifrechner</span>
+            <h2>Stell dir deine <em>Mitgliedschaft</em> zusammen.</h2>
+          </div>
+        </div>
+        <div class="calc" data-calc>
+          <div class="calc__panel">
+            <div class="calc__group"><h3>1 · Tarif</h3><div class="option-grid" data-calc-plans></div></div>
+            <div class="calc__group"><h3>2 · Laufzeit</h3><div class="option-grid" data-calc-terms></div></div>
+            <div class="calc__group"><h3>3 · Extras</h3><div class="addon-list" data-calc-addons></div></div>
+          </div>
+          <aside class="summary" data-calc-summary aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Im Vergleich</span>
+            <h2>Was ist <em>enthalten?</em></h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col">Leistung</th><th scope="col">Flex</th><th scope="col">Balance</th><th scope="col">Premium</th></tr></thead>
+            <tbody>
+              <tr><td>Kraft-Ausdauer-Zirkel &amp; Trainingsfläche</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Einweisung &amp; Trainingsplan</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Körperanalyse</td><td>alle 3 Monate</td><td>monatlich</td><td>monatlich</td></tr>
+              <tr><td>Kursprogramm (14 Kurse)</td><td class="no">–</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Sauna</td><td>+ 12 €</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Getränke-Flatrate</td><td>+ 9 €</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+              <tr><td>Digital Reformer</td><td>Einzelbuchung</td><td>Einzelbuchung</td><td>4 × / Monat</td></tr>
+              <tr><td>Personal Training</td><td class="no">–</td><td class="no">–</td><td>2 × / Monat</td></tr>
+              <tr><td>Ernährungs-Coaching</td><td class="no">–</td><td class="no">–</td><td class="yes">✓</td></tr>
+              <tr><td>Gästeschein</td><td class="no">–</td><td class="no">–</td><td>1 × / Monat</td></tr>
+              <tr><td>Pausieren bei Krankheit</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:48px">
+          <div class="card"><h3 style="margin-bottom:8px">Digital Reformer</h3><p class="muted" style="margin:0">Probestunde 10 € · Einzelstunde 29 € · Zehnerkarte 249 €</p></div>
+          <div class="card"><h3 style="margin-bottom:8px">Personal Training</h3><p class="muted" style="margin:0">60 Minuten 69 € · Fünferkarte 320 €</p></div>
+          <div class="card"><h3 style="margin-bottom:8px">4-Wochen-Programme</h3><p class="muted" style="margin:0">Rücken, Stoffwechsel, Stress – ab 149 €, auch als Gutschein.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="faq">
+      <div class="container split">
+        <div>
+          <span class="eyebrow">Fragen zur Mitgliedschaft</span>
+          <h2>Fair &amp; <em>transparent.</em></h2>
+        </div>
+        <div class="faq" data-faq></div>
+      </div>
+    </section>
+
+    <!-- Mitgliedschaft-Anfrage -->
+    <div class="modal" id="signup-modal" role="dialog" aria-modal="true" aria-labelledby="signup-title" aria-hidden="true">
+      <div class="modal__box">
+        <button class="modal__close" data-close aria-label="Schließen">×</button>
+        <h3 id="signup-title" style="margin-bottom:6px">Mitgliedschaft anfragen</h3>
+        <p class="muted" style="font-size:.9rem" data-modal-summary></p>
+        <form data-simple-form="Danke! Wir melden uns innerhalb von 24 Stunden für deinen Starttermin." style="display:grid;gap:14px">
+          <input type="hidden" name="auswahl">
+          <div class="field"><label for="s-name">Vor- und Nachname</label><input id="s-name" name="name" required autocomplete="name"></div>
+          <div class="field"><label for="s-mail">E-Mail</label><input id="s-mail" name="email" type="email" required autocomplete="email"></div>
+          <div class="field"><label for="s-tel">Telefon</label><input id="s-tel" name="telefon" type="tel" autocomplete="tel"></div>
+          <label class="check"><input type="checkbox" required> Ich habe die Datenschutzhinweise gelesen.</label>
+          <button class="btn btn--primary btn--block" type="submit">Anfrage senden</button>
+          <p class="muted" style="font-size:.78rem;margin:0">Noch kein Vertrag: Wir vereinbaren erst einen Starttermin mit Einweisung.</p>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="logo" href="index.html"><span class="logo__mark">AURA</span></a>
+          <p style="margin-top:16px;max-width:34ch">Studio für Kraft &amp; Balance. Training, Kurse und Regeneration mit persönlicher Betreuung.</p>
+          <form class="newsletter" data-simple-form="Danke! Bitte bestätige deine Anmeldung in der E-Mail.">
+            <label class="sr-only" for="nl-mail">E-Mail für Newsletter</label>
+            <input id="nl-mail" type="email" required placeholder="E-Mail für Studio-News">
+            <button class="btn btn--gold btn--sm" type="submit">Anmelden</button>
+          </form>
+        </div>
+        <div>
+          <h4>Training</h4>
+          <ul><li><a href="index.html#angebot">Angebot</a></li><li><a href="kurse.html">Kursplan</a></li><li><a href="probetraining.html?angebot=reformer">Digital Reformer</a></li><li><a href="index.html#methode">Methode</a></li></ul>
+        </div>
+        <div>
+          <h4>Mitgliedschaft</h4>
+          <ul><li><a href="preise.html">Preise &amp; Tarife</a></li><li><a href="probetraining.html">Probetraining</a></li><li><a href="preise.html#faq">FAQ</a></li><li><a href="#" data-open-modal="cancel-modal">Vertrag kündigen</a></li></ul>
+        </div>
+        <div>
+          <h4>Kontakt</h4>
+          <ul><li data-c="street"></li><li data-c="city"></li><li><a data-href-phone href="#" data-c="phone"></a></li><li><a data-href-mail href="#" data-c="email"></a></li><li><a data-href-insta href="#" target="_blank" rel="noopener">Instagram</a></li></ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span data-c="year"></span> <span data-c="legal"></span></span>
+        <nav aria-label="Rechtliches"><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">AGB</a><a href="#" data-open-modal="cancel-modal">Verträge hier kündigen</a></nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile CTA -->
+  <div class="mobile-cta">
+    <a class="btn btn--ghost" href="kurse.html">Kursplan</a>
+    <a class="btn btn--primary" href="probetraining.html">Probetraining</a>
+  </div>
+
+  <!-- Kündigungs-Modal (§ 312k BGB Kündigungsbutton) -->
+  <div class="modal" id="cancel-modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title" aria-hidden="true">
+    <div class="modal__box">
+      <button class="modal__close" data-close aria-label="Schließen">×</button>
+      <h3 id="cancel-title" style="margin-bottom:12px">Vertrag kündigen</h3>
+      <p class="muted" style="font-size:.9rem">Du erhältst sofort eine Eingangsbestätigung per E-Mail.</p>
+      <form data-simple-form="Kündigung eingegangen. Die Bestätigung ist unterwegs." style="display:grid;gap:14px">
+        <div class="field"><label for="c-name">Vor- und Nachname</label><input id="c-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="c-mail">E-Mail</label><input id="c-mail" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="c-nr">Mitgliedsnummer (falls zur Hand)</label><input id="c-nr" name="mitgliedsnummer"></div>
+        <div class="field"><label for="c-type">Art der Kündigung</label><select id="c-type" name="art"><option>Ordentlich zum nächstmöglichen Zeitpunkt</option><option>Außerordentlich</option></select></div>
+        <button class="btn btn--primary btn--block" type="submit">Jetzt kündigen</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cookie-Hinweis -->
+  <div class="cookie" role="dialog" aria-label="Cookie-Einstellungen">
+    <strong>Wir respektieren deine Privatsphäre.</strong>
+    <p class="muted" style="margin:6px 0 0">Wir nutzen nur technisch notwendige Speicher. Statistik-Cookies setzen wir erst nach deiner Zustimmung. <a href="#" style="text-decoration:underline">Datenschutz</a></p>
+    <div class="cookie__actions">
+      <button class="btn btn--primary btn--sm" data-consent="all">Alle akzeptieren</button>
+      <button class="btn btn--ghost btn--sm" data-consent="necessary">Nur notwendige</button>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Brotkrumen"><a href="index.html">Start</a> / Probetraining</nav>
+        <span class="eyebrow">Kostenlos &amp; unverbindlich</span>
+        <h1>Dein <em>Probetraining.</em></h1>
+        <p class="lead">In drei Schritten zum Termin. Du bekommst sofort eine Bestätigung und am Vortag eine Erinnerung.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container wizard" data-wizard>
+        <div class="card">
+          <ol class="wizard__steps" style="padding:0;margin-top:0">
+            <li class="is-active"><b>1</b>Angebot</li>
+            <li><b>2</b>Termin</li>
+            <li><b>3</b>Daten</li>
+            <li><b>✓</b>Fertig</li>
+          </ol>
+          <form novalidate>
+            <div class="wizard__panel is-active">
+              <h3 style="margin-bottom:20px">Was möchtest du ausprobieren?</h3>
+              <div class="addon-list">
+                <div class="option"><input type="radio" name="offer" id="o-pt" value="probetraining" checked><label for="o-pt"><span><strong>Probetraining Studio</strong><small>Gespräch, Körperanalyse, Zirkel &amp; ein Kurs · 60 Min.</small></span><span>kostenlos</span></label></div>
+                <div class="option"><input type="radio" name="offer" id="o-ref" value="reformer"><label for="o-ref"><span><strong>Reformer-Probestunde</strong><small>Digital angeleitetes Pilates · 50 Min.</small></span><span>10 €</span></label></div>
+                <div class="option"><input type="radio" name="offer" id="o-ber" value="beratung"><label for="o-ber"><span><strong>Gesundheitsberatung</strong><small>Ziele, Beschwerden, passender Plan · 30 Min.</small></span><span>kostenlos</span></label></div>
+              </div>
+              <div class="wizard__nav"><span></span><button type="button" class="btn btn--primary" data-next>Weiter zum Termin</button></div>
+            </div>
+
+            <div class="wizard__panel">
+              <h3 style="margin-bottom:20px">Wann passt es dir?</h3>
+              <div class="date-strip" data-dates></div>
+              <div data-times></div>
+              <div class="wizard__nav"><button type="button" class="btn btn--ghost" data-prev>Zurück</button><button type="button" class="btn btn--primary" data-next>Weiter</button></div>
+            </div>
+
+            <div class="wizard__panel">
+              <h3 style="margin-bottom:20px">Wie erreichen wir dich?</h3>
+              <div class="form-grid">
+                <div class="field"><label for="f-vor">Vorname *</label><input id="f-vor" name="vorname" required autocomplete="given-name"><span class="error"></span></div>
+                <div class="field"><label for="f-nach">Nachname *</label><input id="f-nach" name="nachname" required autocomplete="family-name"><span class="error"></span></div>
+                <div class="field"><label for="f-mail">E-Mail *</label><input id="f-mail" name="email" type="email" required autocomplete="email"><span class="error"></span></div>
+                <div class="field"><label for="f-tel">Telefon *</label><input id="f-tel" name="telefon" type="tel" required autocomplete="tel" pattern="[0-9+ \(\)\/\-]{6,}"><span class="error"></span></div>
+                <div class="field full"><label for="f-msg">Gibt es etwas, das wir wissen sollten?</label><textarea id="f-msg" name="nachricht" placeholder="z. B. Rückenbeschwerden, Schwangerschaft, lange Trainingspause"></textarea></div>
+                <label class="check full"><input type="checkbox" name="datenschutz" required> Ich bin mit der Verarbeitung meiner Daten zur Terminvereinbarung einverstanden (Datenschutzhinweise).<span class="error"></span></label>
+              </div>
+              <div class="wizard__nav"><button type="button" class="btn btn--ghost" data-prev>Zurück</button><button type="submit" class="btn btn--gold">Termin verbindlich buchen</button></div>
+            </div>
+
+            <div class="wizard__panel">
+              <div class="success">
+                <div class="success__icon">✓</div>
+                <h3 style="margin-bottom:12px">Wir freuen uns auf dich!</h3>
+                <p class="muted" data-success-text></p>
+                <p class="muted" style="font-size:.9rem">Bitte bring Sportkleidung, saubere Hallenschuhe und ein Handtuch mit.</p>
+                <a class="btn btn--primary" href="index.html" style="margin-top:12px">Zur Startseite</a>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="summary">
+          <span class="eyebrow">Deine Buchung</span>
+          <div data-wizard-summary></div>
+          <ul class="feature-list" style="margin:28px 0 0;color:rgba(255,253,249,.8);font-size:.92rem">
+            <li>Kein Vertrag, keine Verpflichtung</li>
+            <li>Persönliche Trainerin während der ganzen Zeit</li>
+            <li>Körperanalyse zum Mitnehmen</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
