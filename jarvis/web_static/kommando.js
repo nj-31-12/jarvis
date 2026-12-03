@@ -305,7 +305,8 @@
   // Sätze einzeln sprechen – mit kurzer Pause dazwischen, wie ein Erzähler
   var queue = [], speakingTimer = null;
   function speak(text) {
-    if (!synth || !text) return;
+    if (!synth) { say("jarvis", "Dieser Browser kann nicht vorlesen. Probier Safari oder Chrome."); return; }
+    if (!text) return;
     synth.cancel(); queue = []; clearTimeout(speakingTimer);
     queue = String(text).slice(0, V.max_zeichen).replace(/\s+/g, " ").match(/[^.!?…]+[.!?…]*/g) || [text];
     next();
@@ -346,14 +347,16 @@
 
   // Spracheingabe: nur auf Knopfdruck, endet nach einem Satz
   var rec = null, micStream = null, analyser = null, buf = null;
-  if (!Rec) { micBtn.disabled = true; micBtn.title = "Dieser Browser unterstützt keine Spracheingabe – tippe deine Frage."; micBtn.textContent = "Mikro n. v."; }
+  var NO_MIC = "Dieser Browser kann keine Spracheingabe (Firefox kann das grundsätzlich nicht). Öffne die Seite in Safari " +
+    "oder Chrome, um zu sprechen – oder tippe deine Frage unten ein. Vorlesen funktioniert trotzdem: Drück auf „Lagebericht“.";
+  if (!Rec) { micBtn.title = NO_MIC; micBtn.classList.add("off"); }
   function stopListening() {
     if (rec) { try { rec.abort(); } catch (e) { /* schon beendet */ } rec = null; }
     if (micStream) { micStream.getTracks().forEach(function (t) { t.stop(); }); micStream = null; analyser = null; }
     micBtn.classList.remove("live"); micBtn.textContent = "Sprechen";
   }
   function listen() {
-    if (!Rec) return;
+    if (!Rec) { say("jarvis", NO_MIC); speak("Spracheingabe geht in diesem Browser nicht. Bitte tippe deine Frage, oder nutze Safari."); input.focus(); return; }
     if (rec) { stopListening(); setMode("idle"); return; }
     if (synth) synth.cancel();
     rec = new Rec(); rec.lang = V.lang; rec.interimResults = true; rec.maxAlternatives = 1; rec.continuous = false;

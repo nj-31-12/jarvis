@@ -76,6 +76,7 @@ html.fx #map .pulse{animation:pulse2 4s ease-in-out infinite}
 #orb{width:200px;height:200px;max-width:70%}
 .voice-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .round{border-radius:999px;padding:12px 22px;background:linear-gradient(135deg,var(--cyan),#3b7bff);color:#041022;box-shadow:var(--glow);margin:0}
+.round.off{opacity:.6;filter:grayscale(.6)}
 .round.live{background:linear-gradient(135deg,var(--rose),#ff3d6e);color:#fff}
 .ghost-btn{background:var(--glass);color:var(--txt);border:1px solid var(--edge);margin:0}
 .ghost-btn:hover{border-color:var(--edge-hi)}
