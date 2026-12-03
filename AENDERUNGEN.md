@@ -1,3 +1,20 @@
+# Änderungen in Version 5.3 (gegenüber Version 5.2)
+
+Anlass: Noahs Wunsch nach einer Übersicht über alle Projekte unter dem Firmennamen PNJ, als Glas-HUD wie ein kleines Spiel, und einem neu aufgebauten Sprachmodul.
+
+| Datei | Änderung |
+|---|---|
+| `config/projekte.json` | Neu: Projektkarte (PNJ, 10 Projekte, Meilensteine, Planung, gemeinsame Erfahrungen, Webseiten-Recherche) |
+| `jarvis/projects.py` | Neu: strenge Prüfung der Projektdatei, XP/Level/Ränge, Quests, Realitätscheck, lokale Sprachfragen |
+| `jarvis/web.py` | Neu: `/kommando` und `/kommando/frage`; Mikrofon nur auf dieser Seite; Menüpunkt „Kommando“ |
+| `jarvis/web_static/kommando.css`, `kommando.js` | Neu: Glas-Design, Projekt-Galaxie, Missionsplan, Sprachmodul (Web Speech API) |
+| `jarvis/speech.py` | Neu: `browser_voice_settings()` – Erzählerprofil für die Browser-Stimme |
+| `config/persona.md` | PNJ, Webseiten-Stand, Hinweis WYLD NOTES, gemeinsame Erfahrungen |
+| `tests/test_v5_3_kommando.py` | Neu: 14 Tests |
+| `README.md`, `docs/22` | Stand 5.3, 414 Tests |
+
+---
+
 # Änderungen in Version 5.2 (gegenüber Version 5.1)
 
 Anlass: `test_d5_health_check_changes_nothing` schlug auf Noahs MacBook (macOS Catalina, Python 3.8.2) fehl.

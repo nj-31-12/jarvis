@@ -1,0 +1,265 @@
+{
+  "_hinweis": "Noahs Projektkarte für die JARVIS-Kommandozentrale (/kommando). Du kannst alles hier selbst ändern. Fortschritt in Prozent ist eine EINSCHÄTZUNG, keine Messung. XP und Level berechnet JARVIS selbst aus erledigten Meilensteinen, Schritten und Erfahrungen.",
+  "stand": "2026-12-03",
+  "firma": {
+    "name": "PNJ",
+    "untertitel": "Dachmarke für Noahs Unternehmen und Projekte",
+    "webseite": {
+      "adresse": "",
+      "status": "offen",
+      "recherche": "Websuche am 03.12.2026: Zu PNJ, NYoung.Coaching und Scent Edit war online keine eigene Webseite auffindbar. Gefunden wurde nur WYLD NOTES – eine Duftmarke, die Young Living 2025 als Schwesterfirma gestartet hat; Young-Living-Partner verdienen dort Provision. Eintragen, sobald Domain und Seite feststehen."
+    }
+  },
+  "spieler": {
+    "name": "Noah",
+    "rolle": "Gründer · PNJ",
+    "nebenrolle": "Azubi Automobilkaufmann (hat Vorrang)",
+    "budget_werkzeuge_eur_monat": 20
+  },
+  "projekte": [
+    {
+      "id": "pnj",
+      "name": "PNJ",
+      "kurz": "Dachmarke",
+      "art": "aufbau",
+      "bereich": "Unternehmensführung",
+      "fortschritt": 15,
+      "beschreibung": "Das Dach über allen Projekten: ein Name, ein Auftritt, klare Regeln für Gewerbe, Steuern und Nebentätigkeit.",
+      "fakten": [
+        "[Fakt] Nebentätigkeit als Azubi grundsätzlich ohne Genehmigung möglich, Konkurrenz zum Ausbildungsbetrieb aber verboten (IHK Düsseldorf).",
+        "[Fakt] Kleinunternehmerregelung seit 2025: max. 25.000 € Vorjahr / 100.000 € laufendes Jahr (§ 19 UStG).",
+        "[Offen] Noch keine eigene PNJ-Webseite online gefunden."
+      ],
+      "schritte": [
+        {"text": "Ausbildungsvertrag auf Zustimmungspflicht für Nebentätigkeiten prüfen", "erledigt": false},
+        {"text": "Gewerbe und Steuern vor dem ersten Verkauf klären (Finanzamt / IHK)", "erledigt": false},
+        {"text": "Domain für PNJ wählen und Webseite planen (Impressum, Datenschutz)", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026-10-30", "titel": "Geschäftsmodelle recherchiert und bewertet (8 Modelle, Matrix /45)", "erledigt": true},
+        {"datum": "2026-12-03", "titel": "Firmenname PNJ in JARVIS verankert", "erledigt": true},
+        {"datum": "2027-01", "titel": "Gewerbe angemeldet", "erledigt": false},
+        {"datum": "2027-02", "titel": "PNJ-Webseite live", "erledigt": false}
+      ],
+      "synergien": ["jarvis", "nyoung", "scent", "content"]
+    },
+    {
+      "id": "jarvis",
+      "name": "JARVIS",
+      "kurz": "KI-Betriebssystem",
+      "art": "aktiv",
+      "bereich": "KI-Automatisierung",
+      "fortschritt": 55,
+      "beschreibung": "Dein persönliches Unternehmensbetriebssystem: Freigabeschicht, Business-Gedächtnis, Chat, Skills, Aufgabenplaner – jetzt mit Kommandozentrale und Stimme.",
+      "fakten": [
+        "[Fakt] Version 5.2 läuft lokal, 400+ automatische Tests grün.",
+        "[Fakt] Alle Aktionen sind simuliert; nichts wird ohne deine Freigabe gesendet.",
+        "[Fakt] Noch kein echtes Sprachmodell angebunden (Testmodell)."
+      ],
+      "schritte": [
+        {"text": "Kommandozentrale und Sprachmodul auf dem MacBook testen", "erledigt": false},
+        {"text": "Erste echte KI anbinden (Konto + Kostenlimit, nur nach Freigabe)", "erledigt": false},
+        {"text": "Telegram-Freigaben einrichten", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026-10", "titel": "Phase 1: Freigabeschicht, Notaus, Kostenbremse", "erledigt": true},
+        {"datum": "2026-10-30", "titel": "Phase 2: Browser-Anmeldung, Chat, Business-Gedächtnis", "erledigt": true},
+        {"datum": "2026-10", "titel": "Version 4.2: Code-Review, 16 Befunde behoben", "erledigt": true},
+        {"datum": "2026-10", "titel": "Version 5: KI-Modelle, Freigabezentrale, Skills, Server-Vorbereitung", "erledigt": true},
+        {"datum": "2026-10-31", "titel": "Version 5.2: macOS-fest, 400 Tests", "erledigt": true},
+        {"datum": "2026-11-10", "titel": "Instagram-Skills (insta@) für Claude Code", "erledigt": true},
+        {"datum": "2026-12-03", "titel": "Version 5.3: Kommandozentrale + neues Sprachmodul", "erledigt": true},
+        {"datum": "2027-01", "titel": "Erste echte KI angebunden", "erledigt": false},
+        {"datum": "2027-02", "titel": "Server-Testbetrieb rund um die Uhr", "erledigt": false}
+      ],
+      "synergien": ["pnj", "agentur", "content"]
+    },
+    {
+      "id": "nyoung",
+      "name": "NYoung.Coaching",
+      "kurz": "Fitness & Ernährung",
+      "art": "aktiv",
+      "bereich": "Fitness",
+      "fortschritt": 40,
+      "beschreibung": "Fitness- und Ernährungsberatung, Trainingsprogramme, Programm „You vs. You“, Community mit mehreren Hundert Mitgliedern. Deine stärkste Marke.",
+      "fakten": [
+        "[Fakt, dein Profil] Community mit mehreren Hundert Mitgliedern.",
+        "[Schätzung Dritter] Median bezahlter Skool-Communitys ca. 1.217 US-$/Monat.",
+        "[Hypothetisch] 40 Mitglieder × 19 € = 760 €/Monat."
+      ],
+      "schritte": [
+        {"text": "7-Tage-Wartelisten-Test: „30-Minuten-Trainingsplan für Azubis“", "erledigt": false},
+        {"text": "3–5 Post-Entwürfe für den Test (JARVIS bereitet vor, du veröffentlichst)", "erledigt": false},
+        {"text": "Erfolgskriterium prüfen: ≥ 30 Eintragungen oder ≥ 2 % Reichweite", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026", "titel": "Community aufgebaut (mehrere Hundert Mitglieder)", "erledigt": true},
+        {"datum": "2026", "titel": "Programm „You vs. You“", "erledigt": true},
+        {"datum": "2026-12", "titel": "Wartelisten-Test gestartet", "erledigt": false},
+        {"datum": "2027-02", "titel": "Erstes digitales Produkt verkauft", "erledigt": false},
+        {"datum": "2027-04", "titel": "Community-Abo geprüft", "erledigt": false}
+      ],
+      "synergien": ["content", "produkte", "toolkits"]
+    },
+    {
+      "id": "scent",
+      "name": "Scent Edit",
+      "kurz": "Parfüm-Affiliate",
+      "art": "aktiv",
+      "bereich": "E-Commerce",
+      "fortschritt": 30,
+      "beschreibung": "Eigenständiges Parfüm-Projekt über Shopify, Instagram, TikTok und Pinterest. Am stärksten als Content- und Reichweitenprojekt.",
+      "fakten": [
+        "[Fakt] Provisionen meist 1–20 %, Cookies ca. 30 Tage (Konditionen ändern sich oft).",
+        "[Hypothetisch] 2.000 Klicks × 3 % × 70 € × 8 % = 33,60 €/Monat – lohnt erst mit Reichweite.",
+        "[Fakt] Werbung und Affiliate-Links kennzeichnen (§ 5a UWG)."
+      ],
+      "schritte": [
+        {"text": "Affiliate-Konditionen direkt bei den Programmen prüfen", "erledigt": false},
+        {"text": "Kennzeichnung „Werbung/Anzeige“ in allen Posts sicherstellen", "erledigt": false},
+        {"text": "Abgrenzung zu WYLD NOTES (Young Living) klar festlegen", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026", "titel": "Shop und Kanäle angelegt (Shopify, IG, TikTok, Pinterest)", "erledigt": true},
+        {"datum": "2027-01", "titel": "Fester Content-Rhythmus (3 Posts/Woche)", "erledigt": false},
+        {"datum": "2027-06", "titel": "Erstes eigenes Produkt geprüft (Duft-Guide)", "erledigt": false}
+      ],
+      "synergien": ["content", "yl"]
+    },
+    {
+      "id": "yl",
+      "name": "Young Living",
+      "kurz": "Network-Marketing · WYLD NOTES",
+      "art": "aktiv",
+      "bereich": "Network-Marketing",
+      "fortschritt": 15,
+      "beschreibung": "Network-Marketing mit Ölen und der Duftmarke WYLD NOTES. Mit besonderer Sorgfalt bewerten: Kosten, Zeit und rechtliche Grenzen.",
+      "fakten": [
+        "[Fakt, Recherche 03.12.2026] WYLD NOTES ist eine Schwesterfirma von Young Living (Start 2025); Partner verdienen auf beide Provision.",
+        "[Fakt] Einkommensoffenlegungen zeigen: Die meisten Partner verdienen wenig.",
+        "[Regel] Keine Heil- oder Wirkversprechen (HWG, UWG)."
+      ],
+      "schritte": [
+        {"text": "Echte Kosten pro Monat aufschreiben (Pflichtbestellungen, Zeit)", "erledigt": false},
+        {"text": "Mit Scent Edit vergleichen: Was bringt pro Stunde mehr?", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026-10-30", "titel": "Als aktives Projekt bestätigt", "erledigt": true},
+        {"datum": "2027-01", "titel": "Ehrlicher Kosten-Nutzen-Check", "erledigt": false}
+      ],
+      "synergien": ["scent"]
+    },
+    {
+      "id": "content",
+      "name": "Social Media",
+      "kurz": "Content-Motor",
+      "art": "aktiv",
+      "bereich": "Content",
+      "fortschritt": 35,
+      "beschreibung": "Content für alle Marken: Strategien, Kampagnen, KI-Videos (Canva, HeyGen, Higgsfield). Fitness und Parfüm bleiben getrennte Marken.",
+      "fakten": [
+        "[Fakt] 14 Instagram-Skills (insta@) im Repo: Reel, Caption, Karussell, Story, Plan, DM …",
+        "[Einschätzung] Gemeinsamer Engpass aller Projekte: Reichweite und Vertrauen."
+      ],
+      "schritte": [
+        {"text": "Wochenplan mit ig-plan erstellen", "erledigt": false},
+        {"text": "Ziel: 30 Fitness-Posts veröffentlichen", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026-11-10", "titel": "Instagram-Skills gebaut", "erledigt": true},
+        {"datum": "2027-01", "titel": "30 Fitness-Posts veröffentlicht", "erledigt": false}
+      ],
+      "synergien": ["nyoung", "scent", "pnj"]
+    },
+    {
+      "id": "ausbildung",
+      "name": "Ausbildung",
+      "kurz": "Automobilkaufmann",
+      "art": "pflicht",
+      "bereich": "Automobilbranche",
+      "fortschritt": 35,
+      "beschreibung": "Hat Vorrang vor allem anderen. Keine Konkurrenz zum Ausbildungsbetrieb, keine Betriebsdaten in JARVIS. Langfristig: Fahrzeughandel, Vermietung, digitale Dienste (Idee).",
+      "fakten": [
+        "[Regel] Ausbildungspflichten dürfen nicht leiden; Arbeitszeitgesetz gilt auch für Azubis.",
+        "[Regel] Keine Angebote an andere Autohäuser ohne Klärung mit dem Betrieb."
+      ],
+      "schritte": [
+        {"text": "Lernplan für Berufsschule und Prüfungen (JARVIS-Lernpartner, Stufe M2)", "erledigt": false}
+      ],
+      "meilensteine": [
+        {"datum": "2026", "titel": "Ausbildung läuft", "erledigt": true},
+        {"datum": "2027", "titel": "Zwischenprüfung", "erledigt": false}
+      ],
+      "synergien": []
+    },
+    {
+      "id": "toolkits",
+      "name": "KI-Toolkits für Coaches",
+      "kurz": "Idee · Score 35/45",
+      "art": "idee",
+      "bereich": "Digitale Produkte",
+      "fortschritt": 5,
+      "beschreibung": "Vorlagen und Prompt-Pakete für andere Fitness-Coaches. Höchste Bewertung in der Recherche – verbindet Fitness, KI und Content.",
+      "fakten": ["[Hypothetisch] 10 Verkäufe × 39 € = 390 €/Monat."],
+      "schritte": [{"text": "Ersten Prototyp aus eigenen JARVIS-/Instagram-Skills ableiten", "erledigt": false}],
+      "meilensteine": [{"datum": "2027-03", "titel": "Prototyp fertig", "erledigt": false}],
+      "synergien": ["nyoung", "agentur"]
+    },
+    {
+      "id": "produkte",
+      "name": "Digitale Fitness-Produkte",
+      "kurz": "Idee · Score 34/45",
+      "art": "idee",
+      "bereich": "Digitale Produkte",
+      "fortschritt": 5,
+      "beschreibung": "Pläne und Guides, z. B. der 30-Minuten-Plan für Azubis. Engpass ist die Reichweite, nicht das Produkt.",
+      "fakten": ["[Hypothetisch] 1.000 Besucher × 2 % × 19 € = 380 €/Monat."],
+      "schritte": [{"text": "Erst nach erfolgreichem Wartelisten-Test bauen", "erledigt": false}],
+      "meilensteine": [{"datum": "2027-02", "titel": "Erstes Produkt online", "erledigt": false}],
+      "synergien": ["nyoung"]
+    },
+    {
+      "id": "agentur",
+      "name": "KI-Agentur & Webdesign",
+      "kurz": "Idee · Score 31/45",
+      "art": "idee",
+      "bereich": "KI-Automatisierung",
+      "fortschritt": 5,
+      "beschreibung": "Website + KI-Assistent + Betreuung für lokale Dienstleister. Höchstes Potenzial pro Kunde. Nicht für Autohäuser (Konkurrenz zum Betrieb).",
+      "fakten": [
+        "[Fakt] Seit 02.08.2026 müssen Chatbots als KI erkennbar sein (AI Act Art. 50).",
+        "[Hypothetisch] 3 Kunden × 300 €/Monat = 900 €/Monat."
+      ],
+      "schritte": [{"text": "Erst starten, wenn Nebentätigkeit geklärt ist", "erledigt": false}],
+      "meilensteine": [{"datum": "2027-06", "titel": "Erster Pilotkunde", "erledigt": false}],
+      "synergien": ["jarvis", "toolkits"]
+    }
+  ],
+  "erfahrungen": [
+    {"datum": "2026-10", "projekt": "jarvis", "titel": "Sicherheit zuerst", "text": "Gemeinsam eine Freigabeschicht gebaut, die das Sprachmodell nicht umgehen kann – signiert, einmalig, mit Ablaufzeit."},
+    {"datum": "2026-10-30", "projekt": "pnj", "titel": "Erste echte Recherche", "text": "Acht Geschäftsmodelle mit Quellen recherchiert und in einer Matrix bewertet. Ergebnis: Toolkits und digitale Produkte zuerst."},
+    {"datum": "2026-10-30", "projekt": "jarvis", "titel": "Erstes Morgenbriefing", "text": "Drei Chancen, ein 0-€-Test und drei nächste Schritte – im Erzählerstil."},
+    {"datum": "2026-10", "projekt": "jarvis", "titel": "Zweitmeinung eingeholt", "text": "Jede Version wurde von ChatGPT geprüft. 16 Befunde in 4.2 behoben – Kritik als Werkzeug, nicht als Angriff."},
+    {"datum": "2026-10-31", "projekt": "jarvis", "titel": "Fehler auf dem Mac gejagt", "text": "Ein Test schlug nur auf deinem MacBook fehl. Ursache gefunden, Version 5.2 gebaut – jetzt 400 Tests grün."},
+    {"datum": "2026-11-10", "projekt": "content", "titel": "Content-Werkzeugkasten", "text": "14 Instagram-Skills gebaut. Ein Kurzbefehl (insta@) reicht für Reel, Caption oder Wochenplan."},
+    {"datum": "2026-12-03", "projekt": "pnj", "titel": "PNJ bekommt eine Zentrale", "text": "Alle Projekte auf einer Karte, mit Planung, Quests und einer Stimme, die antwortet."}
+  ],
+  "planung": [
+    {"projekt": "pnj", "titel": "Nebentätigkeit klären", "start": "2026-12", "ende": "2026-12"},
+    {"projekt": "pnj", "titel": "Gewerbe & Steuern", "start": "2027-01", "ende": "2027-01"},
+    {"projekt": "pnj", "titel": "PNJ-Webseite", "start": "2027-01", "ende": "2027-02"},
+    {"projekt": "jarvis", "titel": "Test auf dem Mac", "start": "2026-12", "ende": "2026-12"},
+    {"projekt": "jarvis", "titel": "Echte KI + Telegram", "start": "2027-01", "ende": "2027-01"},
+    {"projekt": "jarvis", "titel": "Server-Testbetrieb", "start": "2027-02", "ende": "2027-03"},
+    {"projekt": "nyoung", "titel": "Wartelisten-Test", "start": "2026-12", "ende": "2026-12"},
+    {"projekt": "nyoung", "titel": "Erstes Produkt", "start": "2027-01", "ende": "2027-02"},
+    {"projekt": "nyoung", "titel": "Community-Abo prüfen", "start": "2027-03", "ende": "2027-04"},
+    {"projekt": "content", "titel": "30 Fitness-Posts", "start": "2026-12", "ende": "2027-01"},
+    {"projekt": "scent", "titel": "Konditionen + Kennzeichnung", "start": "2026-12", "ende": "2026-12"},
+    {"projekt": "scent", "titel": "Content-Rhythmus", "start": "2027-01", "ende": "2027-05"},
+    {"projekt": "yl", "titel": "Kosten-Nutzen-Check", "start": "2027-01", "ende": "2027-01"},
+    {"projekt": "toolkits", "titel": "Prototyp", "start": "2027-03", "ende": "2027-04"},
+    {"projekt": "agentur", "titel": "Pilotkunde suchen", "start": "2027-05", "ende": "2027-06"},
+    {"projekt": "ausbildung", "titel": "Ausbildung (Vorrang)", "start": "2026-12", "ende": "2027-06"}
+  ]
+}

@@ -1,4 +1,4 @@
-# JARVIS – Persönlicher KI-Assistent (Version 5.2)
+# JARVIS – Persönlicher KI-Assistent (Version 5.3 · PNJ)
 
 **Stand:** Der Prototyp läuft lokal. **Alle Aktionen sind simuliert:** Es wird nichts gesendet, gekauft oder veröffentlicht, und es gibt keine Kontoverbindung. Es wird nichts installiert, weil nur die Python-Standardbibliothek genutzt wird.
 
@@ -18,7 +18,9 @@
 - ✅ **Version 5:** KI-Modellverwaltung mit Erlaubnisliste, Freigabezentrale im Browser, Skill-System mit Testadaptern, Server-Vorbereitung (Gesundheitsprüfung, Sicherung, Wiederherstellung), Aufgabenplaner mit Testmodus
 - ✅ Version 5.1: Nachprüfung durch ChatGPT umgesetzt (Starttest ohne Hängen, gehärtete Sicherungsarchive)
 - ✅ Version 5.2: Gesundheitsprüfung und Sicherung verändern auch unter macOS nichts mehr im Datenordner
-- ✅ 400 automatische Tests
+- ✅ **Version 5.3: Kommandozentrale für PNJ** – alle Projekte als Galaxie, Quest-Log, Missionsplan, Logbuch, Level und XP, Glas-Design: http://127.0.0.1:8765/kommando
+- ✅ **Neues Sprachmodul**: JARVIS antwortet mit Stimme (Systemstimmen, offline) und hört auf Knopfdruck zu
+- ✅ 414 automatische Tests
 
 ## Dokumente
 | Nr. | Thema |
@@ -44,6 +46,7 @@
 | [19](docs/19_Cloud_Server_Linux.md) | **Version 5: Vorbereitung für einen eigenen Linux-Server** |
 | [20](docs/20_Version_5_Installation_Aufgaben_Rueckfall.md) | **Version 5: Installation, Aufgabenplaner, sichere Rückkehr** |
 | [21](docs/21_Naechste_Entwicklungsschritte.md) | Nächste Entwicklungsschritte |
+| [22](docs/22_Version_5-3_Kommandozentrale_und_Stimme.md) | **Version 5.3: PNJ-Kommandozentrale und neues Sprachmodul** |
 | [PRUEFBERICHT.md](PRUEFBERICHT.md) | **Prüfbericht Version 5 für ChatGPT** (frühere: `docs/archiv/`) |
 | [AENDERUNGEN.md](AENDERUNGEN.md) | Liste aller Änderungen in Version 5 |
 

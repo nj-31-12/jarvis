@@ -26,8 +26,15 @@ from . import web_auth as wa
 from .chat import MAX_MESSAGE_CHARS, ROLE_JARVIS, ROLE_SYSTEM, ROLE_USER, ChatError, ChatService, ChatStore
 from .markdown_safe import render as render_markdown
 from .profiles import create_missing_drafts, profile_status
+from . import projects as pj
+from .speech import browser_voice_settings, speakable
+import json
 
 STATIC_DIR = Path(__file__).resolve().parent / "web_static"
+JSON_TYPE = "application/json; charset=utf-8"
+MAX_QUESTION_CHARS = 300
+# Nur auf der Kommandozentrale: Mikrofon für diese Seite erlauben (Spracheingabe startet nie von selbst)
+COMMAND_PERMISSIONS = "camera=(), microphone=(self), geolocation=(), payment=(), usb=()"
 SAFE_RETURN = re.compile(r"/wissen(/notiz\?id=[0-9a-f]{16})?|/chat\?g=[0-9a-f]{12}")
 UNLOCK_SECONDS = 10 * 60   # so lange bleiben vertrauliche Notizen nach Passworteingabe sichtbar
 MAX_BODY = 32 * 1024   # reicht für 4.000 Zeichen Chat-Text mit Umlauten (je bis zu 6 Byte kodiert)
@@ -447,7 +454,8 @@ class WebApp(ApprovalPages, SkillPages, TaskPages):
                 pass
             resp = Response(500, "Interner Fehler. Details stehen im Protokoll.", "text/plain; charset=utf-8")
         for k, v in wa.SECURITY_HEADERS.items():
-            resp.headers.append((k, v))
+            if resp.header(k) is None:          # eine Seite darf einen Header gezielt enger/anders setzen
+                resp.headers.append((k, v))
         return resp
 
     def _handle(self, method: str, target: str, headers: dict, body: bytes) -> Response:
@@ -561,6 +569,16 @@ class WebApp(ApprovalPages, SkillPages, TaskPages):
                     return Response(403, "Ungültiges Prüfzeichen.", "text/plain; charset=utf-8")
                 return self._skill_action(session, path.rsplit("/", 1)[1], field("skill"), field("op"))
             return Response(404, self._page("Nicht gefunden", "<p>Diese Seite gibt es nicht.</p>", session=session))
+        if path in ("/kommando", "/kommando/frage"):
+            if not session:
+                return redirect("/login") if method == "GET" else Response(401, "{}", "application/json")
+            if path == "/kommando" and method == "GET":
+                return self._command_page(session)
+            if path == "/kommando/frage" and method == "POST":
+                if not wa.check_csrf(session, field("csrf")):
+                    return Response(403, json.dumps({"fehler": "Ungültiges Prüfzeichen."}), JSON_TYPE)
+                return self._command_answer(session, field("frage"))
+            return Response(405, "Methode nicht erlaubt.", "text/plain; charset=utf-8", [("Allow", "GET, POST")])
         if path.startswith("/freigaben"):
             if not session:
                 return redirect("/login")
@@ -594,17 +612,18 @@ class WebApp(ApprovalPages, SkillPages, TaskPages):
 
     # ------------------------------------------------------------------ Seiten
     def _static(self, name: str) -> Response:
-        allowed = {"jarvis.css": "text/css; charset=utf-8"}
+        allowed = {"jarvis.css": "text/css; charset=utf-8", "kommando.css": "text/css; charset=utf-8",
+                   "kommando.js": "text/javascript; charset=utf-8"}
         if name not in allowed:
             return Response(404, "Nicht gefunden.", "text/plain; charset=utf-8")
         resp = Response(200, (STATIC_DIR / name).read_bytes(), allowed[name])
         return resp
 
     def _page(self, title: str, inner: str, body_class: str = "", session: wa.Session | None = None,
-              active: str = "") -> str:
+              active: str = "", head: str = "") -> str:
         nav = ""
         if session is not None:
-            links = [("/", "Übersicht", "home"), ("/chat", "Chat", "chat"), ("/wissen", "Wissen", "wissen"),
+            links = [("/", "Übersicht", "home"), ("/kommando", "Kommando", "kommando"), ("/chat", "Chat", "chat"), ("/wissen", "Wissen", "wissen"),
                      ("/freigaben", "Freigaben", "freigaben"), ("/skills", "Skills", "skills"),
                      ("/aufgaben", "Aufgaben", "aufgaben")]
             nav = ("<nav class=\"nav\" aria-label=\"Hauptmenü\"><span class=\"brand\"><span class=\"dot\"></span>JARVIS</span>"
@@ -614,7 +633,7 @@ class WebApp(ApprovalPages, SkillPages, TaskPages):
                      f"value=\"{html.escape(session.csrf)}\"><button class=\"ghost\" type=\"submit\">Abmelden</button></form></nav>")
         return (f"<!doctype html><html lang=\"de\"><head><meta charset=\"utf-8\">"
                 f"<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-                f"<title>{html.escape(title)} · JARVIS</title><link rel=\"stylesheet\" href=\"/static/jarvis.css\">"
+                f"<title>{html.escape(title)} · JARVIS</title><link rel=\"stylesheet\" href=\"/static/jarvis.css\">{head}"
                 f"</head><body class=\"{body_class}\">{nav}<main class=\"wrap\">{inner}</main></body></html>")
 
     def _login_page(self, error: str = "") -> Response:
@@ -676,11 +695,100 @@ class WebApp(ApprovalPages, SkillPages, TaskPages):
 <span class="pill">Sitzung <b>{html.escape(session.username)}</b></span>
 {withheld_pill}
 </section>
+<section class="panel"><h2>Kommandozentrale</h2><p>Alle PNJ-Projekte auf einer Karte – mit Planung, Quests, Level und Stimme.</p><a class="button" href="/kommando">Kommandozentrale öffnen</a></section>
 <section class="panel"><h2>Letzte Meldungen</h2><ul class="list">{items}</ul></section>
 <section class="panel muted"><h2>Freigabezentrale</h2><p>Alles, was JARVIS nach außen tun oder verändern möchte, wartet unter <a href="/freigaben">Freigaben</a> auf deine Entscheidung. Nichts wird automatisch genehmigt.</p></section>
 <section class="panel danger"><h2>Notabschaltung</h2><p>Stoppt sofort alle Aktionen. Aufheben nur im Terminal mit <code>python3 -m jarvis resume</code>.</p>
 <form method="post" action="/notaus"><input type="hidden" name="csrf" value="{csrf}"><button class="stop" type="submit" {'disabled' if kill else ''}>Notaus auslösen</button></form></section>"""
         return Response(200, self._page("Übersicht", inner, session=session, active="home"))
+
+    # ------------------------------------------------------------------ Kommandozentrale (Version 5.3)
+    def _projects(self) -> dict:
+        from .config import PROJECT_ROOT
+        f = Path(self.cfg.get("projects_file") or (PROJECT_ROOT / "config" / "projekte.json"))
+        if not f.is_absolute():
+            f = PROJECT_ROOT / f
+        return pj.load(f)
+
+    @staticmethod
+    def _json_for_html(obj) -> str:
+        """JSON sicher in eine Seite einbetten: '<', '>' und '&' als Unicode-Escapes – kein Ausbruch aus dem Tag."""
+        return (json.dumps(obj, ensure_ascii=False).replace("<", "\\u003c").replace(">", "\\u003e")
+                .replace("&", "\\u0026").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029"))
+
+    def _command_page(self, session: wa.Session) -> Response:
+        try:
+            data = self._projects()
+        except pj.ProjectError as exc:
+            inner = (f"<section class=\"panel\"><h2>Projektkarte fehlerhaft</h2><p class=\"error\">{html.escape(str(exc))}</p>"
+                     "<p>Bitte <code>config/projekte.json</code> prüfen.</p></section>")
+            return Response(200, self._page("Kommando", inner, session=session, active="kommando"))
+        payload = {"daten": data, "stimme": browser_voice_settings(cfg=self.cfg),
+                   "begruessung": speakable(pj.briefing(data))}
+        firma = html.escape(data["firma"]["name"])
+        fallback = "".join(
+            f"<li><b>{html.escape(p['name'])}</b> · {html.escape(p['art_label'])} · {p['fortschritt']} % · "
+            f"Level {p['lvl']['level']}" + (f"<br><span class=\"mono\">Nächster Schritt: {html.escape(p['offen'][0])}</span>"
+                                             if p["offen"] else "") + "</li>" for p in data["projekte"])
+        csrf = html.escape(session.csrf)
+        inner = f"""<div id="hq" class="hq" data-csrf="{csrf}">
+<header class="hq-top glass">
+  <div class="hq-brand"><span class="core-mini" aria-hidden="true"></span><div><p class="eyebrow">JARVIS · Kommandozentrale</p>
+  <h1><span class="firm">{firma}</span> <span class="sub">Projekt-Universum</span></h1></div></div>
+  <div class="player" id="player" aria-live="polite"></div>
+  <div class="hq-tools"><button type="button" class="chip" id="fx" aria-pressed="true" title="Glas- und Bewegungseffekte">Effekte</button>
+  <span class="chip clock mono" id="clock"></span></div>
+</header>
+<section class="stats" id="stats" aria-label="Kennzahlen"></section>
+<div class="hq-grid">
+  <div class="side">
+  <section class="glass map-card" aria-label="Projektkarte"><div class="card-head"><h2>Projekt-Galaxie</h2>
+  <div class="legend" id="legend"></div></div>
+  <svg id="map" viewBox="0 0 800 560" role="img" aria-label="Karte aller Projekte rund um {firma}"></svg>
+  <p class="hint">Planeten = Projekte · Größe = Fortschritt · Linien = Synergien · Antippen für Details.</p></section>
+  <section class="glass" aria-label="Quests"><div class="card-head"><h2>Quest-Log</h2><span class="chip mono" id="quest-count"></span></div><ol class="quests" id="quests"></ol></section>
+  <section class="glass" aria-label="Realitätscheck"><div class="card-head"><h2>Realitätscheck</h2></div><ul class="warns" id="warns"></ul></section>
+  </div>
+  <aside class="side">
+    <section class="glass voice" aria-label="Sprachmodul"><div class="card-head"><h2>Sprachmodul</h2><span class="chip mono" id="voice-state">bereit</span></div>
+      <div class="orb-wrap"><canvas id="orb" width="220" height="220" aria-hidden="true"></canvas></div>
+      <div class="voice-btns"><button type="button" id="mic" class="round" aria-label="Sprechen">Sprechen</button>
+      <button type="button" id="speak" class="ghost-btn">Lagebericht</button><button type="button" id="hush" class="ghost-btn">Stopp</button></div>
+      <form id="ask" class="ask" method="post" action="/kommando/frage" autocomplete="off"><input type="hidden" name="csrf" value="{csrf}">
+      <label for="frage" class="sr">Frage an JARVIS</label><input id="frage" name="frage" maxlength="{MAX_QUESTION_CHARS}" placeholder="Frag JARVIS … z. B. „Was steht an?“">
+      <button type="submit">Senden</button></form>
+      <div class="log" id="log" aria-live="polite"></div>
+      <details class="voice-settings"><summary>Stimme einstellen</summary>
+        <label for="voice-pick">Stimme</label><select id="voice-pick"></select>
+        <label for="voice-rate">Tempo</label><input id="voice-rate" type="range" min="0.6" max="1.3" step="0.02">
+        <label for="voice-pitch">Tiefe</label><input id="voice-pitch" type="range" min="0.3" max="1.4" step="0.05">
+        <label class="check"><input id="auto-speak" type="checkbox" checked> Antworten automatisch vorlesen</label>
+        <p class="hint">Vorlesen nutzt die Stimmen deines Systems (offline). Spracheingabe startet nur, wenn du „Sprechen“ drückst. Hinweis: Chrome schickt das Audio zur Erkennung an Google, Safari erkennt auf dem Gerät, Firefox unterstützt keine Spracheingabe – dort einfach tippen.</p>
+      </details>
+    </section>
+    <section class="glass detail" id="detail" aria-live="polite"><div class="card-head"><h2>Projekt-Dossier</h2></div><p class="hint">Wähle einen Planeten.</p></section>
+  </aside>
+</div>
+<section class="glass" aria-label="Planung"><div class="card-head"><h2>Missionsplan</h2><span class="hint" id="plan-range"></span></div><div class="timeline-scroll"><svg id="timeline" role="img" aria-label="Zeitplan aller Projekte"></svg></div></section>
+<section class="glass" aria-label="Erfahrungen"><div class="card-head"><h2>Logbuch · was wir zusammen gebaut haben</h2></div><ol class="achievements" id="achievements"></ol></section>
+<noscript><section class="panel"><h2>Projekte</h2><ul class="list">{fallback}</ul></section></noscript>
+<script type="application/json" id="pnj-daten">{self._json_for_html(payload)}</script>
+</div>"""
+        head = '<link rel="stylesheet" href="/static/kommando.css"><script src="/static/kommando.js" defer></script>'
+        page = self._page(f"{data['firma']['name']} Kommando", inner, body_class="hq-body", session=session,
+                          active="kommando", head=head)
+        return Response(200, page, headers=[("Permissions-Policy", COMMAND_PERMISSIONS)])
+
+    def _command_answer(self, session: wa.Session, question: str) -> Response:
+        question = (question or "")[:MAX_QUESTION_CHARS]
+        try:
+            data = self._projects()
+        except pj.ProjectError as exc:
+            return Response(200, json.dumps({"text": f"Die Projektkarte ist fehlerhaft: {exc}", "projekt": None},
+                                            ensure_ascii=False), JSON_TYPE)
+        result = pj.answer(data, question)
+        result["sprechen"] = speakable(result["text"])
+        return Response(200, json.dumps(result, ensure_ascii=False), JSON_TYPE)
 
     # ------------------------------------------------------------------ Chat
     def _chat_send(self, session: wa.Session, conv: str, text: str) -> Response:

@@ -120,6 +120,33 @@ def mac_say(text: str, profile: VoiceProfile = NARRATOR) -> str:
             "Gesprochene Inhalte → Systemstimme → Anpassen → eine deutsche Männerstimme (z. B. Markus) laden.")
 
 
+# ---------------------------------------------------------------------- Version 5.3: Stimme im Browser
+# Neuer Ansatz: Die Stimme läuft im Browser (Web Speech API). Vorteile: keine Installation, keine Kosten,
+# auf dem Mac nutzt der Browser die eingebauten Systemstimmen (offline). Spracheingabe ist ein eigener
+# Schalter, standardmäßig AUS – manche Browser (Chrome) schicken das Mikrofon-Audio zur Erkennung an Google.
+BROWSER_VOICES = [
+    # Reihenfolge = Vorliebe. Natürliche, tiefe deutsche Stimmen zuerst; die erste vorhandene gewinnt.
+    "Microsoft Conrad Online (Natural)", "Microsoft Killian Online (Natural)", "Google Deutsch",
+    "Markus", "Yannick", "Viktor", "Martin", "Microsoft Stefan", "Anna",
+]
+
+
+def browser_voice_settings(profile: VoiceProfile = NARRATOR, cfg: dict | None = None) -> dict:
+    """Einstellungen für die Browser-Stimme (kommando.js). Nur einfache Werte, keine Geheimnisse."""
+    voice_cfg = (cfg or {}).get("voice", {})
+    rate = max(0.5, min(1.5, profile.rate + 0.02))            # Web Speech: 1.0 = normal
+    pitch = max(0.0, min(2.0, 1.0 + profile.pitch / 12.0))    # Halbtöne → 0..2, negativ = tiefer
+    return {
+        "lang": profile.language,
+        "rate": round(rate, 2),
+        "pitch": round(pitch, 2),
+        "satzpause_ms": profile.sentence_pause_ms,
+        "stimmen": list(voice_cfg.get("browser_voices") or BROWSER_VOICES),
+        "spracheingabe": bool(voice_cfg.get("browser_stt", True)),
+        "max_zeichen": 1200,
+    }
+
+
 def get_tts(cfg: dict) -> TextToSpeech:
     # Nur die stille Stimme ist aktiv. Echte Stimmen werden erst nach Freigabe ergänzt.
     return SilentTTS()
