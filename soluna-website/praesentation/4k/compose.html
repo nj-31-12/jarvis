@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Soluna 4K</title>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:300 700;src:url(/fonts/cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:300 700;src:url(/fonts/cormorant-italic.woff2) format("woff2")}
+@font-face{font-family:"Jost";font-weight:100 900;src:url(/fonts/jost.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#100a07;color:#f3e6d6;font-family:Jost,sans-serif}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#3a2717 0%,#1a110c 48%,#0d0806 100%)}
+#glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(circle,rgba(226,182,115,.17),transparent 62%);left:0;top:0}
+.abs{position:absolute;left:0;top:0;will-change:transform,opacity}
+/* Laptop */
+#laptop{width:1240px;transform-origin:50% 50%}
+#laptop .scr{border-radius:18px;overflow:hidden;background:#000;box-shadow:0 70px 120px -40px rgba(0,0,0,.85),0 0 0 1.5px rgba(226,182,115,.4),0 0 120px rgba(226,182,115,.07)}
+#laptop .bar{height:34px;background:#21170f;display:flex;align-items:center;gap:8px;padding:0 16px}
+#laptop .bar i{width:11px;height:11px;border-radius:50%;background:#4a3a2d}
+#laptop .bar span{margin-left:18px;font-size:13px;color:#c8b090;background:#150e09;border-radius:8px;padding:4px 18px;letter-spacing:.04em}
+#lview{position:relative;width:100%;aspect-ratio:2880/1800;overflow:hidden;background:#17100c}
+#lview img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0;transform-origin:50% 50%}
+#laptop .base{height:22px;margin:0 -60px;background:linear-gradient(#3d2e23,#1b130e);border-radius:0 0 24px 24px;box-shadow:0 40px 60px -25px rgba(0,0,0,.8)}
+/* Handys */
+.phone{width:350px}
+.phone .pb{border-radius:54px;padding:12px;background:linear-gradient(145deg,#4c3c30,#19110c);box-shadow:0 60px 110px -40px rgba(0,0,0,.9),0 0 0 1.5px rgba(226,182,115,.45)}
+.phone .ps{position:relative;border-radius:43px;overflow:hidden;aspect-ratio:1170/2532;background:#17100c}
+.phone .ps img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.phone .notch{position:absolute;left:50%;top:11px;width:118px;height:32px;margin-left:-59px;border-radius:20px;background:#000;z-index:3}
+/* Texte */
+#cap{width:520px}
+.k{font-size:15px;letter-spacing:.5em;text-transform:uppercase;color:#e2b673;margin-bottom:18px}
+.h{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:74px;line-height:1.0}
+.h em{color:#f6d59c}
+.vals{list-style:none;margin-top:34px;display:grid;gap:16px}
+.vals li{display:flex;gap:16px;align-items:flex-start;font-size:23px;line-height:1.35;color:#eadcc8}
+.vals li b{flex:0 0 34px;height:34px;border-radius:50%;border:1.5px solid #e2b673;display:grid;place-items:center;color:#e2b673;font-size:17px;font-weight:500;margin-top:1px}
+#num{font-family:"Cormorant Garamond",serif;font-size:20px;letter-spacing:.3em;color:#cdb79c}
+#num b{color:#e2b673;font-weight:500}
+.center{width:1920px;text-align:center}
+#intro .emb{width:170px;height:170px;display:block;margin:0 auto}
+#intro .word{font-family:"Cormorant Garamond",serif;font-size:176px;letter-spacing:.16em;line-height:1;margin-top:20px;padding-left:.16em;display:flex;justify-content:center}
+#intro .word span{display:inline-block;text-shadow:0 0 60px rgba(226,182,115,.35)}
+#intro .sub{font-size:19px;letter-spacing:.55em;text-transform:uppercase;color:#e2b673;margin-top:30px}
+#intro .rule{height:1.5px;background:linear-gradient(90deg,transparent,#e2b673,transparent);margin:40px auto 30px}
+#intro .tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:52px}
+#intro .by{font-size:16px;letter-spacing:.45em;text-transform:uppercase;color:#cdb79c;margin-top:20px}
+#intro .by b{color:#e2b673;font-weight:500}
+.badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;border:2px solid rgba(226,182,115,.55);background:radial-gradient(circle,rgba(226,182,115,.14),rgba(226,182,115,.02));margin:0 14px}
+.badge b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:74px;color:#f6d59c;line-height:1}
+.badge span{font-size:14px;letter-spacing:.2em;text-transform:uppercase;margin-top:6px}
+.tile{width:520px;height:200px;text-align:left;border-radius:22px;padding:30px 34px;background:linear-gradient(160deg,rgba(255,240,215,.09),rgba(255,240,215,.02));border:1.5px solid rgba(226,182,115,.38);box-shadow:0 40px 80px -40px rgba(0,0,0,.85)}
+.tile .ic{font-size:40px}
+.tile h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:38px;margin-top:12px;line-height:1}
+.tile p{font-size:19px;color:#d6c3ab;margin-top:10px}
+.sc{width:322px;height:330px;text-align:left;border-radius:24px;padding:32px 28px;background:linear-gradient(160deg,rgba(255,240,215,.09),rgba(255,240,215,.02));border:1.5px solid rgba(226,182,115,.38);box-shadow:0 40px 80px -40px rgba(0,0,0,.85)}
+.sc.hl{border-color:#e2b673;background:linear-gradient(160deg,rgba(226,182,115,.24),rgba(226,182,115,.05))}
+.sc .ic{font-size:40px}.sc h3{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;line-height:1.05;margin:16px 0 12px}.sc p{font-size:18px;line-height:1.5;color:#d6c3ab}
+.title2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:84px;line-height:1}
+.title2 em{color:#f6d59c}
+.kick{font-size:16px;letter-spacing:.5em;text-transform:uppercase;color:#e2b673;margin-bottom:22px}
+#vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45));pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;opacity:0}
+</style></head>
+<body>
+<div id="bg"></div><div id="glow"></div>
+
+<div id="intro" class="abs center">
+  <svg class="emb" viewBox="0 0 120 120"><g id="rays" stroke="#e2b673" stroke-width="1.4" stroke-linecap="round"></g><circle id="c1" cx="60" cy="60" r="30" fill="none" stroke="#e2b673" stroke-width="1.8" stroke-dasharray="190" stroke-dashoffset="190"/><path id="c2" d="M74 36a30 30 0 1 0 0 48a24 24 0 1 1 0-48z" fill="none" stroke="#e2b673" stroke-width="1.8" stroke-dasharray="260" stroke-dashoffset="260"/></svg>
+  <div class="word"><span>S</span><span>O</span><span>L</span><span>U</span><span>N</span><span>A</span></div>
+  <div class="sub">Café &amp; Restaurant · Aschaffenburg</div>
+  <div class="rule" id="rule"></div>
+  <div class="tag">Ihre neue Webseite</div>
+  <div class="by">Konzept &amp; Umsetzung <b>PNJ</b></div>
+</div>
+
+<div id="laptop" class="abs"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>soluna-aschaffenburg.de</span></div><div id="lview"></div></div><div class="base"></div></div>
+<div id="ph1" class="abs phone"><div class="pb"><div class="ps"><div class="notch"></div></div></div></div>
+<div id="ph2" class="abs phone"><div class="pb"><div class="ps"><div class="notch"></div></div></div></div>
+<div id="ph3" class="abs phone"><div class="pb"><div class="ps"><div class="notch"></div></div></div></div>
+
+<div id="cap" class="abs"><div class="k" id="capK"></div><div class="h" id="capH"></div><ul class="vals" id="capV"></ul></div>
+<div id="num" class="abs"></div>
+
+<div id="badges" class="abs center"><div class="kick">Gemessen mit Google Lighthouse</div><div><span class="badge"><b>100</b><span>Leistung</span></span><span class="badge"><b>100</b><span>Barrierefrei</span></span><span class="badge"><b>100</b><span>Technik</span></span><span class="badge"><b>100</b><span>SEO</span></span></div></div>
+
+<div id="value" class="abs center">
+  <div class="kick">Ihr Mehrwert</div><div class="title2">Was die Webseite <em>für Sie leistet.</em></div>
+  <div id="tiles" style="position:relative;height:640px;margin-top:60px"></div>
+</div>
+<div id="pnj" class="abs center">
+  <div class="kick">Unser Versprechen</div><div class="title2">PNJ · Betreuung, <em>die bleibt.</em></div>
+  <div id="scs" style="position:relative;height:400px;margin-top:70px"></div>
+</div>
+<div id="outro" class="abs center">
+  <div class="title2" style="font-size:120px;letter-spacing:.12em" id="ox">SOLUNA <span style="color:#e2b673;padding:0 .2em">×</span> PNJ</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:58px;margin-top:40px" id="oy">Lassen Sie uns gemeinsam starten.</div>
+  <div style="font-size:17px;letter-spacing:.45em;text-transform:uppercase;color:#cdb79c;margin-top:40px" id="oz">Webdesign · Betreuung · Wachstum</div>
+</div>
+<div id="vign"></div><div id="fade"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const E = x => { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const EO = x => 1 - Math.pow(1 - cl(x), 3);
+const P = (u, a, b) => cl((u - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+// Strahlen
+{ const g = $('#rays'); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, l = document.createElementNS('http://www.w3.org/2000/svg', 'line'); l.setAttribute('x1', 60 + Math.cos(a) * 38); l.setAttribute('y1', 60 + Math.sin(a) * 38); l.setAttribute('x2', 60 + Math.cos(a) * (i % 2 ? 46 : 52)); l.setAttribute('y2', 60 + Math.sin(a) * (i % 2 ? 46 : 52)); g.appendChild(l); } }
+// Bilder
+const DSH = ['d-hero', 'd-live', 'd-woche1', 'd-woche2', 'd-woche3', 'd-res1', 'd-res2', 'd-res3', 'd-card1', 'd-card2', 'd-card3', 'd-card4', 'd-ev1', 'd-ev2', 'd-ev3', 'd-ev4', 'd-faq', 'd-agb', 'd-besuch'];
+const MSH = ['m-hero', 'm-live', 'm-woche', 'm-res', 'm-card', 'm-events'];
+const L = {}; DSH.forEach(n => { const i = new Image(); i.src = '/__shots/' + n + '.png'; $('#lview').appendChild(i); L[n] = i; });
+const PH = ['#ph1', '#ph2', '#ph3'].map(s => { const o = {}; MSH.forEach(n => { const i = new Image(); i.src = '/__shots/' + n + '.png'; $(s + ' .ps').appendChild(i); o[n] = i; }); return o; });
+window.loaded = async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode())); return document.images.length; };
+// Werte-Kacheln und PNJ-Karten
+const TILES = [['📅', 'Mehr Reservierungen', 'Rund um die Uhr, auch am Ruhetag.'], ['☎️', 'Weniger Telefonate', 'Ihr Team bleibt beim Gast.'], ['💛', 'Eigene Kundenliste', 'Aktionen & Geburtstagsgrüße.'], ['🎁', 'Umsatz im Voraus', 'Geschenkkarten online anfragen.'], ['🥂', 'Neue Event-Umsätze', 'Bars für Hochzeiten & Feiern.'], ['📱', 'Mehr Vertrauen', 'Echte Einblicke vor dem Besuch.']];
+TILES.forEach((t, i) => { const d = document.createElement('div'); d.className = 'tile abs'; d.innerHTML = `<div class="ic">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p>`; $('#tiles').appendChild(d); });
+const SCS = [['🤝', 'Persönliche Betreuung', 'Ein fester Ansprechpartner, der Ihr Café kennt.', 1], ['✨', 'Pflege & Updates', 'Neue Kuchen, Videos, Aktionen. Immer aktuell.'], ['⚡', 'Schnelle Umsetzung', 'Ihre Wünsche ohne lange Wartezeit.'], ['🛡️', 'Hosting & Sicherheit', 'Schnell, sicher, rechtlich vorbereitet.'], ['📈', 'Wachstum', 'Google, Instagram & Kundenbindung.']];
+SCS.forEach(t => { const d = document.createElement('div'); d.className = 'sc abs' + (t[3] ? ' hl' : ''); d.innerHTML = `<div class="ic">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p>`; $('#scs').appendChild(d); });
+
+// Szenen: [id, Dauer, Laptop-Ziel, Handy-Ziel, Bildzustände, Text]
+// Laptop-Ziel: [x, y, Breite, rotY, rotX, sichtbar]; Handy: [x, y, rot, sichtbar, Bild]
+window.SC = [
+  { id: 'intro', d: 7 },
+  { id: 'hero', d: 11, lap: [110, 150, 1240, 9, 2, 1], ph: [1420, 210, -4, 1, 'm-hero'], st: [[0, 'd-hero']], num: 'Erster Eindruck', cap: null,
+    low: ['Erster Eindruck', 'Online so hochwertig <em>wie vor Ort.</em>'] },
+  { id: 'live', d: 11, lap: [90, 130, 1180, 0, 0, 1], ph: [1980, 210, 0, 0, 'm-live'], st: [[0, 'd-live']], num: 'Live-Einblicke',
+    cap: ['Live-Einblicke', 'Gäste sehen, <em>wie es bei Ihnen ist.</em>', ['Videos im Story-Stil wie auf Instagram', 'Vertrauen schon vor dem ersten Besuch', 'Neue Videos jederzeit ergänzbar']] },
+  { id: 'woche', d: 11, lap: [90, 130, 1180, 0, 0, 1], ph: [1980, 210, 0, 0, 'm-woche'], st: [[0, 'd-woche1'], [3.6, 'd-woche2'], [7, 'd-woche3']], num: 'Stulle der Woche',
+    cap: ['Stulle der Woche', 'Ein Grund, <em>jede Woche wiederzukommen.</em>', ['Tagesangebot automatisch markiert', 'Wischen wie am Handy', 'Wir pflegen die Angebote für Sie']] },
+  { id: 'res', d: 14, lap: [90, 130, 1180, 0, 0, 1], ph: [1980, 210, 0, 0, 'm-res'], st: [[0, 'd-res1'], [4.2, 'd-res2'], [9, 'd-res3']], zoom: [[4.2, 9, 1.14, .62, .55]], num: 'Online-Reservierung',
+    cap: ['Online-Reservierung', 'Reservierungen <em>rund um die Uhr.</em>', ['Auch nachts und am Ruhetag', 'Weniger Telefonate im Service', 'Alle Angaben direkt per Mail']] },
+  { id: 'card', d: 14, lap: [90, 130, 1180, 0, 0, 1], ph: [1980, 210, 0, 0, 'm-card'], st: [[0, 'd-card1'], [3, 'd-card2'], [6, 'd-card3'], [9.5, 'd-card4']], zoom: [[0, 9.4, 1.1, .35, .6]], num: 'Soluna Card',
+    cap: ['Soluna Card', 'Aus Gästen werden <em>Stammgäste.</em>', ['Eigene Kundenliste für Aktionen', 'Geburtstagsgrüße an Ihre Gäste', 'Geschenkkarten: Umsatz im Voraus']] },
+  { id: 'events', d: 12, lap: [90, 130, 1180, 0, 0, 1], ph: [1980, 210, 0, 0, 'm-events'], st: [[0, 'd-ev1'], [2.6, 'd-ev2'], [5.2, 'd-ev3'], [8, 'd-ev4']], num: 'Events & Bars',
+    cap: ['Events & Bars', 'Eine neue <em>Umsatzquelle.</em>', ['Matcha-, Coffee- und Cocktail-Bar', 'Anfragen mit Datum und Gästezahl', 'Für Hochzeiten, Verlobungen, Firmen']] },
+  { id: 'mobile', d: 10, lap: [-1400, 130, 1180, 0, 0, 0], ph: null, st: [[0, 'd-ev4']], num: 'Mobil',
+    top: ['Für das Handy gemacht', 'Genau dort, <em>wo Ihre Gäste suchen.</em>'] },
+  { id: 'safe', d: 9, lap: [90, 70, 1060, 0, 0, 1], ph: null, st: [[0, 'd-faq'], [4.5, 'd-agb']], num: 'Schnell & sicher',
+    cap: ['Schnell & sicher', 'Blitzschnell <em>und rechtlich vorbereitet.</em>', ['Impressum, Datenschutz und AGB', 'Häufige Fragen direkt beantwortet', 'Datenschutzfreundlich ohne Tracking']] },
+  { id: 'value', d: 13 },
+  { id: 'pnj', d: 12 },
+  { id: 'outro', d: 8 },
+];
+let acc = 0; SC.forEach(s => { s.t0 = acc; acc += s.d; }); window.TOTAL = acc;
+const capCache = {};
+function setCap(s) { if (capCache.id === s.id) return; capCache.id = s.id; const c = s.cap || s.low || s.top || ['', '', []]; $('#capK').textContent = c[0]; $('#capH').innerHTML = c[1]; $('#capV').innerHTML = (c[2] || []).map((v, i) => `<li><b>✓</b><span>${v}</span></li>`).join(''); }
+function laptopAt(t) { // Position mit weichem Übergang zwischen Szenen
+  let cur = null, prev = null; for (const s of SC) { if (t >= s.t0) { if (s.lap) { prev = cur; cur = s; } } }
+  if (!cur) return null; const k = E(P(t - cur.t0, 0, 1.3));
+  const from = prev ? prev.lap : [110, 1300, 1240, 20, 14, 0], to = cur.lap;
+  return to.map((v, i) => lerp(from[i], v, k));
+}
+window.render = t => {
+  const S = SC.find(s => t >= s.t0 && t < s.t0 + s.d) || SC[SC.length - 1], u = t - S.t0;
+  // Hintergrundlicht
+  $('#glow').style.transform = `translate(${200 + Math.sin(t * .11) * 380}px,${-300 + Math.cos(t * .09) * 220}px)`;
+  // Intro
+  const iu = t, io = t < 7 ? (t < 6.2 ? 1 : 1 - P(t, 6.2, 7)) : 0;
+  $('#intro').style.opacity = io; $('#intro').style.transform = `translateY(${190 - P(iu, 5.8, 7) * 40}px)`;
+  $('#c1').style.strokeDashoffset = 190 * (1 - E(P(iu, .2, 1.6))); $('#c2').style.strokeDashoffset = 260 * (1 - E(P(iu, .5, 1.9)));
+  $('#rays').style.opacity = P(iu, 1.2, 1.9); $('#rays').style.transform = `rotate(${iu * 8}deg)`; $('#rays').style.transformOrigin = '60px 60px';
+  document.querySelectorAll('#intro .word span').forEach((sp, i) => { const k = EO(P(iu, .7 + i * .1, 1.7 + i * .1)); sp.style.opacity = k; sp.style.transform = `translateY(${(1 - k) * 60}px)`; });
+  $('#intro .sub').style.opacity = P(iu, 1.9, 2.7); $('#rule').style.width = 560 * E(P(iu, 2.2, 3.4)) + 'px';
+  $('#intro .tag').style.opacity = P(iu, 2.8, 3.6); $('#intro .tag').style.transform = `translateY(${(1 - EO(P(iu, 2.8, 3.8))) * 20}px)`; $('#intro .by').style.opacity = P(iu, 3.6, 4.4);
+  // Laptop
+  const lp = laptopAt(t), lap = $('#laptop');
+  if (lp && t >= 7 && t < SC.find(s => s.id === 'value').t0 + .9) {
+    const sceneFade = S.id === 'value' ? 1 - P(u, 0, .9) : 1;
+    lap.style.opacity = lp[5] * sceneFade; lap.style.width = lp[2] + 'px';
+    lap.style.transform = `translate(${lp[0]}px,${lp[1]}px) perspective(2400px) rotateY(${lp[3]}deg) rotateX(${lp[4]}deg)`;
+  } else lap.style.opacity = 0;
+  // Bildzustände im Laptop
+  const LS = (S.st ? S : SC.filter(s => s.st && s.t0 <= t).pop()) || SC[1], lu = t - LS.t0;
+  let active = LS.st[0][1], prevImg = null, fk = 1;
+  LS.st.forEach(([at, n], i) => { if (lu >= at) { if (i > 0) { prevImg = LS.st[i - 1][1]; fk = E(P(lu, at, at + .7)); } active = n; } });
+  if (LS.st.length === 1 || lu < (LS.st[1] ? LS.st[1][0] : 1e9)) { prevImg = null; fk = 1; }
+  const prevScene = SC[SC.indexOf(LS) - 1];
+  if (lu < .8 && prevScene && prevScene.st && LS.id !== 'hero') { prevImg = prevScene.st[prevScene.st.length - 1][1]; fk = E(P(lu, 0, .8)); }
+  let zs = 1 + lu * .006, zx = .5, zy = .5;
+  (LS.zoom || []).forEach(([a, b, s, x, y]) => { const k = E(P(lu, a, a + 1.4)) * (1 - E(P(lu, b, b + 1.2))); zs = lerp(zs, s, k); zx = lerp(.5, x, k); zy = lerp(.5, y, k); });
+  for (const n in L) { const im = L[n]; im.style.opacity = n === active ? fk : n === prevImg ? 1 : 0; im.style.zIndex = n === active ? 2 : 1; im.style.transformOrigin = `${zx * 100}% ${zy * 100}%`; im.style.transform = `scale(${zs})`; }
+  // Handys
+  const ph1 = $('#ph1'); let pcur = null, pprev = null; for (const s of SC) if (t >= s.t0 && s.id !== 'intro' && s.id !== 'value') { pprev = pcur; pcur = s; }
+  ['#ph2', '#ph3'].forEach(s => $(s).style.opacity = 0);
+  if (S.id === 'mobile') {
+    ph1.style.opacity = 0;
+    const imgs = ['m-hero', 'm-woche', 'm-card'];
+    ['#ph1', '#ph2', '#ph3'].forEach((s, i) => { const el = $(s), k = EO(P(u, .3 + i * .35, 1.6 + i * .35)), out = P(u, 9.2, 10); el.style.opacity = k * (1 - out); el.style.transform = `translate(${560 + i * 420}px,${300 + (1 - k) * 700 + (i === 1 ? -40 : 0)}px) rotate(${(i - 1) * 4}deg)`; for (const n in PH[i]) PH[i][n].style.opacity = n === imgs[i] ? 1 : 0; });
+  } else if (pcur && pcur.ph) {
+    const from = pprev && pprev.ph ? pprev.ph : [1980, 260, 8, 0, pcur.ph[4]], to = pcur.ph, k = E(P(t - pcur.t0, 0, 1.3));
+    const x = lerp(from[0], to[0], k), y = lerp(from[1], to[1], k), r = lerp(from[2], to[2], k), o = lerp(from[3], to[3], k);
+    ph1.style.opacity = o; ph1.style.transform = `translate(${x}px,${y}px) rotate(${r}deg)`;
+    for (const n in PH[0]) PH[0][n].style.opacity = n === to[4] ? 1 : 0;
+  } else ph1.style.opacity = 0;
+  // Beschriftung
+  const cap = $('#cap');
+  if (S.cap || S.low || S.top) {
+    setCap(S); const ci = EO(P(u, .6, 1.6)), co = P(u, S.d - .7, S.d);
+    let x = 1340, y = 300, w = 500;
+    if (S.low) { x = 140; y = 930; w = 1500; } if (S.top) { x = 0; y = 110; w = 1920; }
+    cap.style.width = w + 'px'; cap.style.textAlign = S.top ? 'center' : 'left';
+    $('#capH').style.fontSize = S.low ? '64px' : S.top ? '78px' : '70px';
+    if (S.low) { $('#capK').style.display = 'inline-block'; $('#capK').style.marginRight = '30px'; $('#capH').style.display = 'inline'; } else { $('#capK').style.display = 'block'; $('#capK').style.marginRight = '0'; $('#capH').style.display = 'block'; }
+    cap.style.opacity = ci * (1 - co); cap.style.transform = `translate(${x + (1 - ci) * 40}px,${y}px)`;
+    document.querySelectorAll('#capV li').forEach((li, i) => { const k = EO(P(u, 1.6 + i * .5, 2.4 + i * .5)); li.style.opacity = k; li.style.transform = `translateX(${(1 - k) * 30}px)`; });
+  } else cap.style.opacity = 0;
+  const num = $('#num'); if (S.num) { const idx = SC.filter(s => s.num).indexOf(S) + 1; num.innerHTML = `<b>${String(idx).padStart(2, '0')}</b> · ${S.num}`; num.style.opacity = .85 * P(u, .4, 1.2) * (1 - P(u, S.d - .6, S.d)); num.style.transform = 'translate(1560px,46px)'; num.style.width = '320px'; num.style.textAlign = 'right'; } else num.style.opacity = 0;
+  // Badges
+  const B = $('#badges'), sf = SC.find(s => s.id === 'safe');
+  if (S.id === 'safe') { const k = EO(P(u, 5.3, 6.3)); B.style.opacity = k * (1 - P(u, 8.4, 9)); B.style.transform = `translate(-210px,${800 + (1 - k) * 60}px)`; L['d-agb'].style.filter = `brightness(${1 - k * .55})`; } else { B.style.opacity = 0; L['d-agb'].style.filter = ''; }
+  // Mehrwert
+  const V = $('#value');
+  if (S.id === 'value') {
+    V.style.opacity = P(u, .5, 1.4) * (1 - P(u, S.d - .7, S.d)); V.style.transform = 'translateY(150px)';
+    document.querySelectorAll('#tiles .tile').forEach((el, i) => { const k = EO(P(u, 1.6 + i * .9, 2.6 + i * .9)), col = i % 3, row = (i / 3) | 0; el.style.opacity = k; el.style.transform = `translate(${150 + col * 560}px,${row * 240 + (1 - k) * 50}px) scale(${.94 + k * .06})`; });
+  } else V.style.opacity = 0;
+  // PNJ
+  const Pn = $('#pnj');
+  if (S.id === 'pnj') {
+    Pn.style.opacity = P(u, .2, 1.1) * (1 - P(u, S.d - .7, S.d)); Pn.style.transform = 'translateY(200px)';
+    document.querySelectorAll('#scs .sc').forEach((el, i) => { const k = EO(P(u, 1.2 + i * .85, 2.2 + i * .85)); el.style.opacity = k; el.style.transform = `translate(${105 + i * 346}px,${(1 - k) * 60}px) perspective(1200px) rotateY(${(1 - k) * -50}deg)`; });
+  } else Pn.style.opacity = 0;
+  // Abschluss
+  const O = $('#outro');
+  if (S.id === 'outro') { O.style.opacity = 1; O.style.transform = 'translateY(360px)'; const a = EO(P(u, .3, 1.6)); $('#ox').style.opacity = a; $('#ox').style.transform = `scale(${.92 + a * .08})`; $('#oy').style.opacity = P(u, 1.4, 2.4); $('#oz').style.opacity = P(u, 2.4, 3.2); $('#fade').style.opacity = P(u, S.d - 1.3, S.d); } else { O.style.opacity = 0; $('#fade').style.opacity = 0; }
+};
+</script>
+</body></html>
