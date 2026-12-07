@@ -1,139 +1,148 @@
 ---
 name: web-cinematic
 description: >-
-  Baut Webseiten im "Cinematic Scroll"-Stil: angepinnter Hero, der beim
-  Scrollen wie ein Film abläuft (Bildsequenz aus KI-Video oder gezeichnete
-  Canvas-Szene), 3D-Logo, das wegfliegt, diagonale Farbpanels, horizontale
-  Karten-Spur, Parallaxe, Zähler und ein Objekt (z. B. LKW), das als
-  Fortschrittsanzeige über die ganze Seite fährt. Nutze diesen Skill IMMER,
-  wenn eine Webseite, Landingpage, Firmenseite, Portfolio oder ein Onepager
-  gebaut werden soll, oder bei "web@", "Webseite mit Animation",
-  "Scroll-Animation", "wie die Seite aus dem Video".
+  Baut jede Art von Webseite (Firma, Handwerk, Restaurant, Praxis, Immobilien,
+  Agentur, Shop, Portfolio, Event, Verein) im "Cinematic Scroll"-Stil mit
+  fotorealistischen KI-Bildern: Hero, der beim Scrollen wie ein Film durch
+  Foto-Kapitel fährt, diagonales Farbpanel mit Zählern, horizontale
+  Bild-Karten, Parallaxe und ein freigestelltes Objekt, das als
+  Fortschrittsanzeige unten mitfährt. Nutze diesen Skill IMMER, wenn eine
+  Webseite, Landingpage oder ein Onepager gebaut werden soll, bei "web@",
+  "Webseite mit Animation", "Scroll-Animation" oder "wie die Seite aus dem Video".
 ---
 
 # web-cinematic
 
-Jede Webseite, die du baust, soll sich anfühlen wie ein kurzer Film, der vom
-Scrollen gesteuert wird. Der Besucher scrollt, und die Szene "spielt ab".
+Jede Seite fühlt sich an wie ein kurzer Werbefilm, den der Besucher mit dem
+Scrollen abspielt. Bilder sind **immer fotorealistisch**, nie gezeichnet,
+nie Clipart.
 
-Startpunkt ist **immer** `vorlage/index.html` in diesem Ordner. Sie läuft
-ohne Abhängigkeiten in einer einzigen Datei. Kopiere sie, passe sie an, baue
-nicht bei null an.
+Startpunkt ist **immer** `vorlage/index.html`. Das ist eine Engine: alle
+Inhalte stehen im Block `CONFIG`, die Abschnitte werden daraus gebaut. Für
+eine neue Seite änderst du nur `CONFIG` und legst Bilder in `img/`.
+Fertiges Beispiel: `webseiten/korvan/` im Repo (Baufirma).
 
 ## Ablauf
 
-### 1. Brief klären (höchstens 5 Fragen, nur was fehlt)
+### 1 · Brief (höchstens 5 Fragen, nur was fehlt)
 
-1. Firma / Marke, Branche, ein Satz, was sie tun
-2. Das **Leitmotiv**: welche Szene passt zur Branche? (siehe Tabelle unten)
-3. Das **Fahr-Objekt** für die Fortschrittsleiste unten (LKW, Fahrrad,
-   Flugzeug, Kaffeetasse, Paketbote …)
-4. Farben (Akzent + Hintergrund) oder Logo
-5. Hat der Nutzer schon KI-Bilder oder -Videos? Wenn nein: gezeichnete Szene
+1. Name, Branche, Ort, ein Satz, was sie tun, und für wen
+2. Farben oder Logo (sonst aus `branchen.md` nehmen)
+3. Leistungen / Produkte (3–5) und echte Zahlen, falls vorhanden
+4. Kontakt: Telefon, Mail, was im Formular gefragt wird
+5. Eigene Fotos vorhanden? Wenn ja: die nehmen, nur Lücken generieren
 
-Wenn der Nutzer "mach einfach" sagt: eigene Annahmen treffen und sie am Ende
-auflisten.
+Sagt der Nutzer "mach einfach": Annahmen treffen, am Ende auflisten.
 
-| Branche | Hero-Szene (scroll = Zeit) | Fahr-Objekt |
-|---|---|---|
-| Bau | Turm wächst Stockwerk für Stockwerk, Tag → Abend | Kipper-LKW |
-| Café / Bäckerei | Bohne → Mühle → Tasse füllt sich | Lastenrad |
-| Immobilien | Kamerafahrt von Luftbild in die Wohnung | Umzugswagen |
-| Fitness | Silhouette läuft, Puls-Linie wächst | Läufer |
-| Agentur / SaaS | Interface baut sich aus Einzelteilen zusammen | Cursor / Rakete |
-| Logistik | Container wird beladen, Schiff legt ab | Containerschiff |
-| Gastro | Zutaten fallen nacheinander auf den Teller | Kellner mit Tablett |
+### 2 · Drehbuch schreiben
 
-### 2. Szene wählen: A oder B
+Schlag die Branche in `branchen.md` nach und lege fest:
 
-**A · Bildsequenz aus KI-Video (die "Wow"-Variante aus den Reels)**
-So entstehen die fotorealistischen Seiten:
+- **Hero-Kapitel (4–5 Fotos)**: eine Geschichte von Anfang bis Ergebnis.
+  Kapitel 1 ist die Marke selbst als Foto (Name als großes Objekt in der
+  Szene, z. B. Beton-Buchstaben, Neon-Schild, Holzschild, Latte-Art).
+  Danach: Rohzustand → Arbeit → Ergebnis → Menschen, die es nutzen.
+- **Fahr-Objekt**: ein Fahrzeug oder Gegenstand der Branche, seitlich,
+  später freigestellt (LKW, Lastenrad, Roller, Tablett, Koffer, Rakete).
+- **Stempel-Wort** in Akzentfarbe ("Was wir bauen", "Was wir kochen").
+- 4 Leistungs-Bilder, 4 Projekt-/Referenzbilder, 1 Hochformat-Bild für Kontakt.
 
-1. Startbild und Endbild mit einer Bild-KI erzeugen (Midjourney,
-   Nano Banana, Flux, Higgsfield). Gleiche Kamera, gleiche Perspektive.
-   Prompts dafür stehen in `prompt-vorlage.md`.
-2. Mit einer Video-KI ein 5–8 s Übergangsvideo zwischen beiden erzeugen
-   (Kling, Veo, Runway, Higgsfield: "start frame / end frame").
-   Mehrere Clips hintereinander = mehrere Kapitel (Baustelle → Turm → Stadt).
-3. Video in Einzelbilder zerlegen:
-   ```bash
-   bash .claude/skills/web-cinematic/frames.sh video.mp4 meine-seite/frames 120
-   ```
-   (120 Bilder, 1600 px breit, WebP; Ausgabe sagt dir die Anzahl.)
-4. In `CONFIG.frames.count` die Anzahl eintragen. Fertig: der Hero spielt
-   die Bilder beim Scrollen ab.
+### 3 · Bilder erzeugen (fotorealistisch)
 
-Regeln für A: 90–150 Frames, je ≤ 120 KB, insgesamt ≤ 15 MB. Mobil die
-Hälfte der Frames laden (jedes zweite Bild).
+Nimm das erste Werkzeug, das in der Sitzung funktioniert:
 
-**B · Gezeichnete Canvas-Szene (keine Assets nötig)**
-Die Vorlage hat eine fertige Baustellen-Szene in `drawScene(t)`. `t` läuft
-beim Scrollen von 0 bis 1. Für eine andere Branche nur `drawScene` neu
-schreiben: Himmel, Hintergrund, Hauptobjekt, das mit `t` wächst oder sich
-bewegt, Lichtwechsel über `dusk`. Immer eine Zahl einblenden, die mitzählt
-(Stockwerke, Tassen, Kilometer).
+1. **Figma** `generate_image` (bewährt, 1536 px, gpt-image): erst
+   `create_new_file` + `create_session`, dann pro Bild ein Aufruf, danach
+   die `image.url` mit `curl -fL` herunterladen (Link gilt 7 Tage).
+   Kostet Figma-KI-Credits.
+2. Hugging Face Spaces (FLUX Krea, Qwen-Image) über `dynamic_space` oder
+   direkt per Gradio-API. Braucht oft ein HF-Token (Gratis-Kontingent klein).
+   Prüfe das Ergebnis: reines Rauschen = kaputt, nicht verwenden.
+3. Canva `generate-image`.
+4. Nichts geht: Seite mit Platzhaltern bauen (die Engine zeigt sie
+   automatisch) und dem Nutzer die fertigen Prompts aus `prompt-vorlage.md`
+   geben, damit er die Bilder selbst erzeugt (Midjourney, ChatGPT, Higgsfield).
 
-### 3. Die 8 Pflicht-Effekte
+**Prompt-Formel** (immer englisch, immer alle Teile):
 
-Jede Seite bekommt diese Bausteine (alle sind in der Vorlage fertig):
+```
+Photorealistic cinematic [Einstellung: wide shot / aerial / street-level / close-up]
+of [Motiv mit Details], [Ort und Umgebung], [Licht + Tageszeit],
+[Farbstimmung passend zur Akzentfarbe], centered composition,
+[architectural / food / product / portrait] photography, high detail
+```
 
-1. **Angepinnter Hero** (`position: sticky`, 350–450 vh hoch), Szene läuft mit Scroll
-2. **3D-Wortmarke** per gestapeltem `text-shadow`, fliegt beim Scrollen nach oben weg
-3. **Zeilen-Reveal** für Headlines (Text gleitet aus einer Maske)
-4. **Riesiger Stempel-Text** in Akzentfarbe, der seitlich driftet ("Was wir bauen")
-5. **Diagonales Panel**, das per `clip-path` hereinwischt, mit **Zählern**
-6. **Horizontale Spur**: angepinnte Sektion, Karten fahren seitlich vorbei
-7. **Parallaxe** in den Projektbildern
-8. **Fahr-Objekt** unten auf einer gestrichelten Linie = Scroll-Fortschritt,
-   Räder drehen sich passend zur Strecke, am Ende eine kleine Aktion (Kipper kippt)
+Regeln:
+- Hero-Kapitel alle im Querformat 16:9 (2048×1152 anfragen), gleiche
+  Kamerahöhe, Tageszeit wandert über die Kapitel (Morgen → Abend wirkt filmisch).
+- Markenname in einem Bild: in Anführungszeichen in den Prompt schreiben
+  und danach prüfen, ob er richtig geschrieben ist.
+- Fahr-Objekt: `exact side view, facing right, isolated on a pure white
+  background, no shadow, no ground`. Danach freistellen:
+  `python3 .claude/skills/web-cinematic/bilder.py frei roh.png img/objekt.webp`
+- Alles nach WebP: `python3 .claude/skills/web-cinematic/bilder.py webp img`
+- Jedes Bild ansehen. Verzerrte Hände, falsche Schrift oder
+  Fantasie-Architektur: neu erzeugen.
+- Keine echten Firmen, Logos, Marken oder erkennbaren Personen.
 
-Dazu: weicher Nachlauf (lerp 0.12) statt Scroll-Hijacking, Navigation wird
-beim Verlassen des Heros milchig-transparent.
+**4K:** Die Bild-KIs liefern meist 1–2K. Für echtes 4K einen Upscaler
+nehmen (Topaz, Magnific, Krea Enhance, HF-Space "Photo-Mate"), dann mit
+`bilder.py webp` auf max. 2560 px für das Web verkleinern. Mehr als
+2560 px bringt im Browser nichts außer Ladezeit.
 
-### 4. Inhalte
+### 4 · Optional: echtes Video statt Foto-Kapitel
 
-- Abschnitte: Hero → Über uns + Stempel → Panel mit Zahlen → Leistungen
-  (horizontal) → Projekte → Kontakt "Projekt starten" → Footer mit Riesen-Logo
-- Texte kurz, konkret, deutsch (wenn nicht anders gewünscht), keine
-  Platzhalter wie "Lorem ipsum". Zahlen nur, wenn der Nutzer sie liefert;
-  sonst als Annahme markieren.
-- Keine echten Firmen, Logos oder Personen nachbauen. Fremde Seiten dienen
-  nur als Stil-Inspiration.
+So entstehen die Reels-Seiten mit fließenden Übergängen:
+1. Je zwei Hero-Bilder als Start- und Endbild in eine Video-KI geben
+   (Kling, Veo, Runway, Higgsfield, HF-Space `mcp-tools/wan-2-2-first-last-frame`).
+2. Clips aneinanderhängen, dann zerlegen:
+   `bash .claude/skills/web-cinematic/frames.sh film.mp4 webseite/frames 150`
+3. In `CONFIG.hero.frames.count` die Anzahl eintragen. Die Kapitel-Texte
+   bleiben, nur die Bilder werden durch die Sequenz ersetzt.
 
-### 5. Prüfen, bevor du es zeigst
+### 5 · CONFIG füllen
 
-Mit Playwright 8–10 Screenshots über die Scroll-Strecke machen und
-ansehen (Skript-Muster unten). Prüfen:
+Kopiere `vorlage/index.html` nach `webseiten/<name>/index.html`, Bilder nach
+`webseiten/<name>/img/`. Dann in `CONFIG`: brand, colors, nav, hero.chapters
+(Text je Kapitel: kicker, 2–3 kurze Titelzeilen, ein Satz), intro, panel,
+services, projects, contact, mover, footer.
 
-- [ ] keine Konsolenfehler
-- [ ] Text auf jedem Hintergrund lesbar (sonst Verlauf/Schatten dahinter)
-- [ ] Mobil 390 × 844: nichts läuft seitlich raus, Spur funktioniert
-- [ ] `prefers-reduced-motion`: Inhalte sichtbar ohne Animation
-- [ ] Bilder/Frames vorgeladen, kein Flackern
-- [ ] Formular ist als Demo gekennzeichnet oder an echtes Ziel angebunden
+Texte: kurz, konkret, in der Sprache des Kunden. Zahlen nur, wenn der Kunde
+sie liefert, sonst als Annahme melden. Keine erfundenen Kundenstimmen.
+Schriften: Display + Text aus Google Fonts passend zur Branche
+(`branchen.md`), im `<link>` und in `--display`/`--font` tauschen.
+
+Abschnitte dürfen wegfallen oder sich wiederholen, aber der Hero, das
+diagonale Panel, die horizontale Spur und das Fahr-Objekt bleiben. Das ist
+der Stil.
+
+### 6 · Prüfen
+
+Playwright, Desktop 1280×760 **und** iPhone 13, je ~12 Screenshots über die
+Scroll-Strecke, ansehen:
+- [ ] keine Konsolenfehler, `scrollWidth == innerWidth` (nichts ragt raus)
+- [ ] Text auf jedem Foto lesbar
+- [ ] Logo-Kapitel auf dem Handy ganz sichtbar (sonst `fit: "contain"`)
+- [ ] Fahr-Objekt sauber freigestellt, kein weißer Rand
+- [ ] Bilder zusammen < 5 MB (Sequenz < 15 MB)
 
 ```js
-// Screenshot-Muster
-const { chromium } = require('playwright');
-const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1280, height: 760 } });
-await p.goto('file:///PFAD/index.html');
-const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-for (const f of [0,.06,.14,.22,.32,.42,.55,.7,.85,1]) {
-  await p.evaluate(y => scrollTo(0, y), Math.round(H * f)); await p.waitForTimeout(1500);
-  await p.screenshot({ path: `s${f}.png` });
+const { chromium, devices } = require('playwright');
+for (const opts of [{ viewport: { width: 1280, height: 760 } }, devices['iPhone 13']]) {
+  const p = await (await b.newContext(opts)).newPage();
+  await p.goto('file:///PFAD/index.html');
+  const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  for (const f of [0,.05,.1,.16,.22,.3,.38,.5,.6,.7,.85,1]) {
+    await p.evaluate(y => scrollTo(0, y), Math.round(H * f)); await p.waitForTimeout(1400);
+    await p.screenshot({ path: `s-${f}.png` });
+  }
 }
 ```
 
-### 6. Ausliefern
+### 7 · Ausliefern
 
-- Seite als Artifact veröffentlichen, damit der Nutzer sie sofort sieht,
-  und die Dateien im Repo ablegen.
-- Kurz sagen: was angenommen wurde, welche Szene (A oder B), wie man mit
-  echten KI-Videos auf Variante A umsteigt.
-
-## Wenn mehr gebraucht wird
-
-Für sehr komplexe Seiten (viele Kapitel, Text-Splitting pro Buchstabe,
-SVG-Pfade, auf denen das Objekt fährt) GSAP + ScrollTrigger + Lenis per CDN
-einbinden. Sie sind seit 2025 kostenlos. Die Vorlage kommt ohne aus, damit
-sie überall läuft.
+- Ordner `webseiten/<name>/` committen.
+- Als Artifact veröffentlichen mit `publish_files` (index.html + alle
+  Bilder mit ihrem Pfad `img/...`), Link an den Nutzer.
+- Kurz sagen: welche Annahmen, welches Bild-Werkzeug, wie man auf echte
+  Videos (Schritt 4) oder 4K-Bilder umsteigt.

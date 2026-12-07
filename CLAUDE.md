@@ -26,6 +26,8 @@ Wenn eine Nachricht `insta@` enthält, nutze die Instagram-Skills in `.claude/sk
 Wenn eine Webseite, Landingpage oder ein Onepager gebaut werden soll (oder eine Nachricht `web@` enthält), nutze immer den Skill `.claude/skills/web-cinematic`:
 
 1. Lies `SKILL.md` und starte von `vorlage/index.html`, nicht bei null.
-2. Jede Seite bekommt den Cinematic-Scroll-Stil: angepinnter Hero, der beim Scrollen abläuft, 3D-Wortmarke, diagonales Panel mit Zählern, horizontale Karten-Spur, Parallaxe und ein Fahr-Objekt als Fortschrittsanzeige.
-3. Vor dem Zeigen mit Screenshots (Desktop und Handy) prüfen.
-4. Den Prompt zum Kopieren und die KI-Bild/Video-Prompts findest du in `prompt-vorlage.md`.
+2. Gilt für jede Branche. Das Drehbuch (Farben, Schriften, Hero-Geschichte, Fahr-Objekt) steht in `branchen.md`.
+3. Bilder sind immer fotorealistisch (KI-generiert oder echte Fotos), nie gezeichnet.
+4. Jede Seite bekommt den Cinematic-Scroll-Stil: Hero, der beim Scrollen durch Foto-Kapitel fährt, diagonales Panel mit Zählern, horizontale Karten-Spur, Parallaxe und ein freigestelltes Fahr-Objekt als Fortschrittsanzeige.
+5. Fertige Seiten liegen in `webseiten/<name>/`. Vor dem Zeigen mit Screenshots (Desktop und Handy) prüfen.
+6. Den Prompt zum Kopieren und die Bild-/Video-Prompts findest du in `prompt-vorlage.md`.
