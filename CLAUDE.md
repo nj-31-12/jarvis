@@ -33,3 +33,11 @@ Wenn eine Webseite, Landingpage oder ein Onepager gebaut werden soll (oder eine 
 6. Den Prompt zum Kopieren und die Bild-/Video-Prompts findest du in `prompt-vorlage.md`.
 7. Bilder echter Firmen nur mit deren Erlaubnis (`kundenbilder.py --erlaubnis`), Demos immer mit erfundener Firma.
 8. Inhalte einer bestehenden Kundenseite werden vollständig übernommen, dazu Farben, Schriften und Knopf-Stil aus ihrem CSS.
+
+## Kurzbefehl `pnj@` / „Create by PNJ“
+Wenn eine Nachricht `pnj@` oder „Create by PNJ“ enthält, oder eine Kunden-Webseite im Stil von pnj-digital.de entworfen werden soll, nutze den Skill `.claude/skills/create-by-pnj`:
+
+1. Lies `SKILL.md`, starte von `vorlage/index.html` und ersetze nur den CONFIG-Block.
+2. Zentrale Bilder, Farben, Formationen und Texte je Branche stehen in `branchen.md`.
+3. Inhalte einer bestehenden Kundenseite vollständig übernehmen; echte Bilder nur mit Erlaubnis, Skizzen ohne Auftrag mit erfundener Firma.
+4. Fertige Seiten in `webseiten/<kunde>/`, vor dem Zeigen mit `test.js` auf Desktop und Handy prüfen.

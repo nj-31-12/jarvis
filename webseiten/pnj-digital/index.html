@@ -410,6 +410,10 @@ const CONFIG = {
       ["Danach", "Betreuung", "Neue Preise, Öffnungszeiten oder Fotos bauen wir schnell ein. Wir bleiben Ihr Ansprechpartner."]
     ],
     mock: { img: "img/karten/foto-11.webp", title: "Willkommen bei Ihrem Betrieb.", button: "Termin anfragen",
+            wish: "Wir sind ein kleines Café und möchten endlich online Tische reservieren lassen.",
+            plan: ["Start", "Angebot", "Reservierung", "Kontakt"], price: "Festpreis 990 €", devices: ["Handy", "Tablet", "Laptop"],
+            toasts: ["Ihre Website ist online", "Neue Öffnungszeiten eingebaut"], status: ["Idee", "Plan", "Design", "Test-Link", "Online", "Betreut"],
+            url: "ihr-betrieb.de", testUrl: "test.pnj-digital.de/ihr-betrieb",
             swatches: [["#f4efe6", "#1b1b1b", "#0a0f2c"], ["#0a0f2c", "#ffffff", "#e6c88f"], ["#eef3f9", "#14213d", "#3f6ea6"], ["#f7ece9", "#3b2226", "#9c6b74"]] }
   },
 
@@ -524,7 +528,7 @@ $("#nav").innerHTML = `<a class="logo" href="#top" aria-label="${esc(C.brand)}">
   <ul>${C.nav.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>
   <a class="glas" href="${mailto("Projekt anfragen")}">${esc(C.cta)}${P}</a>`;
 
-const PR = C.projects, H = C.hero, S = C.steps, X = C.experience, K = C.ki, D = C.device, PB = C.publish, PK = C.packages, KT = C.contact;
+const PR = C.projects, SV = C.services || [], H = C.hero, S = C.steps, X = C.experience, K = C.ki, D = C.device, PB = C.publish, PK = C.packages, KT = C.contact;
 $("#inhalt").innerHTML = `
 <section class="hero" id="top" data-forms="scatter@center,cylinder@center,grid@left">
   <div class="buehne">
@@ -550,33 +554,33 @@ $("#inhalt").innerHTML = `
   </div>
 </section>
 
-<section class="kinetik" data-forms="stack@center" aria-label="${esc(C.kinetic.join(" "))}">
+${C.kinetic ? `<section class="kinetik" data-forms="stack@center" aria-label="${esc(C.kinetic.join(" "))}">
   <div class="buehne"><div class="k-zeile" id="kZeile" aria-hidden="true">${C.kinetic.map(w => w.startsWith("(") ? `<span class="klammer">${esc(w)}</span>` : esc(w)).join(" ")}</div></div>
-</section>
+</section>` : ""}
 
-<section class="sek" id="ablauf" data-forms="none">
+${S ? `<section class="sek" id="ablauf" data-forms="none">
   <div class="sek-kopf"><span class="kicker">${esc(S.kicker)}</span><h2 class="titel chroma">${chroma(S.title)}</h2><p>${esc(S.text)}</p></div>
   <div class="ablauf-raster">
     <div class="editor" id="editor">
-      <div class="e-leiste"><i></i><i></i><i></i><div class="e-url"><span class="schloss" id="eLock">🔒</span><b id="eUrl">https://</b><span id="eDom">ihr-betrieb.de</span></div><span class="e-status" id="eStat">Idee</span></div>
+      <div class="e-leiste"><i></i><i></i><i></i><div class="e-url"><span class="schloss" id="eLock">🔒</span><b id="eUrl">https://</b><span id="eDom">${esc(S.mock.url)}</span></div><span class="e-status" id="eStat">Idee</span></div>
       <div class="mini" id="mini">
         <div class="mini-nav"><span>Ihr Betrieb</span><span><i>Angebot</i><i>Über uns</i><i>Kontakt</i></span></div>
         <div class="mini-held"><div><h4>${esc(S.mock.title)}</h4><p>Öffnungszeiten · Anfahrt · Angebot</p><span class="mini-knopf">${esc(S.mock.button)}</span></div><div class="mini-bild" style="background-image:url('${esc(S.mock.img)}')"></div></div>
         <div class="mini-teile" id="miniTeile"><i></i><i></i><i></i></div>
-        <div class="ebene blase" data-e="0">„Wir sind ein kleines Café und möchten endlich online Tische reservieren lassen.“</div>
-        <div class="ebene plan" data-e="1"><span>Start</span><span>Angebot</span><span>Reservierung</span><span>Kontakt</span><span class="preis">Festpreis 990 €</span></div>
+        <div class="ebene blase" data-e="0">„${esc(S.mock.wish)}“</div>
+        <div class="ebene plan" data-e="1">${S.mock.plan.map(x => `<span>${esc(x)}</span>`).join("")}<span class="preis">${esc(S.mock.price)}</span></div>
         <div class="ebene farben" data-e="2">${S.mock.swatches.map((s, i) => `<button type="button" data-sw="${i}" style="background:${s[2]}" aria-label="Farbe ${i + 1}"></button>`).join("")}</div>
-        <div class="ebene geraete" data-e="3"><span>✓ Handy</span><span>✓ Tablet</span><span>✓ Laptop</span></div>
-        <div class="ebene toast" data-e="4">Ihre Website ist online ✓</div>
-        <div class="ebene toast" data-e="5">Neue Öffnungszeiten eingebaut ✓</div>
+        <div class="ebene geraete" data-e="3">${S.mock.devices.map(x => `<span>✓ ${esc(x)}</span>`).join("")}</div>
+        <div class="ebene toast" data-e="4">${esc(S.mock.toasts[0])} ✓</div>
+        <div class="ebene toast" data-e="5">${esc(S.mock.toasts[1])} ✓</div>
       </div>
       <div class="e-spur" id="eSpur">${S.items.map(() => "<i></i>").join("")}</div>
     </div>
     <ol class="schritte" id="schritte">${S.items.map((s, i) => `<li data-s="${i}"><span class="nr">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s[0])}<small>${esc(s[1])}</small></h3><p>${esc(s[2])}</p></li>`).join("")}</ol>
   </div>
-</section>
+</section>` : ""}
 
-<section class="sek" id="erlebnis" data-forms="none">
+${X ? `<section class="sek" id="erlebnis" data-forms="none">
   <div class="sek-kopf"><span class="kicker">${esc(X.kicker)}</span><p style="margin-top:14px">${esc(X.text)}</p></div>
   <div class="erlebnis-flaeche" id="erl">
     <canvas id="gl" aria-label="Bild mit Effekt"></canvas>
@@ -587,9 +591,9 @@ $("#inhalt").innerHTML = `
     </div>
     <div class="bild-wahl">${X.images.map((s, i) => `<button type="button" data-b="${i}" aria-pressed="${i === 0}" style="background-image:url('${esc(s)}')" aria-label="Bild ${i + 1}"></button>`).join("")}</div>
   </div>
-</section>
+</section>` : ""}
 
-<section class="sek" id="ki-mitarbeiter" data-forms="none">
+${K ? `<section class="sek" id="ki-mitarbeiter" data-forms="none">
   <div class="ki-raster">
     <div><span class="kicker">${esc(K.kicker)}</span><h2 class="titel chroma" style="font-size:clamp(38px,4.8vw,74px);margin:.25em 0 .35em">${chroma(K.title[0])}<br>${arrow}${chroma(K.title[1])}</h2><p>${esc(K.text)}</p>
       <div class="ki-preis"><b>${esc(K.price)}</b><span>${esc(K.per)}</span></div>
@@ -598,53 +602,53 @@ $("#inhalt").innerHTML = `
       <div class="ki-chips" id="kiChips">${K.tasks.map((t, i) => `<button type="button" class="pille" data-k="${i}" aria-pressed="${i === 0}">${esc(t[0])}</button>`).join("")}</div>
       <div class="chatfenster" id="kiChat" aria-live="polite"></div></div>
   </div>
-  <div class="rechnung"><span class="kicker">Beispielrechnung</span><h3 class="titel" style="font-size:clamp(32px,3.6vw,54px);margin-top:.3em">${esc(K.calc.title)}</h3>
+  ${K.calc ? `<div class="rechnung"><span class="kicker">${esc(K.calc.kicker || "Beispielrechnung")}</span><h3 class="titel" style="font-size:clamp(32px,3.6vw,54px);margin-top:.3em">${esc(K.calc.title)}</h3>
     <div class="balken" id="balken">${K.calc.rows.map(r => `<div class="zeile${r[4] ? " pnj" : ""}"><span>${esc(r[0])}</span><small>${esc(r[1])}</small><b>${esc(r[3])}</b><div class="spur"><i data-w="${r[2]}"></i></div></div>`).join("")}</div>
     <div class="spar">${K.calc.savings.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join("")}</div>
-    <p class="fuss">${esc(K.calc.note)}</p></div>
-</section>
+    <p class="fuss">${esc(K.calc.note)}</p></div>` : ""}
+</section>` : ""}
 
-<section class="sek geraet" data-forms="none,trail@left">
+${D ? `<section class="sek geraet" data-forms="none,trail@left">
   <div></div>
   <div class="handy"><div class="bildschirm"><img src="${esc(D.screen)}" alt="Beispiel einer Website auf dem Handy" loading="lazy"></div></div>
   <div class="seite"><h2 class="titel chroma">${chroma(D.title[0])}<br>${arrow}${chroma(D.title[1])}</h2><p>${esc(D.text)}</p><p class="leise" style="font-size:14px">${esc(D.side)}</p></div>
-</section>
+</section>` : ""}
 
-<section class="sek" id="projekte" data-forms="none">
+${PR ? `<section class="sek" id="projekte" data-forms="none">
   <div class="sek-kopf"><span class="kicker">${esc(PR.kicker)}</span><h2 class="titel chroma">${chroma(PR.title)}</h2><p>${esc(PR.text)}</p></div>
   <div class="projekte">${PR.items.map(p => `<article class="projekt"><div class="bild" style="background-image:url('${esc(p.img)}')"></div><div class="handy-mini" style="background-image:url('${esc(p.phone)}')"></div>
     <div class="info"><small>${esc(p.branch)}</small><b>${esc(p.name)}</b><div class="tags">${p.tags.map(t => `<span class="pille">${esc(t)}</span>`).join("")}</div></div></article>`).join("")}</div>
   <p class="fuss">${esc(PR.note)}</p>
-</section>
+</section>` : ""}
 
-<section class="sek" id="veroeffentlichung" data-forms="none">
+${PB ? `<section class="sek" id="veroeffentlichung" data-forms="none">
   <div class="pub-raster">
     <div><span class="kicker">${esc(PB.kicker)}</span><h2 class="titel chroma" style="margin-top:.3em">${chroma(PB.title[0])}<br>${arrow}${chroma(PB.title[1])}</h2><p style="margin-top:16px">${esc(PB.text)}</p>
       <div class="pub-chips" id="pubChips">${PB.items.map((p, i) => `<button type="button" class="pille" data-p="${i}" aria-pressed="${i === 0}">${esc(p[0])}</button>`).join("")}</div>
       <p class="pub-info" id="pubInfo" aria-live="polite"></p></div>
-    <div class="dunkelkarte"><span class="adresse"><span style="color:#7fe0a8">🔒</span> https://ihr-betrieb.de</span><div class="miniring" id="miniring"></div><span class="online">Online</span></div>
+    <div class="dunkelkarte"><span class="adresse"><span style="color:#7fe0a8">🔒</span> https://${esc(PB.url || "ihr-betrieb.de")}</span><div class="miniring" id="miniring"></div><span class="online">Online</span></div>
   </div>
   <div class="vertrauen">${PB.trust.map(t => `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div>
-</section>
+</section>` : ""}
 
-<section class="sek" id="pakete" data-forms="none">
+${PK ? `<section class="sek" id="pakete" data-forms="none">
   <div class="sek-kopf"><span class="kicker">${esc(PK.kicker)}</span><h2 class="titel chroma">${chroma(PK.title)}</h2><p>${esc(PK.text)}</p></div>
-  <div class="umschalter" role="group" aria-label="Ansicht">${PK.toggle.map((t, i) => `<button type="button" data-t="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div>
+  ${PK.toggle ? `<div class="umschalter" role="group" aria-label="Ansicht">${PK.toggle.map((t, i) => `<button type="button" data-t="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div>` : ""}
   <div class="pakete" id="paketListe">${PK.items.map(p => `<article class="paket${p.band ? " top" : ""}">${p.band ? `<span class="band">${esc(p.band)}</span>` : ""}
     <h3>${esc(p.name)}</h3><div class="preis">${esc(p.price)}<small>einmalig</small></div><span class="ki-zusatz">${esc(PK.kiLine)}</span><p>${esc(p.for)}</p>
     <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul><a class="glas${p.band ? " gold-knopf" : ""}" href="${mailto("Anfrage Paket " + p.name)}">${esc(p.button)}${P}</a></article>`).join("")}</div>
   <p class="fuss">${esc(PK.note)}</p>
-</section>
+</section>` : ""}
 
-<section class="sek" id="fragen" data-forms="none">
+${C.faq ? `<section class="sek" id="fragen" data-forms="none">
   <div class="sek-kopf"><span class="kicker">Fragen</span><h2 class="titel chroma">${chroma("Häufige Fragen")}</h2></div>
   <div class="fragen">${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
-</section>
+</section>` : ""}
 
-<section class="sek karte-sek" data-forms="none">
+${C.card ? `<section class="sek karte-sek" data-forms="none">
   <div class="flip" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Visitenkarte umdrehen"><div class="flip-innen"><img src="${esc(C.card.front)}" alt="Visitenkarte PNJ Digital, Vorderseite" loading="lazy"><img src="${esc(C.card.back)}" alt="Visitenkarte PNJ Digital, Rückseite" loading="lazy"></div></div>
   <p class="leise" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase">${esc(C.card.hint)}</p>
-</section>
+</section>` : ""}
 
 <section class="sek schluss" id="kontakt" data-forms="frame@center">
   <div><span class="kicker">${esc(KT.kicker)}</span><h2 class="titel chroma" style="margin-top:.3em">${chroma(KT.title.join(" "))}</h2><p>${esc(KT.text)}</p>
@@ -664,7 +668,7 @@ $$(".chroma,.projekt").forEach(el => io.observe(el));
 /* ---------- 3D-Karten ---------- */
 const deck = $("#deck"), mob = () => innerWidth < 900;
 const NK = Math.min(C.cards.length, mob() ? 18 : 30);
-const cards = C.cards.slice(0, NK).map(src => { const d = document.createElement("div"); d.className = "karte"; d.style.backgroundImage = `url("${src}")`; deck.appendChild(d); return d; });
+const cards = C.cards.slice(0, NK).map(src => { const d = document.createElement("div"); d.className = "karte"; d.style.backgroundImage = `url("${src}"), linear-gradient(${140 + (deck.children.length * 37) % 120}deg, var(--navy), var(--gold) 140%)`; deck.appendChild(d); return d; });
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const R = cards.map(() => [rnd(), rnd(), rnd(), rnd(), rnd(), rnd()]);
 const KEYS = ["ax", "ay", "gx", "gy", "gz", "x", "y", "z", "rx", "ry", "rz", "s", "o"];
@@ -703,7 +707,7 @@ const lItems = $$("#lListe li"); let lAct = -1;
 function setService(i){ if (i === lAct) return; lAct = i; lItems.forEach((li, k) => li.classList.toggle("an", k === i)); const s = C.services[i], d = $("#lDetail");
   d.innerHTML = `<span class="nr">${String(i + 1).padStart(2, "0")} / ${String(C.services.length).padStart(2, "0")}</span><p>${esc(s.text)}</p><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
   d.classList.remove("wechsel"); void d.offsetWidth; d.classList.add("wechsel"); }
-setService(0);
+if (lItems.length) setService(0);
 
 /* ---------- Bild-Schleife ---------- */
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -730,31 +734,34 @@ function frame(now){
   $("#hU").style.opacity = 1 - seg(hp, .05, .22); $("#hS").style.opacity = 1 - seg(hp, 0, .08);
   const two = seg(hp, .66, .8); $("#hZ").style.opacity = two; $("#hZ").style.pointerEvents = two > .5 ? "auto" : "none";
   // Liste: aktiver Eintrag folgt den Schlüsselbildern
-  const L = $("#leistungen"); if (c > L.offsetTop - Hh * .5 && c < L.offsetTop + L.offsetHeight){ const lp = clamp((sy + Hh / 2 - (L.offsetTop - Hh * .45)) / (L.offsetHeight - Hh * .2)); setService(Math.min(C.services.length - 1, Math.floor(lp * C.services.length))); }
+  const L = $("#leistungen"); if (L && c > L.offsetTop - Hh * .5 && c < L.offsetTop + L.offsetHeight){ const lp = clamp((sy + Hh / 2 - (L.offsetTop - Hh * .45)) / (L.offsetHeight - Hh * .2)); setService(Math.min(C.services.length - 1, Math.floor(lp * C.services.length))); }
   // Kinetik-Zeile läuft durch
-  const kz = $("#kZeile"), ks = kz.closest(".kinetik"), kp = clamp((sy - ks.offsetTop) / (ks.offsetHeight - Hh));
-  kz.style.transform = `translateX(${lerp(Math.min(W * .5, 700), -(kz.scrollWidth - W * .5), kp)}px)`; kz.style.setProperty("--kb", (Math.abs(Math.sin(T * 1.4)) * 3).toFixed(1) + "px");
+  const kz = $("#kZeile"); if (kz){ const ks = kz.closest(".kinetik"), kp = clamp((sy - ks.offsetTop) / (ks.offsetHeight - Hh));
+  kz.style.transform = `translateX(${lerp(Math.min(W * .5, 700), -(kz.scrollWidth - W * .5), kp)}px)`; kz.style.setProperty("--kb", (Math.abs(Math.sin(T * 1.4)) * 3).toFixed(1) + "px"); }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
 
 /* ---------- Ablauf: Editor folgt den Schritten ---------- */
+if (S){
 const stepEls = $$("#schritte li"), mini = $("#mini");
-const stat = ["Idee", "Plan", "Design", "Test-Link", "Online", "Betreut"];
+const stat = S.mock.status;
 function setStep(i){
   stepEls.forEach((li, k) => li.classList.toggle("an", k === i));
   $$("#mini .ebene").forEach(e => e.classList.toggle("an", +e.dataset.e === i));
   $$("#eSpur i").forEach((e, k) => e.classList.toggle("an", k <= i));
   $("#eStat").textContent = stat[i]; $("#eStat").style.background = i >= 4 ? "rgba(127,224,168,.18)" : ""; $("#eStat").style.color = i >= 4 ? "#7fe0a8" : "";
-  $("#eLock").style.opacity = i >= 4 ? 1 : 0; $("#eDom").textContent = i === 3 ? "test.pnj-digital.de/ihr-betrieb" : "ihr-betrieb.de";
+  $("#eLock").style.opacity = i >= 4 ? 1 : 0; $("#eDom").textContent = i === 3 ? S.mock.testUrl : S.mock.url;
   $$("#miniTeile i").forEach((e, k) => e.style.transform = `scaleX(${i >= 1 ? 1 : .25 + k * .2})`);
 }
 const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(+e.target.dataset.s); }), { rootMargin: "-45% 0px -45% 0px" });
 stepEls.forEach(li => sio.observe(li)); setStep(0);
 $("#mini").addEventListener("click", e => { const b = e.target.closest("[data-sw]"); if (!b) return; const s = S.mock.swatches[+b.dataset.sw];
   mini.style.setProperty("--m-bg", s[0]); mini.style.setProperty("--m-ink", s[1]); mini.style.setProperty("--m-ak", s[2]); });
+}
 
 /* ---------- Erlebnis: WebGL-Verzerrung (Aus, Glanz, Prisma, Biegen) ---------- */
+if (X){
 (() => {
   const cv = $("#gl"), gl = cv.getContext("webgl", { premultipliedAlpha: false }); let mode = 2, amt = 1.2, img = new Image(), tex, mouse = [.5, .5], vis = false;
   const bg = () => { cv.style.background = `center/cover url("${img.src}")`; };
@@ -790,8 +797,10 @@ $("#mini").addEventListener("click", e => { const b = e.target.closest("[data-sw
       gl.uniform2f(U("mo"), lerp(auto[0], mouse[0], .7), lerp(auto[1], mouse[1], .7)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
     requestAnimationFrame(draw); })(0);
 })();
+}
 
 /* ---------- KI-Mitarbeiter: Aufgaben + Chat-Vorschau ---------- */
+if (K){
 let kiRun = 0;
 function kiShow(i){ const t = K.tasks[i], run = ++kiRun, box = $("#kiChat");
   $$("#kiChips .pille").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === i));
@@ -802,25 +811,32 @@ function kiShow(i){ const t = K.tasks[i], run = ++kiRun, box = $("#kiChat");
   next(); }
 $("#kiChips").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) kiShow(+b.dataset.k); });
 new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ kiShow(0); o.disconnect(); } }, { threshold: .3 }).observe($("#kiChat"));
-new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ const mxw = Math.max(...K.calc.rows.map(r => r[2])); $$("#balken .spur i").forEach(i => i.style.width = (i.dataset.w / mxw * 100) + "%"); o.disconnect(); } }, { threshold: .4 }).observe($("#balken"));
+if (K.calc) new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ const mxw = Math.max(...K.calc.rows.map(r => r[2])); $$("#balken .spur i").forEach(i => i.style.width = (i.dataset.w / mxw * 100) + "%"); o.disconnect(); } }, { threshold: .4 }).observe($("#balken"));
+}
 
 /* ---------- Veröffentlichung ---------- */
+if (PB){
 const pubShow = i => { $$("#pubChips .pille").forEach(b => b.setAttribute("aria-pressed", +b.dataset.p === i)); $("#pubInfo").innerHTML = `<b>${esc(PB.items[i][0])}:</b> ${esc(PB.items[i][1])}`; };
 $("#pubChips").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b){ pubShow(+b.dataset.p); clearInterval(pubT); } });
 pubShow(0); let pi = 0; const pubT = setInterval(() => pubShow(pi = (pi + 1) % PB.items.length), 2600);
 const ring = $("#miniring"), RN = 18; ring.innerHTML = C.cards.slice(0, RN).map((s, i) => `<i style="background-image:url('${s}');transform:rotateZ(${i / RN * 360}deg) translateY(-150px) rotateX(90deg)"></i>`).join("");
+}
 
 /* ---------- Pakete: Umschalter ---------- */
+if (PK && PK.toggle){
 $(".umschalter").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; $$(".umschalter button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#paketListe").classList.toggle("mit-ki", b.dataset.t === "1"); });
+}
 
 /* ---------- Visitenkarte ---------- */
+if (C.card){
 const flip = $("#flip"), turn = () => flip.setAttribute("aria-pressed", flip.getAttribute("aria-pressed") !== "true");
 flip.addEventListener("click", turn); flip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); turn(); } });
 if (matchMedia("(hover:hover)").matches && !reduce){ flip.addEventListener("pointermove", e => { const r = flip.getBoundingClientRect(); flip.style.setProperty("--nx", ((e.clientX - r.left) / r.width - .5).toFixed(3)); flip.style.setProperty("--ny", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
   flip.addEventListener("pointerleave", () => { flip.style.setProperty("--nx", 0); flip.style.setProperty("--ny", 0); }); }
+}
 
 /* ---------- Chat-Assistent (/api/chat wie auf pnj-digital.de) ---------- */
-(() => {
+if (!C.chat) $("#cbKnopf").remove(); else (() => {
   const CH = C.chat, f = $("#cbFenster"), knopf = $("#cbKnopf");
   f.innerHTML = `<div class="cb-kopf"><div><b>${esc(CH.title)}</b><small>${esc(CH.sub)}</small></div><button type="button" id="cbZu" aria-label="Chat schließen">✕</button></div>
     <div class="cb-verlauf" id="cbVerlauf"><p class="cb-m cb-ki">${esc(CH.hello)}</p></div>
