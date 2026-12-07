@@ -21,3 +21,11 @@ Wenn eine Nachricht `insta@` enthält, nutze die Instagram-Skills in `.claude/sk
 3. Ist unklar, welcher Skill gemeint ist, frag kurz nach.
 4. Jeder fertige Text läuft am Ende zusätzlich durch `ig-human`.
 5. Es wird nur ein Entwurf geschrieben. Nichts wird gepostet oder gesendet.
+
+## Webseiten: Kurzbefehl `web@`
+Wenn eine Webseite, Landingpage oder ein Onepager gebaut werden soll (oder eine Nachricht `web@` enthält), nutze immer den Skill `.claude/skills/web-cinematic`:
+
+1. Lies `SKILL.md` und starte von `vorlage/index.html`, nicht bei null.
+2. Jede Seite bekommt den Cinematic-Scroll-Stil: angepinnter Hero, der beim Scrollen abläuft, 3D-Wortmarke, diagonales Panel mit Zählern, horizontale Karten-Spur, Parallaxe und ein Fahr-Objekt als Fortschrittsanzeige.
+3. Vor dem Zeigen mit Screenshots (Desktop und Handy) prüfen.
+4. Den Prompt zum Kopieren und die KI-Bild/Video-Prompts findest du in `prompt-vorlage.md`.
