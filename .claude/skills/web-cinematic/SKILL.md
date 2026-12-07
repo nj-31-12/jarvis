@@ -10,6 +10,9 @@ description: >-
   selbst baut, Material mit Herkunft, Projekt-Collage, Kontakt. Nutze diesen
   Skill IMMER, wenn eine Webseite, Landingpage oder ein Onepager gebaut werden
   soll, bei "web@", "Webseite mit Animation" oder "wie die Seite aus dem Video".
+  Zweiter Stil (Standard für neue Seiten): "Motion-Karten" mit 3D-Bildkarten,
+  die beim Scrollen Zylinder, Raster, Ring, Karussell, Stapel und Spur bilden,
+  Chroma-Schrift, Editor-Vorführung, WebGL-Verzerrung, KI-Chat und Preis-Karten.
 ---
 
 # web-cinematic
@@ -18,12 +21,53 @@ Jede Seite läuft beim Scrollen ab wie das Referenz-Video. Bilder sind immer
 fotorealistisch (Kundenfotos oder KI), nie gezeichnet. Einzige Ausnahme:
 die Strichzeichnung des durchsichtigen Gebäudes in den Panels, wie im Video.
 
-Startpunkt ist **immer** `vorlage/index.html`. Das ist eine Engine: alle
+**Zwei Stile, beide CONFIG-gesteuert:**
+
+| Stil | Vorlage | Wann |
+|---|---|---|
+| **Motion-Karten** (Standard ab jetzt) | `vorlage-motion/index.html` | Dienstleister, Agenturen, Praxen, Software, alles mit vielen Leistungen und Preisen. Beispiel: `webseiten/pnj-digital/` |
+| **Cinematic Film** | `vorlage/index.html` | Wenn der Kunde eine Erlebnis-Seite mit Kamerafahrt, Fahrzeug und Stempel-Wort will (Premium) |
+
+Startpunkt für den Film-Stil ist `vorlage/index.html`. Das ist eine Engine: alle
 Inhalte stehen im Block `CONFIG`. Fertige Beispiele: `webseiten/korvan/`
 (Bau), `webseiten/salvia/` (Wellness-Demo) und `webseiten/wedelhochzwei/`
 (echter Kunde mit Auftrag: Kundenfotos, Shop mit Partner-Links, Terminbuchung).
 
-## Die Choreografie (fest, so wie im Video)
+## Stil „Motion-Karten“ (Referenz-Video 2, `vorlage-motion/`)
+
+Analyse des Videos (Shop-Seite mit 3D-Bildkarten), alles in der Vorlage umgesetzt:
+
+| Video | In der Vorlage | CONFIG / Markup |
+|---|---|---|
+| Karten schweben frei, folgen der Maus, großer Titel links und rechts | Hero mit `scatter`, Titel gehen beim Scrollen auseinander | `hero` |
+| Karten schließen sich zu drehendem Zylinder, dann schräges Raster neben Text | `cylinder` → `grid@left`, zweiter Hero-Text mit Chips | `hero.second` |
+| Liste „Carousels / Rings / Grids …“, aktiver Eintrag mit Pfeil, Formation wechselt | Leistungen: jede Leistung eine eigene Formation | `services[].form` |
+| Riesige Zeile läuft quer, Kartenstapel in der Mitte, Wort in Klammern kursiv | Kinetik-Zeile, `(Wort)` wird kursiv-gold | `kinetic` |
+| Buchstaben kommen unscharf mit Rot/Blau-Versatz | Klasse `.chroma` (automatisch bei Titeln) | `chroma("Text")` |
+| Editor-Fenster, das sich mit den Schritten ändert | Browser-Attrappe: Kundenwunsch, Plan, Farben zum Klicken, Test-Link, Schloss + Online | `steps` |
+| Bild mit Effekt-Reglern (Aus, Glanz, Prisma, Biegen, Stärke) | WebGL-Verzerrung, Maus steuert den Effekt, Bildwahl | `experience` |
+| KI/„MCP“-Bereich mit Chips und Chat | KI-Aufgaben als Chips, Chat tippt die Punkte vor | `ki.tasks` |
+| Handy mit laufender Seite, Karten als Spur in die Tiefe | Handy-Attrappe scrollt ein langes Bild, `trail` | `device` |
+| „Einmal bauen → überall“ Chips + dunkle Karte mit Ring | Veröffentlichungs-Chips + Mini-Ring „Online“ | `publish` |
+| Preis-Karten mit Umschalter, FAQ-Akkordeon | Pakete mit Umschalter (+ Zusatzleistung), FAQ | `packages`, `faq` |
+| Schluss: Karten schweben, großer Satz, dunkler Footer mit Riesen-Logo | `frame` (Mitte frei), Footer mit Wortmarke, Chat-Knopf | `contact`, `chat` |
+
+**Formationen** (`data-forms` an jeder Sektion, mehrere mit Komma, `@left/@right/@center`):
+`scatter`, `frame`, `cylinder`, `carousel`, `grid`, `ring`, `roll`, `field`, `stack`, `trail`, `none`.
+Eine Formation hält über die ganze Sektion; bei mehreren teilt sich die Sektion.
+Neben Text werden Formationen automatisch kleiner (`GS`). Am Handy: 18 Karten, alles mittig.
+
+**Karten-Bilder** (`cards`, 420×560 WebP, 20–30 Stück): Fotos des Kunden und
+Handy-Screenshots seiner Seiten/Projekte. Mischung aus Foto und Screenshot wirkt wie im Video.
+
+**Arbeitsweise (so arbeiten wir ab jetzt, schnell):**
+1. Webseite des Kunden lesen: **alle** Inhalte übernehmen (Leistungen, Preise, Ablauf, FAQ, Rechtliches, Chat). Nichts weglassen.
+2. Marke übernehmen: Farben, Schriften, Knopf-Stil, Easing aus seinem CSS (bei PNJ: Navy/Gold/Eis, Didot/Avenir → Playfair/Jost lokal).
+3. `vorlage-motion/index.html` nach `webseiten/<name>/` kopieren, CONFIG füllen, Bilder nach `img/` und `img/karten/`.
+4. Prüfen: `python3 -m http.server 8765` im Ordner `webseiten/` starten, dann `node .claude/skills/web-cinematic/motion-test.js d|m <name>` (WebGL braucht http). Keine Überlappung von Karten und Text, kein seitlicher Überlauf.
+5. Beispielprojekte: nur eigene Demos (erfundene Firmen) oder Kunden mit Zustimmung.
+
+## Die Choreografie des Film-Stils (fest, so wie im Video)
 
 | Scroll | Was passiert | CONFIG |
 |---|---|---|

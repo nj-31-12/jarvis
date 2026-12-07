@@ -25,10 +25,11 @@ Wenn eine Nachricht `insta@` enthält, nutze die Instagram-Skills in `.claude/sk
 ## Webseiten: Kurzbefehl `web@`
 Wenn eine Webseite, Landingpage oder ein Onepager gebaut werden soll (oder eine Nachricht `web@` enthält), nutze immer den Skill `.claude/skills/web-cinematic`:
 
-1. Lies `SKILL.md` und starte von `vorlage/index.html`, nicht bei null.
+1. Lies `SKILL.md` und starte von einer Vorlage, nicht bei null: Standard ist `vorlage-motion/index.html` (3D-Bildkarten, Beispiel `webseiten/pnj-digital/`), für Erlebnis-Seiten mit Kamerafahrt `vorlage/index.html`.
 2. Gilt für jede Branche. Das Drehbuch (Farben, Schriften, Hero-Geschichte, Fahr-Objekt) steht in `branchen.md`.
 3. Bilder sind immer fotorealistisch (KI-generiert oder echte Fotos), nie gezeichnet.
-4. Jede Seite folgt der Choreografie des Referenz-Videos (Tabelle in `SKILL.md`): Logo zerbricht, Kamerafahrt, Name hinter dem Turm, Flug durch den Buchstaben, Fahrzeug kippt Ladung ab, die das Stempel-Wort baut, schräge Panels mit durchsichtigem Haus und Materialien, Projekt-Collage, Kontakt.
+4. Film-Seiten folgen der Choreografie des Referenz-Videos (Tabelle in `SKILL.md`): Logo zerbricht, Kamerafahrt, Name hinter dem Turm, Flug durch den Buchstaben, Fahrzeug kippt Ladung ab, die das Stempel-Wort baut, schräge Panels mit durchsichtigem Haus und Materialien, Projekt-Collage, Kontakt.
 5. Fertige Seiten liegen in `webseiten/<name>/`. Vor dem Zeigen mit Screenshots (Desktop und Handy) prüfen.
 6. Den Prompt zum Kopieren und die Bild-/Video-Prompts findest du in `prompt-vorlage.md`.
 7. Bilder echter Firmen nur mit deren Erlaubnis (`kundenbilder.py --erlaubnis`), Demos immer mit erfundener Firma.
+8. Inhalte einer bestehenden Kundenseite werden vollständig übernommen, dazu Farben, Schriften und Knopf-Stil aus ihrem CSS.

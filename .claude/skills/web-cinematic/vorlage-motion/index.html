@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website erstellen lassen in Frankfurt | Webdesign bis zur Domain | PNJ Digital</title>
+<meta name="description" content="PNJ Digital plant, gestaltet, entwickelt und veröffentlicht Ihre Website. Mit Domain, Hosting und Google. Alles aus einer Hand, zum festen Preis ab 490 €.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!--
+  web-cinematic · Motion-Engine (Vorlage: vorlage-motion/index.html)
+  ===================================================================
+  Eine feste 3D-Kartenebene (#deck) liegt hinter der Seite. Jede Sektion sagt mit
+  data-forms, welche Formation die Karten beim Scrollen bilden:
+    scatter  schweben frei im Raum (folgt der Maus)
+    frame    schweben links und rechts, die Mitte bleibt frei für Text
+    cylinder drehender Zylinder            carousel  breites Karussell
+    grid     schräg liegendes Raster        ring      flacher Ring, dreht sich
+    roll     eine große Karte, wechselt     field     Wolke aus kleinen Karten
+    stack    gefächerter Stapel             trail     Spur, die in die Tiefe läuft
+    none     ausgeblendet
+  Mit @left / @right / @center wird die Formation verschoben, z. B. "grid@left".
+  Texte und Inhalte stehen im Block CONFIG unten.
+-->
+<style>
+  @font-face{font-family:'Playfair Display';src:url(fonts/playfair-display-latin.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Playfair Display';src:url(fonts/playfair-display-latin-ext.woff2) format('woff2');font-weight:400 900;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+  @font-face{font-family:'Jost';src:url(fonts/jost-latin.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+  @font-face{font-family:'Jost';src:url(fonts/jost-latin-ext.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+  :root{
+    --grund:#02060f; --tief:#060b1c; --navy:#0a0f2c; --ink:#fff; --text:#c9d1df; --leise:#8b95a8;
+    --gold:#e6c88f; --gold-hell:#fbe7bf; --eis:#a9cdf4; --haar:rgba(196,214,232,.16); --haar-stark:rgba(196,214,232,.34); --glas:rgba(255,255,255,.04);
+    --serif:'Didot','Bodoni 72','Playfair Display',Georgia,serif;
+    --sans:'Avenir Next','Avenir','Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --rand:clamp(20px,5vw,64px); --sanft:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{background:var(--grund);color:var(--text);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img,svg,canvas{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  ul{list-style:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--eis);outline-offset:3px;border-radius:6px}
+  ::selection{background:rgba(230,200,143,.35);color:#fff}
+  .skip{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:#000;padding:10px 16px;border-radius:8px}.skip:focus{top:12px}
+
+  /* Hintergrund: leises Licht wie das Schimmern im Video, in PNJ-Blau und Gold */
+  .licht{position:fixed;inset:-20vmax;z-index:0;pointer-events:none;
+    background:radial-gradient(40vmax 30vmax at 20% 15%,rgba(169,205,244,.10),transparent 60%),
+               radial-gradient(36vmax 28vmax at 85% 70%,rgba(230,200,143,.09),transparent 60%),
+               radial-gradient(50vmax 40vmax at 50% 110%,rgba(10,15,44,.9),transparent 70%);
+    animation:atmen 18s ease-in-out infinite alternate}
+  @keyframes atmen{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
+  .korn{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;
+    background-image:repeating-radial-gradient(circle at 50% 50%,rgba(255,255,255,.5) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+
+  /* Schrift */
+  .titel{font-family:var(--serif);font-weight:400;color:var(--ink);letter-spacing:-.015em;line-height:1.02;text-wrap:balance}
+  .kicker{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .kicker::before{content:'';width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+  .klammer{font-style:italic;color:var(--gold)}
+  .pfeil{display:inline-block;color:var(--gold);margin-right:.18em}
+  .leise{color:var(--leise)}
+
+  /* Chroma-Schrift: Buchstaben kommen unscharf mit RGB-Versatz herein (wie im Video) */
+  .chroma .z{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.18em);text-shadow:-.2em 0 rgba(255,70,110,.75),.2em 0 rgba(90,200,255,.75)}
+  .chroma.in .z{animation:chin 1.1s var(--sanft) both;animation-delay:calc(var(--i) * 28ms)}
+  .chroma .w{display:inline-block;white-space:nowrap}
+  @keyframes chin{60%{text-shadow:-.04em 0 rgba(255,70,110,.5),.04em 0 rgba(90,200,255,.5)}to{opacity:1;filter:none;transform:none;text-shadow:0 0 transparent}}
+
+  /* Knöpfe (Glas-Knopf von pnj-digital.de) */
+  .glas{position:relative;display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:999px;color:var(--ink);font-size:15px;white-space:nowrap;min-height:48px;
+    background:linear-gradient(90deg,rgba(255,226,178,.17),rgba(176,206,238,.04) 55%,rgba(150,196,244,.10)),rgba(255,255,255,.06);
+    -webkit-backdrop-filter:blur(22px) saturate(.6);backdrop-filter:blur(22px) saturate(.6);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.12),0 10px 30px rgba(0,0,0,.35);transition:transform .4s var(--sanft),box-shadow .4s}
+  .glas:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(230,200,143,.45),0 16px 40px rgba(0,0,0,.45)}
+  .glas .p{transition:transform .4s var(--sanft)}.glas:hover .p{transform:translateX(4px)}
+  .gold-knopf{background:linear-gradient(180deg,var(--gold-hell),var(--gold));color:#1a1408;box-shadow:0 10px 30px rgba(230,200,143,.25)}
+  .link-p{color:var(--gold);font-size:15px}
+  .pille{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;font-size:13px;border:1px solid var(--haar);background:var(--glas);color:var(--text);min-height:38px;transition:background .3s,color .3s,border-color .3s}
+  .pille[aria-pressed=true]{background:var(--ink);color:var(--grund);border-color:var(--ink)}
+
+  /* Navigation */
+  .nav{position:fixed;inset:14px var(--rand) auto;z-index:90;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 12px 10px 18px;border-radius:999px;
+    background:rgba(4,8,20,.55);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--haar)}
+  .nav .logo img{height:30px;width:auto}
+  .nav ul{display:flex;gap:26px;font-size:14px}.nav ul a{color:var(--text);opacity:.8}.nav ul a:hover{opacity:1;color:var(--ink)}
+  .nav .glas{padding:10px 18px;min-height:40px;font-size:14px}
+  @media (max-width:900px){.nav ul{display:none}}
+
+  /* 3D-Kartenebene */
+  .deck{position:fixed;inset:0;z-index:1;pointer-events:none;perspective:1300px;perspective-origin:50% 45%;overflow:hidden}
+  .karte{position:absolute;left:50%;top:50%;width:var(--kw);aspect-ratio:3/4;margin:calc(var(--kw) * -2/3) 0 0 calc(var(--kw) * -.5);border-radius:6px;overflow:hidden;
+    background:#111 center/cover;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08);will-change:transform,opacity;backface-visibility:visible;transform-style:preserve-3d}
+  .karte::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.18))}
+  main{position:relative;z-index:2}
+
+  /* Sektionen allgemein */
+  .sek{position:relative;padding:18vh var(--rand)}
+  .sek-kopf{max-width:760px;margin-bottom:46px}
+  .sek-kopf .titel{font-size:clamp(38px,5.6vw,84px);margin:.25em 0 .35em}
+  .sek-kopf p{max-width:58ch}
+
+  /* HERO: angepinnte Bühne */
+  .hero{height:330vh}
+  .buehne{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .h-links,.h-rechts{position:absolute;font-size:clamp(44px,7.4vw,124px)}
+  .h-links{left:var(--rand);top:15vh}
+  .h-rechts{right:var(--rand);top:calc(15vh + 1.12em);text-align:right}
+  .h-unten{position:absolute;left:var(--rand);right:var(--rand);bottom:6vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:end;font-size:14px}
+  .h-unten .dach{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;margin-bottom:6px}
+  .h-unten .knopfreihe{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .h-zwei{position:absolute;right:var(--rand);top:50%;width:min(440px,40vw);transform:translateY(-50%);opacity:0}
+  .h-zwei .titel{font-size:clamp(38px,4.6vw,70px);margin:.3em 0 .4em}
+  .h-zwei .chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
+  .scroll-hinweis{position:absolute;left:50%;bottom:2.2vh;transform:translateX(-50%);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--leise)}
+  @media (max-width:900px){.h-unten{grid-template-columns:1fr;gap:14px}.h-unten .knopfreihe{justify-content:flex-start}.h-rechts{top:auto;bottom:38vh}.h-zwei{left:var(--rand);right:var(--rand);width:auto;top:auto;bottom:6vh;transform:none;background:rgba(2,6,15,.72);padding:20px;border-radius:16px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.h-unten .mitte{display:none}}
+
+  /* LEISTUNGEN: Liste links, Formation rechts (wie „Carousels / Rings / Grids …“) */
+  .liste{height:calc(var(--n) * 75vh + 60vh)}
+  .liste .buehne{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;padding:0 var(--rand)}
+  .l-eintraege{font-family:var(--serif);font-size:clamp(30px,4.6vw,72px);line-height:1.06;color:var(--ink)}
+  .l-eintraege li{opacity:.22;filter:blur(1.2px);transition:opacity .5s,filter .5s,transform .6s var(--sanft);transform-origin:left center}
+  .l-eintraege li .pfeil{opacity:0;transition:opacity .4s;margin-left:-.95em;width:.95em}
+  .l-eintraege li.an{opacity:1;filter:none;transform:translateX(.6em)}
+  .l-eintraege li.an .pfeil{opacity:1}
+  .l-detail{margin-top:30px;max-width:460px;min-height:170px}
+  .l-detail .nr{font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .l-detail p{margin:8px 0 14px}
+  .l-detail ul li{position:relative;padding-left:22px;font-size:15px;margin:4px 0}
+  .l-detail ul li::before{content:"";position:absolute;left:0;top:.7em;width:12px;height:1px;background:var(--gold)}
+  .l-detail.wechsel{animation:wechsel .6s var(--sanft)}
+  @keyframes wechsel{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+  @media (max-width:900px){.liste .buehne{grid-template-columns:1fr;align-content:start;padding-top:96px}.l-eintraege{font-size:clamp(26px,7.6vw,40px)}.l-detail{min-height:0;margin-top:14px;background:rgba(2,6,15,.7);padding:14px;border-radius:12px}}
+
+  /* KINETIK-Zeile: riesiger Satz läuft durch, Kartenstapel in der Mitte */
+  .kinetik{height:220vh}
+  .kinetik .buehne{display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .k-zeile{white-space:nowrap;font-family:var(--serif);font-size:clamp(64px,11vw,190px);color:var(--ink);will-change:transform;width:max-content;flex:none}
+  .k-zeile .klammer{filter:blur(var(--kb,0px))}
+
+  /* ABLAUF: Editor-Attrappe links (angepinnt), Schritte rechts */
+  .ablauf-raster{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(24px,5vw,80px)}
+  .editor{position:sticky;top:12vh;height:76vh;border-radius:22px;background:linear-gradient(160deg,#0d1430,#050912);border:1px solid var(--haar);box-shadow:0 40px 80px rgba(0,0,0,.5);padding:18px;display:flex;flex-direction:column;gap:12px}
+  .e-leiste{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--leise)}
+  .e-leiste i{width:10px;height:10px;border-radius:50%;background:#2a3350}
+  .e-url{flex:1;margin-left:10px;border-radius:999px;background:rgba(255,255,255,.05);padding:6px 12px;display:flex;align-items:center;gap:8px;overflow:hidden;white-space:nowrap}
+  .e-url b{font-weight:500;color:var(--text)}
+  .e-url .schloss{opacity:0;transition:opacity .5s;color:#7fe0a8}
+  .e-status{border-radius:999px;padding:4px 10px;font-size:11px;background:rgba(255,255,255,.08);color:var(--text);transition:background .4s,color .4s}
+  .mini{flex:1;border-radius:14px;overflow:hidden;position:relative;background:var(--m-bg,#f4efe6);color:var(--m-ink,#1b1b1b);transition:background .6s,color .6s}
+  .mini-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .mini-nav span:last-child{display:flex;gap:14px;letter-spacing:.06em;text-transform:none;opacity:.7}
+  .mini-held{padding:5% 20px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center}
+  .mini-held h4{font-family:var(--serif);font-weight:400;font-size:clamp(22px,2.6vw,40px);line-height:1.05}
+  .mini-held p{font-size:12px;opacity:.7;margin:8px 0 14px}
+  .mini-knopf{display:inline-block;border-radius:999px;padding:8px 16px;font-size:12px;background:var(--m-ak,#0a0f2c);color:#fff;transition:background .6s}
+  .mini-bild{aspect-ratio:4/5;border-radius:10px;background:center/cover;box-shadow:0 14px 30px rgba(0,0,0,.18)}
+  .mini-teile{display:flex;gap:8px;padding:16px 20px}
+  .mini-teile i{flex:1;height:40px;border-radius:8px;background:rgba(0,0,0,.06);transform-origin:left;transition:transform .6s var(--sanft),background .6s}
+  .ebene{position:absolute;transition:opacity .5s,transform .6s var(--sanft);opacity:0;pointer-events:none}
+  .ebene.an{opacity:1;pointer-events:auto}
+  .blase{left:20px;bottom:20px;max-width:62%;background:#fff;color:#1b1b1b;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:translateY(10px)}
+  .blase.an{transform:none}
+  .plan{right:20px;bottom:20px;display:flex;gap:6px;flex-wrap:wrap;max-width:60%;justify-content:flex-end}
+  .plan span{background:var(--m-ak,#0a0f2c);color:#fff;border-radius:6px;padding:6px 10px;font-size:11px}
+  .plan .preis{background:var(--gold);color:#1a1408;font-weight:600}
+  .farben{right:20px;bottom:20px;display:flex;gap:8px}
+  .farben button{width:28px;height:28px;border-radius:50%;box-shadow:0 0 0 2px #fff,0 4px 12px rgba(0,0,0,.25)}
+  .geraete{right:20px;bottom:20px;display:flex;gap:8px}
+  .geraete span{background:#fff;color:#1b1b1b;border-radius:999px;padding:6px 12px;font-size:11px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+  .toast{left:50%;top:18px;transform:translate(-50%,-10px);background:#0a0f2c;color:#fff;border-radius:999px;padding:8px 14px;font-size:12px;white-space:nowrap}
+  .toast.an{transform:translate(-50%,0)}
+  .e-spur{display:flex;gap:6px;align-items:center}
+  .e-spur i{flex:1;height:30px;border-radius:6px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+  .e-spur i.an{background:linear-gradient(90deg,rgba(230,200,143,.5),rgba(169,205,244,.35))}
+  .schritte li{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .5s}
+  .schritte li.an{opacity:1}
+  .schritte .nr{display:inline-grid;place-items:center;width:42px;height:26px;border-radius:999px;border:1px solid var(--haar-stark);font-size:12px;color:var(--gold);margin-bottom:12px}
+  .schritte h3{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(26px,2.6vw,38px);line-height:1.1}
+  .schritte h3 small{display:block;font-family:var(--sans);font-size:13px;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+  .schritte p{margin-top:10px;max-width:40ch}
+  @media (max-width:900px){.ablauf-raster{grid-template-columns:1fr}.editor{top:76px;height:46vh;z-index:3}.schritte li{min-height:56vh;justify-content:flex-end;padding-bottom:6vh}.l-detail{background:rgba(2,6,15,.86)}.mini-held{grid-template-columns:1fr}.mini-bild{display:none}}
+
+  /* ERLEBNIS: Verzerrung live (WebGL) */
+  .erlebnis-flaeche{position:relative;height:min(78vh,760px);border-radius:24px;overflow:hidden;background:#000;box-shadow:0 40px 90px rgba(0,0,0,.55)}
+  .erlebnis-flaeche canvas{width:100%;height:100%;cursor:crosshair}
+  .erlebnis-flaeche .titel{position:absolute;left:clamp(18px,3vw,44px);top:clamp(18px,4vh,40px);font-size:clamp(44px,6.4vw,104px);pointer-events:none;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+  .regler{position:absolute;left:clamp(14px,3vw,40px);bottom:clamp(14px,3vh,30px);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .regler .gruppe{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .regler .gruppe button{border-radius:999px;padding:8px 16px;font-size:14px;color:#fff;min-height:38px}
+  .regler .gruppe button[aria-pressed=true]{background:#fff;color:#0a0f2c}
+  .regler label{display:flex;gap:12px;align-items:center;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-size:14px;min-height:48px}
+  .regler input{accent-color:var(--gold);width:min(180px,30vw)}
+  .bild-wahl{position:absolute;right:clamp(14px,3vw,40px);bottom:clamp(14px,3vh,30px);display:flex;gap:8px}
+  .bild-wahl button{width:54px;height:40px;border-radius:8px;background:center/cover;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+  .bild-wahl button[aria-pressed=true]{box-shadow:0 0 0 2px var(--gold)}
+  @media (max-width:700px){.bild-wahl{top:14px;bottom:auto}.erlebnis-flaeche .titel{top:auto;bottom:130px}}
+
+  /* KI-Mitarbeiter */
+  .ki-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+  .ki-preis{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:22px 0}
+  .ki-preis b{white-space:nowrap}
+  .ki-preis b{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:clamp(40px,4.6vw,64px)}
+  .ki-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .ki-chips .pille{cursor:pointer}
+  .chatfenster{border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--haar);padding:18px;min-height:380px;display:flex;flex-direction:column;gap:10px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+  .chat-kopf{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding-bottom:10px;border-bottom:1px solid var(--haar)}
+  .chat-kopf b{color:var(--ink);font-weight:500}
+  .chat-kopf .verb{display:flex;align-items:center;gap:6px;color:#7fe0a8}.chat-kopf .verb::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 10px #7fe0a8}
+  .msg{max-width:86%;padding:10px 14px;border-radius:16px;font-size:14px;animation:wechsel .5s var(--sanft) both}
+  .msg.kunde{align-self:flex-end;background:var(--gold);color:#1a1408;border-bottom-right-radius:4px}
+  .msg.ki{align-self:flex-start;background:rgba(255,255,255,.08);color:var(--ink);border-bottom-left-radius:4px}
+  .msg.ok{align-self:flex-start;background:rgba(127,224,168,.12);color:#bff3d6;font-size:13px}
+  .tippen{align-self:flex-start;display:flex;gap:4px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08)}
+  .tippen i{width:6px;height:6px;border-radius:50%;background:var(--text);animation:tipp 1s infinite}.tippen i:nth-child(2){animation-delay:.15s}.tippen i:nth-child(3){animation-delay:.3s}
+  @keyframes tipp{50%{transform:translateY(-4px);opacity:.4}}
+  .rechnung{margin-top:70px;border-top:1px solid var(--haar);padding-top:40px}
+  .balken{display:grid;gap:18px;margin-top:22px}
+  .balken .zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;font-size:15px}
+  .balken .zeile small{color:var(--leise);grid-column:1}
+  .balken .zeile b{grid-row:1 / span 2;grid-column:2;align-self:center;font-family:var(--serif);font-weight:400;color:var(--ink);font-size:24px}
+  .balken .spur{grid-column:1 / -1;height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+  .balken .spur i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--eis),#6f8fb5);transition:width 1.6s var(--sanft)}
+  .balken .zeile.pnj .spur i{background:linear-gradient(90deg,var(--gold-hell),var(--gold))}
+  .spar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+  .spar div{border:1px solid var(--haar);border-radius:16px;padding:18px;background:var(--glas)}
+  .spar b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,40px);color:var(--gold)}
+  .fuss{font-size:12px;color:var(--leise);margin-top:18px;max-width:90ch}
+  @media (max-width:900px){.ki-raster{grid-template-columns:1fr}.spar{grid-template-columns:1fr}}
+
+  /* GERÄT: Handy mit laufender Seite */
+  .geraet{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,60px)}
+  .geraet .titel{font-size:clamp(44px,6vw,96px)}
+  .handy{width:min(300px,62vw);aspect-ratio:9/19.5;border-radius:44px;padding:12px;background:linear-gradient(160deg,#2a2f3d,#0a0c12);box-shadow:inset 0 0 0 2px #3b4152,0 50px 90px rgba(0,0,0,.6);position:relative}
+  .handy::before{content:"";position:absolute;left:50%;top:22px;width:90px;height:26px;border-radius:999px;background:#000;transform:translateX(-50%);z-index:2}
+  .bildschirm{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+  .bildschirm img{width:100%;max-width:none;animation:handyscroll 26s linear infinite alternate}
+  @keyframes handyscroll{to{transform:translateY(calc(-100% + 600px))}}
+  .geraet .seite p{max-width:34ch;margin-top:14px}
+  @media (max-width:900px){.geraet{grid-template-columns:1fr;justify-items:center;text-align:center}.geraet .seite p{margin-inline:auto}}
+
+  /* PROJEKTE: eigene Beispielprojekte, schräg hereinfliegend */
+  .projekte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+  .projekt{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--haar);background:#050912;transform:perspective(1200px) rotateX(14deg) translateY(60px);opacity:0;transition:transform 1.2s var(--sanft),opacity 1s}
+  .projekt.in{transform:none;opacity:1}
+  .projekt:nth-child(2){transition-delay:.15s}
+  .projekt .bild{aspect-ratio:16/10;background:center/cover;transition:transform 1.2s var(--sanft)}
+  .projekt:hover .bild{transform:scale(1.05)}
+  .projekt .info{padding:20px 22px 24px;display:grid;gap:6px}
+  .projekt .info b{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:28px}
+  .projekt .info small{color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+  .projekt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .projekt .handy-mini{position:absolute;right:18px;top:18px;width:22%;aspect-ratio:9/19.5;border-radius:16px;border:4px solid #12151d;background:top/cover;box-shadow:0 20px 40px rgba(0,0,0,.5)}
+  @media (max-width:900px){.projekte{grid-template-columns:1fr}}
+
+  /* VERÖFFENTLICHUNG */
+  .pub-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+  .pub-raster .titel{font-size:clamp(40px,5.4vw,86px)}
+  .pub-chips{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+  .pub-info{min-height:54px;font-size:15px}
+  .pub-info b{color:var(--ink);font-weight:500}
+  .dunkelkarte{border-radius:22px;background:#04070f;border:1px solid var(--haar);aspect-ratio:16/10;display:grid;place-items:center;perspective:900px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);position:relative}
+  .miniring{position:relative;width:1px;height:1px;transform-style:preserve-3d;animation:ringdreh 16s linear infinite}
+  .miniring i{position:absolute;width:62px;height:82px;left:-31px;top:-41px;border-radius:4px;background:center/cover;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+  @keyframes ringdreh{from{transform:rotateX(-62deg) rotateZ(0)}to{transform:rotateX(-62deg) rotateZ(360deg)}}
+  .dunkelkarte .online{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:8px;font-size:13px;color:#7fe0a8}
+  .dunkelkarte .online::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fe0a8;box-shadow:0 0 12px #7fe0a8}
+  .dunkelkarte .adresse{position:absolute;left:18px;top:16px;font-size:13px;color:var(--text);display:flex;gap:6px;align-items:center}
+  .vertrauen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:60px}
+  .vertrauen div{border:1px solid var(--haar);border-radius:16px;padding:20px;background:var(--glas)}
+  .vertrauen b{display:block;color:var(--ink);font-weight:500;margin-bottom:6px}
+  .vertrauen span{font-size:14px}
+  @media (max-width:900px){.pub-raster{grid-template-columns:1fr}.vertrauen{grid-template-columns:1fr 1fr}}
+
+  /* PAKETE */
+  .umschalter{display:inline-flex;gap:4px;padding:5px;border-radius:999px;border:1px solid var(--haar);background:var(--glas);margin-bottom:30px}
+  .umschalter button{border-radius:999px;padding:8px 16px;font-size:14px;min-height:38px}
+  .umschalter button[aria-pressed=true]{background:var(--ink);color:var(--grund)}
+  .pakete{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .paket{position:relative;border-radius:22px;padding:28px;border:1px solid var(--haar);background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.015));display:flex;flex-direction:column;gap:14px;transition:transform .5s var(--sanft),border-color .4s}
+  .paket:hover{transform:translateY(-6px);border-color:var(--haar-stark)}
+  .paket.top{border-color:rgba(230,200,143,.55);box-shadow:0 30px 70px rgba(230,200,143,.08)}
+  .paket .band{position:absolute;top:-12px;left:28px;background:var(--gold);color:#1a1408;border-radius:999px;padding:4px 12px;font-size:12px}
+  .paket h3{font-family:var(--serif);font-weight:400;color:var(--ink);font-size:30px}
+  .paket .preis{font-family:var(--serif);color:var(--ink);font-size:clamp(46px,4.6vw,66px);line-height:1}
+  .paket .preis small{font-family:var(--sans);font-size:14px;color:var(--leise);margin-left:6px}
+  .paket .ki-zusatz{font-size:14px;color:var(--gold);display:none}
+  .mit-ki .paket .ki-zusatz{display:block}
+  .paket ul li{position:relative;padding-left:24px;margin:7px 0;font-size:15px}
+  .paket ul li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+  .paket .glas{margin-top:auto;justify-content:center}
+  @media (max-width:900px){.pakete{grid-template-columns:1fr}}
+
+  /* FRAGEN */
+  .fragen{max-width:860px}
+  .fragen details{border-bottom:1px solid var(--haar)}
+  .fragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-family:var(--serif);color:var(--ink);font-size:clamp(20px,2vw,26px)}
+  .fragen summary::-webkit-details-marker{display:none}
+  .fragen summary::after{content:"+";color:var(--gold);transition:transform .4s var(--sanft)}
+  .fragen details[open] summary::after{transform:rotate(45deg)}
+  .fragen details p{padding:0 0 22px;max-width:70ch;animation:wechsel .5s var(--sanft)}
+
+  /* VISITENKARTE */
+  .karte-sek{display:grid;place-items:center;gap:18px;padding-top:8vh}
+  .flip{width:min(560px,88vw);aspect-ratio:1600/1027;perspective:1400px;cursor:pointer;--nx:0;--ny:0}
+  .flip-innen{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s var(--sanft);transform:rotateY(calc(var(--nx) * 14deg)) rotateX(calc(var(--ny) * -10deg))}
+  .flip[aria-pressed=true] .flip-innen{transform:rotateY(calc(180deg + var(--nx) * 14deg)) rotateX(calc(var(--ny) * -10deg))}
+  .flip img{position:absolute;inset:0;width:100%;height:100%;border-radius:16px;backface-visibility:hidden;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .flip img:last-child{transform:rotateY(180deg)}
+
+  /* KONTAKT / SCHLUSS */
+  .schluss{min-height:120vh;display:grid;place-items:center;text-align:center}
+  .schluss .titel{font-size:clamp(44px,7vw,120px);max-width:14ch;margin:0 auto .3em}
+  .schluss p{max-width:52ch;margin:0 auto 30px}
+  .haken{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;margin-top:28px;font-size:14px}
+  .haken li::before{content:"✓ ";color:var(--gold)}
+
+  /* FOOTER: dunkel, riesige Wortmarke */
+  footer{position:relative;z-index:2;background:#010309;border-top:1px solid var(--haar);padding:60px var(--rand) 26px;overflow:hidden}
+  .f-marke{display:flex;align-items:center;gap:clamp(14px,3vw,40px)}
+  .f-marke .zeichen{width:clamp(80px,14vw,200px);aspect-ratio:1;border-radius:22%;background:linear-gradient(160deg,#1a2244,#060b1c);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 20px 50px rgba(0,0,0,.6)}
+  .f-marke .zeichen img{width:78%}
+  .f-marke .wort{font-family:var(--serif);color:var(--ink);font-size:clamp(56px,13vw,230px);line-height:.9;letter-spacing:-.02em}
+  .f-zeile{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:40px;font-size:14px;color:var(--leise)}
+  .f-zeile nav{display:flex;flex-wrap:wrap;gap:20px}
+  .f-zeile a:hover{color:var(--ink)}
+
+  /* CHAT-Assistent (wie auf pnj-digital.de, spricht mit /api/chat) */
+  .cb-knopf{position:fixed;right:18px;bottom:18px;z-index:95}
+  .cb-fenster{position:fixed;right:18px;bottom:84px;z-index:96;width:min(380px,calc(100vw - 36px));max-height:min(560px,70vh);display:flex;flex-direction:column;border-radius:20px;background:rgba(6,11,28,.96);border:1px solid var(--haar-stark);box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+  .cb-fenster[hidden]{display:none}
+  .cb-kopf{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--haar)}
+  .cb-kopf b{color:var(--ink);font-weight:500;display:block}.cb-kopf small{color:var(--leise);font-size:12px}
+  .cb-verlauf{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .cb-m{max-width:88%;padding:9px 13px;border-radius:14px;font-size:14px}
+  .cb-ki{align-self:flex-start;background:rgba(255,255,255,.07);color:var(--ink)}
+  .cb-ich{align-self:flex-end;background:var(--gold);color:#1a1408}
+  .cb-m a{color:var(--gold);text-decoration:underline}
+  .cb-tippt{align-self:flex-start;display:flex;gap:4px;padding:10px 12px}.cb-tippt i{width:6px;height:6px;border-radius:50%;background:var(--text);animation:tipp 1s infinite}.cb-tippt i:nth-child(2){animation-delay:.15s}.cb-tippt i:nth-child(3){animation-delay:.3s}
+  .cb-vorschlaege{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+  .cb-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--haar)}
+  .cb-form input{flex:1;background:rgba(255,255,255,.06);border:1px solid var(--haar);border-radius:999px;padding:10px 14px;color:var(--ink);font:15px var(--sans)}
+  .cb-form button{border-radius:999px;padding:10px 16px;background:var(--gold);color:#1a1408}
+  .cb-hinweis{font-size:11px;color:var(--leise);padding:0 14px 12px}
+
+  @media (prefers-reduced-motion:reduce){.chroma .z{animation:none!important;opacity:1;filter:none;transform:none;text-shadow:none}.licht,.miniring,.bildschirm img{animation:none}.karte{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="licht" aria-hidden="true"></div><div class="korn" aria-hidden="true"></div>
+<nav class="nav" id="nav" aria-label="Hauptnavigation"></nav>
+<div class="deck" id="deck" aria-hidden="true"></div>
+<main id="inhalt"></main>
+<footer id="fuss"></footer>
+<button class="glas cb-knopf" id="cbKnopf" aria-expanded="false" aria-controls="cbFenster">Fragen? <b style="font-weight:500">Chat</b></button>
+<div class="cb-fenster" id="cbFenster" role="dialog" aria-label="PNJ-Assistent" hidden></div>
+
+<script>
+{
+/* =====================================================================
+   CONFIG – Inhalte. Bilder in ./img/, Karten-Bilder in ./img/karten/
+   ===================================================================== */
+const CONFIG = {
+  brand: "PNJ Digital",
+  logo: "img/pnj-logo-hell.svg",
+  mail: "info@pnj-digital.de",
+  phone: ["0157 77234328", "+4915777234328"],
+  nav: [["Leistungen", "#leistungen"], ["Ablauf", "#ablauf"], ["Projekte", "#projekte"], ["Pakete", "#pakete"], ["KI-Mitarbeiter", "#ki-mitarbeiter"], ["Fragen", "#fragen"]],
+  cta: "Projekt anfragen",
+
+  // Bilder für die 3D-Karten (beliebig viele; am Handy werden weniger gezeigt)
+  cards: ["web-01","foto-02","web-02","foto-08","web-03","foto-01","web-04","foto-05","web-06","foto-09","web-09","foto-12","web-10","foto-07","web-11","foto-03",
+          "web-12","foto-10","web-13","foto-11","web-14","foto-06","web-16","foto-04","web-19","foto-13","web-20","foto-14","pnj-karte-vorne","pnj-karte-hinten"].map(n => `img/karten/${n}.webp`),
+
+  hero: {
+    left: "Von der ersten Idee", right: ["bis", "(online.)"],
+    kicker: "Webdesign & Entwicklung · Frankfurt und Rhein-Main",
+    text: "Wir planen, gestalten, entwickeln und veröffentlichen Ihre Website. Mit Domain, Hosting und Google. Alles aus einer Hand, zum festen Preis.",
+    middle: "Konzept & Design · Entwicklung · Domain & Hosting · Betreuung danach",
+    price: "Festpreis ab 490 €",
+    second: { kicker: "Leistungen", title: "Alles, was eine Website braucht. Aus einer Hand.", text: "Sie brauchen keine Agentur für das Design, keinen Programmierer und keinen Techniker für die Domain. Bei uns haben Sie einen Ansprechpartner für den ganzen Weg.",
+              chips: ["Konzept", "Webdesign", "Entwicklung", "Texte", "Domain", "Hosting", "SSL", "Google", "Betreuung"] }
+  },
+
+  // Leistungen: jede bekommt eine eigene Karten-Formation
+  services: [
+    { form: "carousel", title: "Konzept & Strategie", text: "Wir lernen Ihren Betrieb kennen und legen fest, was die Website leisten soll.", points: ["Ziele und Zielgruppe", "Aufbau und Seitenplan", "Fester Preis vor Beginn"] },
+    { form: "ring",     title: "Webdesign", text: "Ein eigenes Design, das zu Ihrem Betrieb passt. Kein Baukasten von der Stange.", points: ["Zuerst fürs Handy gedacht", "Ihre Farben und Ihr Stil", "Bewegung, wo sie wirkt"] },
+    { form: "grid",     title: "Entwicklung", text: "Wir programmieren Ihre Website sauber und schnell, für Handy, Tablet und Laptop.", points: ["Kurze Ladezeiten", "Terminbuchung oder Anfrage", "Speisekarte oder Preisliste"] },
+    { form: "roll",     title: "Texte & Bilder", text: "Klare Texte, die Ihre Kunden verstehen, und Bilder, die Ihren Betrieb echt zeigen.", points: ["Texte gemeinsam mit Ihnen", "Ihre Fotos, passend bearbeitet", "Eigene Visuals im Premium-Paket"] },
+    { form: "field",    title: "Domain & Veröffentlichung", text: "Wir bringen Ihre Website unter Ihre eigene Adresse ins Internet, sicher verschlüsselt.", points: ["Domain neu oder übernommen", "Hosting und SSL (https)", "Impressum- und Datenschutz-Seite"] },
+    { form: "stack",    title: "Sichtbar bei Google", text: "Damit Kunden Sie finden: Grundlagen für Google sind bei jeder Website dabei.", points: ["Titel und Beschreibungen", "Sitemap und Anmeldung bei Google", "Unternehmensprofil im Plus-Paket"] }
+  ],
+
+  kinetic: ["Kein Baukasten.", "Kein Kleingedrucktes.", "Ein", "(Festpreis)."],
+
+  steps: {
+    kicker: "Ablauf", title: "Sechs Schritte. Sie entscheiden bei jedem.",
+    text: "Ein klarer Weg vom ersten Gespräch bis zur fertigen Website unter Ihrer Domain. Ohne Überraschungen beim Preis.",
+    items: [
+      ["Die Idee", "Erstgespräch", "Sie erzählen uns von Ihrem Betrieb und Ihren Wünschen. Eine kurze E-Mail genügt, wir melden uns persönlich."],
+      ["Der Plan", "Konzept & fester Preis", "Sie bekommen einen klaren Vorschlag: welche Seiten, welche Funktionen, welches Paket. Der Preis steht fest, bevor etwas beginnt."],
+      ["Das Aussehen", "Design", "Wir gestalten Ihre Website in Ihren Farben und mit Ihren Bildern. Zuerst fürs Handy, dann für den großen Bildschirm."],
+      ["Die Technik", "Entwicklung & Test-Link", "Wir bauen alles und schicken Ihnen einen Test-Link. Sie prüfen in Ruhe, noch bevor jemand anderes die Seite sieht."],
+      ["Der Start", "Domain & Veröffentlichung", "Nach Ihrer Freigabe verbinden wir Ihre Domain, schalten die Verschlüsselung ein und melden die Seite bei Google an. Live geht es erst nach Ihrem Ja."],
+      ["Danach", "Betreuung", "Neue Preise, Öffnungszeiten oder Fotos bauen wir schnell ein. Wir bleiben Ihr Ansprechpartner."]
+    ],
+    mock: { img: "img/karten/foto-11.webp", title: "Willkommen bei Ihrem Betrieb.", button: "Termin anfragen",
+            swatches: [["#f4efe6", "#1b1b1b", "#0a0f2c"], ["#0a0f2c", "#ffffff", "#e6c88f"], ["#eef3f9", "#14213d", "#3f6ea6"], ["#f7ece9", "#3b2226", "#9c6b74"]] }
+  },
+
+  experience: {
+    kicker: "Premium · Erlebnis-Seite", title: ["Bewegung,", "wo sie wirkt."],
+    text: "Im Premium-Paket bekommt Ihr Betrieb eine Erlebnis-Seite: eine Tour durch Ihren Laden oder einen 3D-Film, mit eigenen Bildern und Visuals. Probieren Sie es aus: Effekt wählen, Stärke ziehen, mit der Maus über das Bild fahren.",
+    images: ["img/erlebnis-1.webp", "img/erlebnis-2.webp", "img/erlebnis-3.webp"]
+  },
+
+  ki: {
+    kicker: "Zusätzlich", title: ["KI-Mitarbeiter für Ihren Betrieb.", "Rund um die Uhr."],
+    text: "Wir integrieren KI-Mitarbeiter komplett in Ihre Firma, wie einen neuen Kollegen: am Telefon, im Postfach, im Kalender und in Ihren Abläufen. Dort automatisiert er wiederkehrende Arbeit und übernimmt ganze Workflows, von der Anfrage über das Angebot bis zur Rechnung. Rund um die Uhr. Was Geld oder eine Zusage betrifft, geht erst nach Ihrer Freigabe raus.",
+    price: "499,99 €", per: "im Monat pro KI-Mitarbeiter",
+    tasks: [
+      ["Telefon-Empfang", "Nimmt jeden Anruf an", "Nimmt Anrufe rund um die Uhr an|Gibt Auskunft zu Öffnungszeiten, Preisen und Anfahrt|Leitet Dringendes sofort an Sie weiter", "Hallo, haben Sie Samstag geöffnet?"],
+      ["Website-Chatbot", "Antwortet im Chat-Fenster", "Beantwortet Fragen direkt auf Ihrer Website|Ist zu jeder Uhrzeit da, auch am Wochenende|Gibt weiter, was er nicht selbst lösen kann", "Liefert ihr auch nach Offenbach?"],
+      ["Terminplaner", "Bucht und erinnert", "Bucht Termine direkt in Ihren Kalender|Verschiebt und storniert auf Wunsch des Kunden|Erinnert Ihre Kunden rechtzeitig", "Kann ich meinen Termin auf Donnerstag schieben?"],
+      ["WhatsApp-Assistent", "Schreibt Ihren Kunden zurück", "Antwortet auf Nachrichten bei WhatsApp und Instagram|Reagiert sofort, auch nach Feierabend|Übergibt das Gespräch an Sie, wenn es persönlich wird", "Habt ihr heute Abend noch einen Tisch für 4?"],
+      ["E-Mail-Assistent", "Hält Ihr Postfach in Ordnung", "Sortiert eingehende E-Mails nach Wichtigkeit|Schreibt Antworten vor, Sie geben sie frei|Sorgt dafür, dass keine Anfrage liegen bleibt", "Anfrage: Angebot für 3 Fenster"],
+      ["Angebots-Assistent", "Schreibt Ihre Angebote", "Erstellt Angebote aus Ihren Preisen und Vorlagen|Legt Ihnen jedes Angebot zur Freigabe vor|Fragt nach, wenn der Kunde sich nicht meldet", "Was kostet die Badsanierung ungefähr?"],
+      ["Rechnungs-Assistent", "Bereitet Rechnungen vor", "Macht Rechnungen fertig, Sie geben sie frei|Liest Belege aus und ordnet sie zu|Bereitet die Unterlagen für Ihre Buchhaltung vor", "Auftrag Müller ist abgeschlossen."],
+      ["Bewertungs-Assistent", "Antwortet auf Bewertungen", "Beantwortet Google-Bewertungen im Ton Ihres Betriebs|Meldet Ihnen kritische Bewertungen sofort|Bittet zufriedene Kunden um eine Bewertung", "★★★★★ Super Service, gerne wieder!"],
+      ["Social-Media-Assistent", "Bereitet Ihre Beiträge vor", "Schlägt Beiträge für Instagram und Facebook vor|Schreibt die Texte passend zu Ihrem Betrieb|Sie geben frei, bevor etwas erscheint", "Wir brauchen einen Post fürs Sommerfest."],
+      ["Vertriebs-Assistent", "Bleibt an Interessenten dran", "Meldet sich bei jeder neuen Anfrage|Fasst nach, damit kein Interessent verloren geht|Übergibt Ihnen die Kontakte mit allen Angaben", "Neue Anfrage über das Kontaktformular"],
+      ["Bestell-Annahme", "Nimmt Bestellungen auf", "Nimmt Bestellungen per Telefon und Chat auf|Fragt nach, bis alle Angaben vollständig sind|Gibt die Bestellung geordnet an Ihr Team weiter", "Ich hätte gern zwei Torten für Sonntag."],
+      ["Bewerber-Assistent", "Sortiert Bewerbungen vor", "Beantwortet Fragen von Bewerbern|Sortiert Bewerbungen nach Ihren Vorgaben vor|Schlägt Termine für das Kennenlernen vor", "Ist die Stelle als Azubi noch frei?"],
+      ["Texter", "Schreibt Ihre Texte", "Schreibt Texte für Website, Newsletter und Anzeigen|Trifft den Ton Ihres Betriebs|Überarbeitet, bis es für Sie passt", "Wir brauchen einen Newsletter für März."],
+      ["Wissens-Assistent", "Hilft Ihrem Team weiter", "Beantwortet Fragen Ihrer Mitarbeiter zu Abläufen|Hilft neuen Kollegen bei der Einarbeitung|Hält das Wissen Ihres Betriebs an einem Ort", "Wie lege ich einen Neukunden an?"],
+      ["Büro-Assistent", "Pflegt Listen und Daten", "Trägt Anfragen in Ihre Listen ein|Hält Kundendaten aktuell|Erledigt wiederkehrende Büroarbeit von selbst", "Neue Adresse von Kunde Schmidt"]
+    ],
+    calc: {
+      title: "Was Sie im Jahr sparen.",
+      rows: [["Vollzeitkraft zum Mindestlohn", "13,90 € pro Stunde, 40 Stunden pro Woche", 35000, "rund 35.000 €"], ["Aushilfe im Minijob", "603 € im Monat", 9400, "rund 9.400 €"], ["KI-Mitarbeiter von PNJ", "499,99 € im Monat", 6000, "rund 6.000 €", true]],
+      savings: [["bis zu 29.000 €", "weniger im Jahr als eine Vollzeitkraft"], ["rund 3.400 €", "weniger im Jahr als eine Aushilfe im Minijob"]],
+      note: "Beispielrechnung 2026, gerundet, pro Jahr. Vollzeit: Mindestlohn 13,90 € mal rund 173 Stunden im Monat, dazu rund 21 % Arbeitgeberanteil zur Sozialversicherung. Minijob: 603 € im Monat, dazu rund 30 % Pauschalabgaben. Der KI-Mitarbeiter übernimmt wiederkehrende Aufgaben, er ersetzt nicht jede Tätigkeit eines Menschen."
+    }
+  },
+
+  device: { title: ["Zuerst fürs", "Handy gedacht."], text: "Wir gestalten Ihre Website zuerst fürs Handy, dann für den großen Bildschirm. Kurze Ladezeiten, auch unterwegs.", side: "Auf Handy, Tablet und Laptop geprüft, bevor die Seite online geht.", screen: "img/handy-scroll.webp" },
+
+  projects: {
+    kicker: "Beispielprojekte", title: "So sehen Websites von PNJ aus.",
+    text: "Zwei Beispielseiten aus unserer Werkstatt, mit Kamerafahrt, 3D-Effekten und Terminbuchung. Die Firmen sind für die Vorführung erfunden, die Technik dahinter steckt in jeder Website, die wir bauen.",
+    items: [
+      { name: "KORVAN Bau", branch: "Bauunternehmen · Erlebnis-Seite", img: "img/erlebnis-1.webp", phone: "img/karten/web-12.webp", tags: ["Kamerafahrt", "Haus baut sich selbst", "Projekt-Collage"] },
+      { name: "SALVIA", branch: "Kosmetik & Wellness · Erlebnis-Seite", img: "img/erlebnis-2.webp", phone: "img/karten/web-02.webp", tags: ["Ruhige Bildwelt", "Terminbuchung", "Preisliste"] }
+    ],
+    note: "Beispielprojekte mit erfundenen Firmennamen. Ihr Projekt zeigen wir hier gern, wenn Sie zustimmen."
+  },
+
+  publish: {
+    kicker: "Veröffentlichung", title: ["Fertig heißt bei uns:", "online."],
+    text: "Viele Anbieter liefern eine Datei und lassen Sie mit der Technik allein. Wir erledigen alles, was zwischen fertigem Design und Ihrer Adresse im Internet liegt.",
+    items: [["Domain", "Neu registriert oder Ihre bestehende übernommen"], ["DNS-Einträge", "Ihre Adresse zeigt auf die neue Website, mit und ohne www"], ["SSL-Verschlüsselung", "Das Schloss im Browser: https statt http"], ["Schnelles Hosting", "Ihre Seite lädt zügig, auch am Handy unterwegs"], ["Impressum & Datenschutz", "Als eigene Seiten eingerichtet und verlinkt"], ["Google", "Sitemap eingereicht, Vorschaubild für WhatsApp und Co."], ["Letzter Test", "Auf Handy, Tablet und Laptop geprüft"]],
+    trust: [["Festpreis", "Sie kennen den Preis, bevor die Arbeit beginnt. Kein Kleingedrucktes."], ["Test-Link", "Sie sehen alles vorher und prüfen in Ruhe, nur für Sie."], ["Ihr Ja zählt", "Online geht Ihre Website erst, wenn Sie zustimmen."], ["Ein Ansprechpartner", "Persönlich betreut, vom ersten Gespräch bis nach dem Start."]]
+  },
+
+  packages: {
+    kicker: "Pakete", title: "Website erstellen lassen. Zum Festpreis.", text: "Jedes Paket enthält Konzept, Design, Entwicklung und die Veröffentlichung unter Ihrer Domain.",
+    toggle: ["Website", "Website + KI-Mitarbeiter"], kiLine: "+ KI-Mitarbeiter 499,99 € im Monat",
+    items: [
+      { name: "Start", price: "490 €", for: "Für Betriebe ohne oder mit veralteter Website.", points: ["Eigenes Design für Handy und Laptop", "Ihre Fotos, passend bearbeitet", "Angebot, Öffnungszeiten, Kontakt, Anfahrt", "Domain, Hosting und SSL eingerichtet", "Test-Link vor dem Start"], button: "Start anfragen" },
+      { name: "Plus", price: "990 €", band: "Für die meisten Betriebe", for: "Für Betriebe, die online Termine oder Anfragen wollen.", points: ["Alles aus Start", "Terminbuchung, Reservierung oder Anfrage", "Speisekarte oder Preisliste zum Blättern", "Google-Unternehmensprofil eingerichtet"], button: "Plus anfragen" },
+      { name: "Premium", price: "1.990 €", for: "Für Betriebe, die auffallen wollen wie kein anderer im Ort.", points: ["Alles aus Plus", "Erlebnis-Seite: Tour durch Ihren Laden oder 3D-Film", "Eigene Bilder und Visuals", "Persönliche Gestaltung jedes Details"], button: "Premium anfragen" }
+    ],
+    note: "Einmalpreise. Laufende Kosten für Domain und Hosting nennen wir Ihnen vorher im Vorschlag. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet."
+  },
+
+  faq: [
+    ["Was kostet es, eine Website erstellen zu lassen?", "Start 490 €, Plus 990 €, Premium 1.990 €, jeweils einmalig. Den genauen Umfang und mögliche laufende Kosten für Domain und Hosting nennen wir Ihnen im Vorschlag, bevor die Arbeit beginnt."],
+    ["Kümmern Sie sich auch um Domain und Hosting?", "Ja. Wir registrieren Ihre Wunsch-Domain oder übernehmen Ihre bestehende, richten Hosting und SSL-Verschlüsselung ein und verbinden alles. Sie müssen sich um nichts Technisches kümmern."],
+    ["Ich habe schon eine Domain. Geht das?", "Ja. Ihre Domain bleibt Ihre. Wir verbinden sie mit der neuen Website und stellen die Einträge so ein, dass bestehende E-Mail-Postfächer weiter funktionieren."],
+    ["Sehe ich die Website, bevor sie online geht?", "Ja. Sie bekommen einen Test-Link und prüfen alles in Ruhe auf Handy und Laptop. Online geht die Website erst mit Ihrer Freigabe."],
+    ["Brauche ich eigene Fotos und Texte?", "Echte Fotos Ihres Betriebs wirken am stärksten. Die Texte schreiben wir mit Ihnen zusammen. Wenn Sie keine Fotos haben, klären wir im Gespräch, wie sie entstehen."],
+    ["Kann ich später etwas ändern lassen?", "Ja. Neue Preise, Öffnungszeiten oder Fotos bauen wir schnell ein. Wir bleiben auch nach dem Start Ihr Ansprechpartner."]
+  ],
+
+  card: { front: "img/karte-vorne.webp", back: "img/karte-hinten.webp", hint: "Tippen zum Umdrehen" },
+
+  contact: {
+    kicker: "Kontakt", title: ["Lassen Sie uns Ihre", "(Website)", "bauen."],
+    text: "Schreiben Sie uns kurz, was Sie sich wünschen. Wir antworten persönlich mit einem Vorschlag für Ihren Betrieb. Unverbindlich.",
+    points: ["Ein ehrlicher Blick auf Ihren heutigen Auftritt", "Ein konkreter Vorschlag", "Ein fester Preis, bevor etwas beginnt"]
+  },
+
+  chat: {
+    title: "PNJ-Assistent", sub: "KI, antwortet automatisch", endpoint: "/api/chat",
+    hello: "Guten Tag! Ich bin der KI-Assistent von PNJ Digital und beantworte Ihre Fragen zu Websites, Domain und unseren KI-Mitarbeitern.",
+    suggestions: ["Was kostet eine Website?", "Kümmern Sie sich auch um die Domain?", "Wie läuft ein Projekt ab?"],
+    note: "Automatischer KI-Assistent. Ihre Nachrichten gehen zur Beantwortung an unseren KI-Anbieter. Bitte keine sensiblen Daten eingeben."
+  },
+
+  legal: [["Impressum", "https://pnj-digital.de/impressum"], ["Datenschutz", "https://pnj-digital.de/datenschutz"]],
+  footer: "© 2026 PNJ Digital"
+};
+
+/* ===================== Engine ===================== */
+const C = CONFIG, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, a, b) => clamp((t - a) / (b - a)), smooth = t => t * t * (3 - 2 * t);
+const mailto = (subj) => `mailto:${C.mail}?subject=${encodeURIComponent(subj)}`;
+const P = ' <span class="p">→</span>';
+// Text in Buchstaben teilen; (Klammer) wird kursiv-gold
+const chroma = (txt) => { let i = 0; return esc(txt).split(" ").map(w => {
+  const k = /^\(.*\)?$|^\(/.test(w) ? " klammer" : "";
+  return `<span class="w${k}">${[...w].map(ch => `<span class="z" style="--i:${i++}">${ch}</span>`).join("")}</span>`; }).join(" "); };
+const arrow = '<span class="pfeil">→</span>';
+
+/* ---------- Markup ---------- */
+$("#nav").innerHTML = `<a class="logo" href="#top" aria-label="${esc(C.brand)}"><img src="${esc(C.logo)}" alt="${esc(C.brand)}" width="70" height="30"></a>
+  <ul>${C.nav.map(([t, h]) => `<li><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>
+  <a class="glas" href="${mailto("Projekt anfragen")}">${esc(C.cta)}${P}</a>`;
+
+const PR = C.projects, H = C.hero, S = C.steps, X = C.experience, K = C.ki, D = C.device, PB = C.publish, PK = C.packages, KT = C.contact;
+$("#inhalt").innerHTML = `
+<section class="hero" id="top" data-forms="scatter@center,cylinder@center,grid@left">
+  <div class="buehne">
+    <h1 class="titel h-links chroma" id="hL">${chroma(H.left)}</h1>
+    <p class="titel h-rechts chroma" id="hR" aria-hidden="true">${chroma(H.right.join(" "))}</p>
+    <div class="h-unten" id="hU">
+      <div><div class="dach">${esc(H.kicker)}</div><p>${esc(H.text)}</p></div>
+      <p class="mitte leise">${esc(H.middle)}<br><b style="color:var(--gold);font-weight:500">${esc(H.price)}</b></p>
+      <div class="knopfreihe"><a class="glas gold-knopf" href="${mailto("Projekt anfragen")}">${esc(C.cta)}${P}</a><a class="link-p" href="#ablauf">So arbeiten wir →</a></div>
+    </div>
+    <div class="h-zwei" id="hZ"><span class="kicker">${esc(H.second.kicker)}</span><h2 class="titel">${esc(H.second.title)}</h2><p>${esc(H.second.text)}</p>
+      <div class="chips">${H.second.chips.map(c => `<span class="pille">${esc(c)}</span>`).join("")}</div><a class="glas" href="#leistungen">Alle Leistungen${P}</a></div>
+    <div class="scroll-hinweis" id="hS">Scrollen</div>
+  </div>
+</section>
+
+<section class="liste" id="leistungen" style="--n:${C.services.length}" data-forms="${C.services.map(s => s.form + "@right").join(",")}">
+  <div class="buehne">
+    <div><span class="kicker">Leistungen · ${C.services.length} Bausteine</span>
+      <ol class="l-eintraege" id="lListe" style="margin-top:18px">${C.services.map(s => `<li><span class="pfeil">→</span>${esc(s.title)}</li>`).join("")}</ol>
+      <div class="l-detail" id="lDetail" aria-live="polite"></div></div>
+    <div></div>
+  </div>
+</section>
+
+<section class="kinetik" data-forms="stack@center" aria-label="${esc(C.kinetic.join(" "))}">
+  <div class="buehne"><div class="k-zeile" id="kZeile" aria-hidden="true">${C.kinetic.map(w => w.startsWith("(") ? `<span class="klammer">${esc(w)}</span>` : esc(w)).join(" ")}</div></div>
+</section>
+
+<section class="sek" id="ablauf" data-forms="none">
+  <div class="sek-kopf"><span class="kicker">${esc(S.kicker)}</span><h2 class="titel chroma">${chroma(S.title)}</h2><p>${esc(S.text)}</p></div>
+  <div class="ablauf-raster">
+    <div class="editor" id="editor">
+      <div class="e-leiste"><i></i><i></i><i></i><div class="e-url"><span class="schloss" id="eLock">🔒</span><b id="eUrl">https://</b><span id="eDom">ihr-betrieb.de</span></div><span class="e-status" id="eStat">Idee</span></div>
+      <div class="mini" id="mini">
+        <div class="mini-nav"><span>Ihr Betrieb</span><span><i>Angebot</i><i>Über uns</i><i>Kontakt</i></span></div>
+        <div class="mini-held"><div><h4>${esc(S.mock.title)}</h4><p>Öffnungszeiten · Anfahrt · Angebot</p><span class="mini-knopf">${esc(S.mock.button)}</span></div><div class="mini-bild" style="background-image:url('${esc(S.mock.img)}')"></div></div>
+        <div class="mini-teile" id="miniTeile"><i></i><i></i><i></i></div>
+        <div class="ebene blase" data-e="0">„Wir sind ein kleines Café und möchten endlich online Tische reservieren lassen.“</div>
+        <div class="ebene plan" data-e="1"><span>Start</span><span>Angebot</span><span>Reservierung</span><span>Kontakt</span><span class="preis">Festpreis 990 €</span></div>
+        <div class="ebene farben" data-e="2">${S.mock.swatches.map((s, i) => `<button type="button" data-sw="${i}" style="background:${s[2]}" aria-label="Farbe ${i + 1}"></button>`).join("")}</div>
+        <div class="ebene geraete" data-e="3"><span>✓ Handy</span><span>✓ Tablet</span><span>✓ Laptop</span></div>
+        <div class="ebene toast" data-e="4">Ihre Website ist online ✓</div>
+        <div class="ebene toast" data-e="5">Neue Öffnungszeiten eingebaut ✓</div>
+      </div>
+      <div class="e-spur" id="eSpur">${S.items.map(() => "<i></i>").join("")}</div>
+    </div>
+    <ol class="schritte" id="schritte">${S.items.map((s, i) => `<li data-s="${i}"><span class="nr">${String(i + 1).padStart(2, "0")}</span><h3>${esc(s[0])}<small>${esc(s[1])}</small></h3><p>${esc(s[2])}</p></li>`).join("")}</ol>
+  </div>
+</section>
+
+<section class="sek" id="erlebnis" data-forms="none">
+  <div class="sek-kopf"><span class="kicker">${esc(X.kicker)}</span><p style="margin-top:14px">${esc(X.text)}</p></div>
+  <div class="erlebnis-flaeche" id="erl">
+    <canvas id="gl" aria-label="Bild mit Effekt"></canvas>
+    <h2 class="titel">${X.title.map(esc).join("<br>")}</h2>
+    <div class="regler">
+      <div class="gruppe" role="group" aria-label="Effekt">${["Aus", "Glanz", "Prisma", "Biegen"].map((m, i) => `<button type="button" data-m="${i}" aria-pressed="${i === 2}">${m}</button>`).join("")}</div>
+      <label>Stärke <input type="range" id="glAmt" min="0" max="200" value="120"> <output id="glOut">120 %</output></label>
+    </div>
+    <div class="bild-wahl">${X.images.map((s, i) => `<button type="button" data-b="${i}" aria-pressed="${i === 0}" style="background-image:url('${esc(s)}')" aria-label="Bild ${i + 1}"></button>`).join("")}</div>
+  </div>
+</section>
+
+<section class="sek" id="ki-mitarbeiter" data-forms="none">
+  <div class="ki-raster">
+    <div><span class="kicker">${esc(K.kicker)}</span><h2 class="titel chroma" style="font-size:clamp(38px,4.8vw,74px);margin:.25em 0 .35em">${chroma(K.title[0])}<br>${arrow}${chroma(K.title[1])}</h2><p>${esc(K.text)}</p>
+      <div class="ki-preis"><b>${esc(K.price)}</b><span>${esc(K.per)}</span></div>
+      <a class="glas gold-knopf" href="${mailto("KI-Mitarbeiter anfragen")}">KI-Mitarbeiter anfragen${P}</a></div>
+    <div><p class="leise" style="font-size:14px">${K.tasks.length} Aufgaben zur Wahl · antippen für Details</p>
+      <div class="ki-chips" id="kiChips">${K.tasks.map((t, i) => `<button type="button" class="pille" data-k="${i}" aria-pressed="${i === 0}">${esc(t[0])}</button>`).join("")}</div>
+      <div class="chatfenster" id="kiChat" aria-live="polite"></div></div>
+  </div>
+  <div class="rechnung"><span class="kicker">Beispielrechnung</span><h3 class="titel" style="font-size:clamp(32px,3.6vw,54px);margin-top:.3em">${esc(K.calc.title)}</h3>
+    <div class="balken" id="balken">${K.calc.rows.map(r => `<div class="zeile${r[4] ? " pnj" : ""}"><span>${esc(r[0])}</span><small>${esc(r[1])}</small><b>${esc(r[3])}</b><div class="spur"><i data-w="${r[2]}"></i></div></div>`).join("")}</div>
+    <div class="spar">${K.calc.savings.map(s => `<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join("")}</div>
+    <p class="fuss">${esc(K.calc.note)}</p></div>
+</section>
+
+<section class="sek geraet" data-forms="none,trail@left">
+  <div></div>
+  <div class="handy"><div class="bildschirm"><img src="${esc(D.screen)}" alt="Beispiel einer Website auf dem Handy" loading="lazy"></div></div>
+  <div class="seite"><h2 class="titel chroma">${chroma(D.title[0])}<br>${arrow}${chroma(D.title[1])}</h2><p>${esc(D.text)}</p><p class="leise" style="font-size:14px">${esc(D.side)}</p></div>
+</section>
+
+<section class="sek" id="projekte" data-forms="none">
+  <div class="sek-kopf"><span class="kicker">${esc(PR.kicker)}</span><h2 class="titel chroma">${chroma(PR.title)}</h2><p>${esc(PR.text)}</p></div>
+  <div class="projekte">${PR.items.map(p => `<article class="projekt"><div class="bild" style="background-image:url('${esc(p.img)}')"></div><div class="handy-mini" style="background-image:url('${esc(p.phone)}')"></div>
+    <div class="info"><small>${esc(p.branch)}</small><b>${esc(p.name)}</b><div class="tags">${p.tags.map(t => `<span class="pille">${esc(t)}</span>`).join("")}</div></div></article>`).join("")}</div>
+  <p class="fuss">${esc(PR.note)}</p>
+</section>
+
+<section class="sek" id="veroeffentlichung" data-forms="none">
+  <div class="pub-raster">
+    <div><span class="kicker">${esc(PB.kicker)}</span><h2 class="titel chroma" style="margin-top:.3em">${chroma(PB.title[0])}<br>${arrow}${chroma(PB.title[1])}</h2><p style="margin-top:16px">${esc(PB.text)}</p>
+      <div class="pub-chips" id="pubChips">${PB.items.map((p, i) => `<button type="button" class="pille" data-p="${i}" aria-pressed="${i === 0}">${esc(p[0])}</button>`).join("")}</div>
+      <p class="pub-info" id="pubInfo" aria-live="polite"></p></div>
+    <div class="dunkelkarte"><span class="adresse"><span style="color:#7fe0a8">🔒</span> https://ihr-betrieb.de</span><div class="miniring" id="miniring"></div><span class="online">Online</span></div>
+  </div>
+  <div class="vertrauen">${PB.trust.map(t => `<div><b>${esc(t[0])}</b><span>${esc(t[1])}</span></div>`).join("")}</div>
+</section>
+
+<section class="sek" id="pakete" data-forms="none">
+  <div class="sek-kopf"><span class="kicker">${esc(PK.kicker)}</span><h2 class="titel chroma">${chroma(PK.title)}</h2><p>${esc(PK.text)}</p></div>
+  <div class="umschalter" role="group" aria-label="Ansicht">${PK.toggle.map((t, i) => `<button type="button" data-t="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("")}</div>
+  <div class="pakete" id="paketListe">${PK.items.map(p => `<article class="paket${p.band ? " top" : ""}">${p.band ? `<span class="band">${esc(p.band)}</span>` : ""}
+    <h3>${esc(p.name)}</h3><div class="preis">${esc(p.price)}<small>einmalig</small></div><span class="ki-zusatz">${esc(PK.kiLine)}</span><p>${esc(p.for)}</p>
+    <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul><a class="glas${p.band ? " gold-knopf" : ""}" href="${mailto("Anfrage Paket " + p.name)}">${esc(p.button)}${P}</a></article>`).join("")}</div>
+  <p class="fuss">${esc(PK.note)}</p>
+</section>
+
+<section class="sek" id="fragen" data-forms="none">
+  <div class="sek-kopf"><span class="kicker">Fragen</span><h2 class="titel chroma">${chroma("Häufige Fragen")}</h2></div>
+  <div class="fragen">${C.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</section>
+
+<section class="sek karte-sek" data-forms="none">
+  <div class="flip" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Visitenkarte umdrehen"><div class="flip-innen"><img src="${esc(C.card.front)}" alt="Visitenkarte PNJ Digital, Vorderseite" loading="lazy"><img src="${esc(C.card.back)}" alt="Visitenkarte PNJ Digital, Rückseite" loading="lazy"></div></div>
+  <p class="leise" style="font-size:13px;letter-spacing:.2em;text-transform:uppercase">${esc(C.card.hint)}</p>
+</section>
+
+<section class="sek schluss" id="kontakt" data-forms="frame@center">
+  <div><span class="kicker">${esc(KT.kicker)}</span><h2 class="titel chroma" style="margin-top:.3em">${chroma(KT.title.join(" "))}</h2><p>${esc(KT.text)}</p>
+    <a class="glas gold-knopf" href="${mailto("Projekt anfragen")}">E-Mail an ${esc(C.mail)}${P}</a>
+    <ul class="haken">${KT.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>
+</section>`;
+
+$("#fuss").innerHTML = `<div class="f-marke"><div class="zeichen"><img src="${esc(C.logo)}" alt=""></div><div class="wort">${esc(C.brand)}</div></div>
+  <div class="f-zeile"><nav aria-label="Fußnavigation">${C.nav.map(([t, h]) => `<a href="${h}">${esc(t)}</a>`).join("")}</nav>
+  <span><a href="mailto:${esc(C.mail)}">${esc(C.mail)}</a> · <a href="tel:${esc(C.phone[1])}">${esc(C.phone[0])}</a></span>
+  <span>${C.legal.map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(" · ")} · ${esc(C.footer)}</span></div>`;
+
+/* ---------- Chroma-Schrift einblenden ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .25 });
+$$(".chroma,.projekt").forEach(el => io.observe(el));
+
+/* ---------- 3D-Karten ---------- */
+const deck = $("#deck"), mob = () => innerWidth < 900;
+const NK = Math.min(C.cards.length, mob() ? 18 : 30);
+const cards = C.cards.slice(0, NK).map(src => { const d = document.createElement("div"); d.className = "karte"; d.style.backgroundImage = `url("${src}")`; deck.appendChild(d); return d; });
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const R = cards.map(() => [rnd(), rnd(), rnd(), rnd(), rnd(), rnd()]);
+const KEYS = ["ax", "ay", "gx", "gy", "gz", "x", "y", "z", "rx", "ry", "rz", "s", "o"];
+const cur = cards.map(() => ({ ax: 0, ay: 0, gx: 0, gy: 0, gz: 0, x: 0, y: 0, z: -2000, rx: 0, ry: 0, rz: 0, s: .4, o: 0 }));
+let W = innerWidth, Hh = innerHeight, mx = 0, my = 0, kw = 150;
+const F = {   // Formationen: (Kartenindex, Anzahl, Zeit, Zufall) → Lage
+  scatter(i, n, T, r){ return { gx: my * 6, gy: mx * 9, x: (r[0] - .5) * W * 1.05, y: (r[1] - .5) * Hh * 1.05 + Math.sin(T * .6 + i) * 14, z: r[2] * 520 - 380, rx: (r[3] - .5) * 70, ry: (r[4] - .5) * 80, rz: (r[5] - .5) * 60, s: .55 + r[2] * .5, o: 1 }; },
+  cylinder(i, n, T){ const a = i / n * 360, Rr = Math.max(n * kw * .62 / (2 * Math.PI), kw * 1.4); return { gx: -10, gy: (T * 16) % 360, x: Math.sin(a * Math.PI / 180) * Rr, y: (i % 2 ? .06 : -.06) * kw, z: Math.cos(a * Math.PI / 180) * Rr, ry: a, s: 1.05, o: 1 }; },
+  carousel(i, n, T){ const a = i / n * 360, Rr = Math.min(W * .3, 420); return { gx: 8, gy: (T * 10) % 360, x: Math.sin(a * Math.PI / 180) * Rr, z: Math.cos(a * Math.PI / 180) * Rr, ry: a, s: .9, o: 1 }; },
+  grid(i, n, T){ const cols = 6, c = i % cols, rw = Math.floor(i / cols), rows = Math.ceil(n / cols); return { gx: 52, gz: -26, x: (c - (cols - 1) / 2) * kw * 1.12, y: (rw - (rows - 1) / 2) * kw * 1.45 + ((T * 18) % (kw * 1.45)) * 0, z: 0, s: 1, o: 1 }; },
+  ring(i, n, T){ const inner = i % 2, a = (i / n * 360) * Math.PI / 180, rr = (inner ? .55 : 1) * Math.min(W * .2, 260); return { gx: 14, gz: (T * 12) % 360, x: Math.cos(a) * rr, y: Math.sin(a) * rr, rz: a * 180 / Math.PI + 90, s: inner ? .42 : .55, o: 1 }; },
+  roll(i, n, T){ const k = Math.floor(T / 2.4) % n, d = (i - k + n) % n; return d === 0 ? { x: 0, y: 0, z: 60, rx: 0, s: 2.3, o: 1 } : d < 5 ? { x: d * 14, y: -d * 12, z: -d * 60, rz: d * 2.5, s: 2.3, o: 1 - d * .18 } : { y: -Hh * .2, z: -900, s: 1.4, o: 0 }; },
+  field(i, n, T, r){ return { gy: (T * 9) % 360, gx: 12, x: (r[0] - .5) * Math.min(W * .5, 640), y: (r[1] - .5) * Hh * .75, z: (r[2] - .5) * 700, rx: (r[3] - .5) * 30, ry: -(T * 9) % 360, s: .34, o: 1 }; },
+  stack(i, n, T){ const m = Math.min(n, 12), j = i % m; return i >= m ? { z: -600, s: 1.2, o: 0 } : { x: (j - m / 2) * 9, y: Math.sin(T + j) * 3, z: j * 3, rz: (j - m / 2) * 3.4 + Math.sin(T * .7) * 2, ry: -8, s: 1.45, o: 1 }; },
+  trail(i, n, T){ const u = ((i / n) + T * .025) % 1; return { x: lerp(-W * .02, W * .26, u), y: lerp(Hh * .28, -Hh * .3, u), z: lerp(220, -1400, u), ry: 28, rx: -6, s: 1, o: clamp(u * 6) * clamp((1 - u) * 3) }; },
+  frame(i, n, T, r){ const o = F.scatter(i, n, T, r), side = i % 2 ? 1 : -1; o.x = side * (mob() ? W * .66 + r[0] * 70 : W * .3 + r[0] * W * .22); o.z = r[2] * 300 - 420; o.s = .5 + r[2] * .35; return o; },
+  none(i, n, T, r){ return { x: (r[0] - .5) * W * 1.3, y: (r[1] - .5) * Hh * 1.3, z: -1200, rx: (r[3] - .5) * 60, rz: (r[5] - .5) * 40, s: .6, o: 0 }; }
+};
+const GS = { grid: .55, carousel: .75, field: .8, cylinder: .8, ring: .9 };   // Maßstab, wenn die Formation neben Text steht
+const shape = (form, i, T) => { const [name, side] = form.split("@"), o = Object.assign({ ax: 0, ay: 0, gx: 0, gy: 0, gz: 0, x: 0, y: 0, z: 0, rx: 0, ry: 0, rz: 0, s: 1, o: 1 }, (F[name] || F.none)(i, NK, T, R[i]));
+  const g = mob() ? .72 : side && side !== "center" ? (GS[name] || .8) : 1; o.x *= g; o.y *= g; o.z *= g; o.s *= g;
+  if (mob()) o.ay = side && side !== "center" ? Hh * .2 : 0; else o.ax = side === "left" ? -W * .24 : side === "right" ? W * .24 : 0;
+  return o; };
+let keys = [];   // Schlüsselbilder: Scrollposition → Formation
+function measure(){ W = innerWidth; Hh = innerHeight; kw = clamp(W * .1, 84, 168); deck.style.setProperty("--kw", kw + "px"); keys = [];
+  $$("[data-forms]").forEach(el => { const fs = el.dataset.forms.split(","), top = el.offsetTop, h = el.offsetHeight, a = top - Hh * .45, b = top + h - Hh * .65;
+    if (fs.length === 1) [.12, .88].forEach(u => keys.push({ y: lerp(a, b, u), f: fs[0], el }));   // eine Formation hält über die ganze Sektion
+    else fs.forEach((f, j) => keys.push({ y: lerp(a, b, (j + .5) / fs.length), f, el })); });
+  keys.sort((p, q) => p.y - q.y); }
+addEventListener("resize", measure); addEventListener("load", measure); measure();
+addEventListener("pointermove", e => { mx = e.clientX / W - .5; my = e.clientY / Hh - .5; }, { passive: true });
+const norm = a => ((a % 360) + 540) % 360 - 180;
+
+/* ---------- Leistungs-Liste ---------- */
+const lItems = $$("#lListe li"); let lAct = -1;
+function setService(i){ if (i === lAct) return; lAct = i; lItems.forEach((li, k) => li.classList.toggle("an", k === i)); const s = C.services[i], d = $("#lDetail");
+  d.innerHTML = `<span class="nr">${String(i + 1).padStart(2, "0")} / ${String(C.services.length).padStart(2, "0")}</span><p>${esc(s.text)}</p><ul>${s.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>`;
+  d.classList.remove("wechsel"); void d.offsetWidth; d.classList.add("wechsel"); }
+setService(0);
+
+/* ---------- Bild-Schleife ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sy = scrollY, t0 = performance.now();
+function frame(now){
+  const T = (now - t0) / 1000; sy = lerp(sy, scrollY, .12); const c = sy + Hh / 2;
+  // Formation bestimmen
+  let A = keys[0], B = keys[0], t = 0;
+  for (let k = 0; k < keys.length; k++){ if (keys[k].y <= c) A = keys[k]; if (keys[k].y > c){ B = keys[k]; break; } B = keys[k]; }
+  if (A !== B) t = smooth(seg((c - A.y) / (B.y - A.y), .3, .7));
+  for (let i = 0; i < NK; i++){
+    const a = shape(A.f, i, T), b = shape(B.f, i, T), q = cur[i], k = reduce ? 1 : .075 + R[i][0] * .05;
+    for (const key of KEYS){ let v = lerp(a[key], b[key], t);
+      if (key === "gy" || key === "gz" || key === "ry"){ q[key] += norm(v - q[key]) * k; } else q[key] += (v - q[key]) * k; }
+    const el = cards[i];
+    el.style.opacity = q.o.toFixed(3);
+    el.style.transform = `translate3d(${(q.ax).toFixed(1)}px,${(q.ay).toFixed(1)}px,0) rotateX(${q.gx.toFixed(2)}deg) rotateY(${q.gy.toFixed(2)}deg) rotateZ(${q.gz.toFixed(2)}deg) translate3d(${q.x.toFixed(1)}px,${q.y.toFixed(1)}px,${q.z.toFixed(1)}px) rotateX(${q.rx.toFixed(2)}deg) rotateY(${q.ry.toFixed(2)}deg) rotateZ(${q.rz.toFixed(2)}deg) scale(${q.s.toFixed(3)})`;
+  }
+  // Hero: Titel gehen auseinander, zweiter Text kommt
+  const hero = $(".hero"), hp = clamp((sy - hero.offsetTop) / (hero.offsetHeight - Hh));
+  const out = seg(hp, .12, .36);
+  $("#hL").style.transform = `translate(${-out * 30}vw, ${-out * 6}vh)`; $("#hL").style.opacity = 1 - out;
+  $("#hR").style.transform = `translate(${out * 30}vw, ${out * 6}vh)`; $("#hR").style.opacity = 1 - out;
+  $("#hU").style.opacity = 1 - seg(hp, .05, .22); $("#hS").style.opacity = 1 - seg(hp, 0, .08);
+  const two = seg(hp, .66, .8); $("#hZ").style.opacity = two; $("#hZ").style.pointerEvents = two > .5 ? "auto" : "none";
+  // Liste: aktiver Eintrag folgt den Schlüsselbildern
+  const L = $("#leistungen"); if (c > L.offsetTop - Hh * .5 && c < L.offsetTop + L.offsetHeight){ const lp = clamp((sy + Hh / 2 - (L.offsetTop - Hh * .45)) / (L.offsetHeight - Hh * .2)); setService(Math.min(C.services.length - 1, Math.floor(lp * C.services.length))); }
+  // Kinetik-Zeile läuft durch
+  const kz = $("#kZeile"), ks = kz.closest(".kinetik"), kp = clamp((sy - ks.offsetTop) / (ks.offsetHeight - Hh));
+  kz.style.transform = `translateX(${lerp(Math.min(W * .5, 700), -(kz.scrollWidth - W * .5), kp)}px)`; kz.style.setProperty("--kb", (Math.abs(Math.sin(T * 1.4)) * 3).toFixed(1) + "px");
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- Ablauf: Editor folgt den Schritten ---------- */
+const stepEls = $$("#schritte li"), mini = $("#mini");
+const stat = ["Idee", "Plan", "Design", "Test-Link", "Online", "Betreut"];
+function setStep(i){
+  stepEls.forEach((li, k) => li.classList.toggle("an", k === i));
+  $$("#mini .ebene").forEach(e => e.classList.toggle("an", +e.dataset.e === i));
+  $$("#eSpur i").forEach((e, k) => e.classList.toggle("an", k <= i));
+  $("#eStat").textContent = stat[i]; $("#eStat").style.background = i >= 4 ? "rgba(127,224,168,.18)" : ""; $("#eStat").style.color = i >= 4 ? "#7fe0a8" : "";
+  $("#eLock").style.opacity = i >= 4 ? 1 : 0; $("#eDom").textContent = i === 3 ? "test.pnj-digital.de/ihr-betrieb" : "ihr-betrieb.de";
+  $$("#miniTeile i").forEach((e, k) => e.style.transform = `scaleX(${i >= 1 ? 1 : .25 + k * .2})`);
+}
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setStep(+e.target.dataset.s); }), { rootMargin: "-45% 0px -45% 0px" });
+stepEls.forEach(li => sio.observe(li)); setStep(0);
+$("#mini").addEventListener("click", e => { const b = e.target.closest("[data-sw]"); if (!b) return; const s = S.mock.swatches[+b.dataset.sw];
+  mini.style.setProperty("--m-bg", s[0]); mini.style.setProperty("--m-ink", s[1]); mini.style.setProperty("--m-ak", s[2]); });
+
+/* ---------- Erlebnis: WebGL-Verzerrung (Aus, Glanz, Prisma, Biegen) ---------- */
+(() => {
+  const cv = $("#gl"), gl = cv.getContext("webgl", { premultipliedAlpha: false }); let mode = 2, amt = 1.2, img = new Image(), tex, mouse = [.5, .5], vis = false;
+  const bg = () => { cv.style.background = `center/cover url("${img.src}")`; };
+  if (!gl){ img.src = X.images[0]; bg(); return; }
+  const vs = "attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}";
+  const fs = `precision mediump float;varying vec2 v;uniform sampler2D t;uniform float m,a,T,ar,ir;uniform vec2 mo;
+    vec2 cov(vec2 u){vec2 s=ar>ir?vec2(1.,ir/ar):vec2(ar/ir,1.);return (u-.5)*s+.5;}
+    vec3 tx(vec2 u){return texture2D(t,clamp(cov(u),0.,1.)).rgb;}
+    void main(){vec2 u=v;vec2 c=u-mo;float r=length(c);vec3 col;
+      if(m<.5){col=tx(u);}
+      else if(m<1.5){float k=.012*a;col=vec3(tx(u+vec2(k,0)).r,tx(u).g,tx(u-vec2(k,0)).b);float fl=pow(max(0.,1.-abs(u.y-mo.y)*3.),4.)*.55*a;col+=vec3(1.,.78,.5)*fl*(.6+.4*sin(u.x*40.+T*3.));col+=vec3(1.,.9,.7)*pow(max(0.,1.-r*2.2),3.)*.6*a;}
+      else if(m<2.5){vec2 w=u+vec2(sin(u.y*24.+T*1.6),cos(u.x*20.+T*1.2))*.006*a;float k=(.02+r*.05)*a;col=vec3(tx(w+c*k).r,tx(w).g,tx(w-c*k).b);col+=.08*a*vec3(sin(r*40.-T*3.),sin(r*40.-T*3.+2.),sin(r*40.-T*3.+4.));}
+      else{float k=a*.9;vec2 b=mo+c*(1.-k*.55*exp(-r*r*6.))/(1.+k*.25);col=vec3(tx(b+c*.004*a).r,tx(b).g,tx(b-c*.004*a).b);}
+      gl_FragColor=vec4(col,1.);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = n => gl.getUniformLocation(pr, n); tex = gl.createTexture();
+  const load = src => { img = new Image(); img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); }; img.src = src; };
+  load(X.images[0]);
+  new IntersectionObserver(es => vis = es[0].isIntersecting).observe(cv);
+  cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; });
+  $("#erl").addEventListener("click", e => { const m = e.target.closest("[data-m]"), b = e.target.closest("[data-b]");
+    if (m){ mode = +m.dataset.m; $$("#erl [data-m]").forEach(x => x.setAttribute("aria-pressed", x === m)); }
+    if (b){ load(X.images[+b.dataset.b]); $$("#erl [data-b]").forEach(x => x.setAttribute("aria-pressed", x === b)); } });
+  $("#glAmt").addEventListener("input", e => { amt = e.target.value / 100; $("#glOut").textContent = e.target.value + " %"; });
+  (function draw(now){ if (vis && img.complete && img.naturalWidth){ const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth * d, h = cv.clientHeight * d;
+      if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+      const auto = [.5 + Math.sin(now / 2400) * .18, .5 + Math.cos(now / 3100) * .14];
+      gl.uniform1f(U("m"), mode); gl.uniform1f(U("a"), amt); gl.uniform1f(U("T"), now / 1000); gl.uniform1f(U("ar"), w / h); gl.uniform1f(U("ir"), img.naturalWidth / img.naturalHeight);
+      gl.uniform2f(U("mo"), lerp(auto[0], mouse[0], .7), lerp(auto[1], mouse[1], .7)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+    requestAnimationFrame(draw); })(0);
+})();
+
+/* ---------- KI-Mitarbeiter: Aufgaben + Chat-Vorschau ---------- */
+let kiRun = 0;
+function kiShow(i){ const t = K.tasks[i], run = ++kiRun, box = $("#kiChat");
+  $$("#kiChips .pille").forEach(b => b.setAttribute("aria-pressed", +b.dataset.k === i));
+  box.innerHTML = `<div class="chat-kopf"><b>KI-Mitarbeiter · ${esc(t[0])}</b><span class="verb">aktiv</span></div><div class="msg kunde">${esc(t[3])}</div>`;
+  const pts = t[2].split("|"); let k = 0;
+  const next = () => { if (run !== kiRun) return; const d = document.createElement("div"); d.className = "tippen"; d.innerHTML = "<i></i><i></i><i></i>"; box.appendChild(d);
+    setTimeout(() => { if (run !== kiRun) return; d.remove(); const m = document.createElement("div"); m.className = k === 0 ? "msg ki" : "msg ok"; m.textContent = k === 0 ? t[1] + "." : "✓ " + pts[k - 1]; box.appendChild(m); k++; if (k <= pts.length) setTimeout(next, 450); }, 700); };
+  next(); }
+$("#kiChips").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) kiShow(+b.dataset.k); });
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ kiShow(0); o.disconnect(); } }, { threshold: .3 }).observe($("#kiChat"));
+new IntersectionObserver((es, o) => { if (es[0].isIntersecting){ const mxw = Math.max(...K.calc.rows.map(r => r[2])); $$("#balken .spur i").forEach(i => i.style.width = (i.dataset.w / mxw * 100) + "%"); o.disconnect(); } }, { threshold: .4 }).observe($("#balken"));
+
+/* ---------- Veröffentlichung ---------- */
+const pubShow = i => { $$("#pubChips .pille").forEach(b => b.setAttribute("aria-pressed", +b.dataset.p === i)); $("#pubInfo").innerHTML = `<b>${esc(PB.items[i][0])}:</b> ${esc(PB.items[i][1])}`; };
+$("#pubChips").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b){ pubShow(+b.dataset.p); clearInterval(pubT); } });
+pubShow(0); let pi = 0; const pubT = setInterval(() => pubShow(pi = (pi + 1) % PB.items.length), 2600);
+const ring = $("#miniring"), RN = 18; ring.innerHTML = C.cards.slice(0, RN).map((s, i) => `<i style="background-image:url('${s}');transform:rotateZ(${i / RN * 360}deg) translateY(-150px) rotateX(90deg)"></i>`).join("");
+
+/* ---------- Pakete: Umschalter ---------- */
+$(".umschalter").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (!b) return; $$(".umschalter button").forEach(x => x.setAttribute("aria-pressed", x === b)); $("#paketListe").classList.toggle("mit-ki", b.dataset.t === "1"); });
+
+/* ---------- Visitenkarte ---------- */
+const flip = $("#flip"), turn = () => flip.setAttribute("aria-pressed", flip.getAttribute("aria-pressed") !== "true");
+flip.addEventListener("click", turn); flip.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); turn(); } });
+if (matchMedia("(hover:hover)").matches && !reduce){ flip.addEventListener("pointermove", e => { const r = flip.getBoundingClientRect(); flip.style.setProperty("--nx", ((e.clientX - r.left) / r.width - .5).toFixed(3)); flip.style.setProperty("--ny", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+  flip.addEventListener("pointerleave", () => { flip.style.setProperty("--nx", 0); flip.style.setProperty("--ny", 0); }); }
+
+/* ---------- Chat-Assistent (/api/chat wie auf pnj-digital.de) ---------- */
+(() => {
+  const CH = C.chat, f = $("#cbFenster"), knopf = $("#cbKnopf");
+  f.innerHTML = `<div class="cb-kopf"><div><b>${esc(CH.title)}</b><small>${esc(CH.sub)}</small></div><button type="button" id="cbZu" aria-label="Chat schließen">✕</button></div>
+    <div class="cb-verlauf" id="cbVerlauf"><p class="cb-m cb-ki">${esc(CH.hello)}</p></div>
+    <div class="cb-vorschlaege" id="cbVor">${CH.suggestions.map(s => `<button type="button" class="pille">${esc(s)}</button>`).join("")}</div>
+    <form class="cb-form" id="cbForm"><input id="cbText" maxlength="500" placeholder="Ihre Frage" aria-label="Ihre Frage" autocomplete="off"><button type="submit">Senden</button></form>
+    <p class="cb-hinweis">${esc(CH.note)} <a href="${esc(C.legal[1][1])}" style="text-decoration:underline">Datenschutz</a></p>`;
+  const verlauf = $("#cbVerlauf"), MAIL = C.mail, AUSWEG = `Das kann ich gerade nicht beantworten. Schreiben Sie uns bitte kurz an ${MAIL}, wir melden uns persönlich.`;
+  let gespraech = [], fragen = 0, wartet = false;
+  const blase = (text, wer) => { const p = document.createElement("p"); p.className = "cb-m " + (wer === "ich" ? "cb-ich" : "cb-ki");
+    text.split(MAIL).forEach((t, i, all) => { p.appendChild(document.createTextNode(t)); if (i < all.length - 1){ const a = document.createElement("a"); a.href = "mailto:" + MAIL; a.textContent = MAIL; p.appendChild(a); } });
+    verlauf.appendChild(p); verlauf.scrollTop = verlauf.scrollHeight; };
+  const tippt = an => { const alt = verlauf.querySelector(".cb-tippt"); if (alt) alt.remove(); if (an){ const d = document.createElement("div"); d.className = "cb-tippt"; d.innerHTML = "<i></i><i></i><i></i>"; verlauf.appendChild(d); } };
+  const frage = text => { text = (text || "").trim().slice(0, 500); if (!text || wartet) return; $("#cbVor").hidden = true; blase(text, "ich"); $("#cbText").value = "";
+    if (++fragen > 20){ blase(`Für heute haben wir viel besprochen. Schreiben Sie uns gern an ${MAIL}, dann geht es persönlich weiter.`, "ki"); return; }
+    gespraech.push({ role: "user", content: text }); wartet = true; tippt(true);
+    fetch(CH.endpoint, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ messages: gespraech.slice(-16) }) })
+      .then(r => r.json().then(d => ({ ok: r.ok, d }))).then(x => { const t = (x.d && typeof x.d.antwort === "string" && x.d.antwort) || AUSWEG; if (x.ok) gespraech.push({ role: "assistant", content: t }); else gespraech.pop(); tippt(false); blase(t, "ki"); })
+      .catch(() => { gespraech.pop(); tippt(false); blase(AUSWEG, "ki"); }).then(() => { wartet = false; }); };
+  const auf = a => { f.hidden = !a; knopf.setAttribute("aria-expanded", a); if (a && matchMedia("(min-width:640px)").matches) $("#cbText").focus(); };
+  knopf.addEventListener("click", () => auf(f.hidden)); $("#cbZu").addEventListener("click", () => auf(false));
+  f.addEventListener("keydown", e => { if (e.key === "Escape") auf(false); });
+  $("#cbForm").addEventListener("submit", e => { e.preventDefault(); frage($("#cbText").value); });
+  $("#cbVor").addEventListener("click", e => { const b = e.target.closest("button"); if (b) frage(b.textContent); });
+})();
+}
+</script>
+</body>
+</html>
