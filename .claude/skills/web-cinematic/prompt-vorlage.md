@@ -73,3 +73,7 @@ Bilder, alle fotorealistisch:
 - **stamp.texture:** `Photorealistic close-up texture of densely packed pink and red rose petals, even soft light`
 - **Zutaten:** `Photorealistic [bunch of dried lavender | damask rose | frankincense resin and eucalyptus leaves | aloe vera leaf], isolated on a pure white background, no shadow`
 - **Panels:** Gesichtsbehandlung mit Maske, Hot-Stone-Massage, Workshop-Tisch mit Ölen und Kräutern (4:3)
+
+## Shop-Produktbilder (Symbolbilder ohne Marke)
+
+`Photorealistic studio product photo: [one small 15 ml amber glass essential oil bottle with white screw cap and a blank plain label with no text | a clear glass facial serum bottle with a pipette dropper, plain without any label | an elegant white cosmetic cream jar, plain without any label | three small clear glass cosmetic ampoules], [passende Zutat daneben, z. B. lavender sprigs], soft warm off-white background, soft natural shadow, centered, square`

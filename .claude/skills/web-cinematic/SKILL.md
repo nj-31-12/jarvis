@@ -20,7 +20,8 @@ die Strichzeichnung des durchsichtigen Gebäudes in den Panels, wie im Video.
 
 Startpunkt ist **immer** `vorlage/index.html`. Das ist eine Engine: alle
 Inhalte stehen im Block `CONFIG`. Fertige Beispiele: `webseiten/korvan/`
-(Bau) und `webseiten/salvia/` (Kosmetik & Naturheilpraxis).
+(Bau), `webseiten/salvia/` (Wellness-Demo) und `webseiten/wedelhochzwei/`
+(echter Kunde mit Auftrag: Kundenfotos, Shop mit Partner-Links, Terminbuchung).
 
 ## Die Choreografie (fest, so wie im Video)
 
@@ -35,7 +36,9 @@ Inhalte stehen im Block `CONFIG`. Fertige Beispiele: `webseiten/korvan/`
 | 83–100 % | Fahrzeug kippt, Ladung fällt auf einen Haufen, fliegt hoch und baut das Stempel-Wort in Ziegeltextur | `film.cargo`, `film.stamp` |
 | danach | Schräge orange/weiße Panels fahren seitlich, das Fahrzeug fährt mit. Durchsichtiges Haus baut sich Etage für Etage (ohne Menschen), Materialien mit Herkunft fliegen ein, Zahlen zählen hoch | `panels` |
 | danach | Schräge Projekt-Collage fliegt herein, Fahrzeug fährt hinaus | `projects` |
-| Ende | Kontakt "Projekt starten" mit Foto, Formular, Riesen-Schriftzug | `contact` |
+| optional | **Shop:** Bestseller je Partner mit Tabs, Partner-Box mit Code zum Kopieren, Karten fliegen schräg herein, Kauf über die Partner-/Affiliate-Links des Kunden | `shop` |
+| optional | **Terminbuchung:** Bereich → Behandlung (Dauer, Preis) → Wunschtag → Tageszeit → Daten. Zusammenfassung läuft mit, Anfrage geht als fertige E-Mail an die richtige Praxis | `booking` |
+| Ende | Kontakt mit Foto, Formular (per E-Mail an `sendTo`), Riesen-Schriftzug, Impressum/Datenschutz-Links | `contact`, `legal` |
 
 Für andere Branchen bleibt die Choreografie, nur die Motive wechseln
 (`branchen.md`): Bäckerei = Mehl-Buchstaben zerbrechen, Lastenrad kippt
@@ -76,6 +79,20 @@ sie beauftragt die Seite selbst. Die Demo bekommt einen erfundenen Namen.
 | Icons im Wipe | `home`, `office`, `public`, `leaf`, `drop`, `hands`, `sparkle` | |
 
 Das Stempel-Wort verkleinert sich selbst, wenn es zu lang für die Breite ist.
+
+
+## Shop und Terminbuchung (echte Kunden)
+
+**Shop (`shop`)** für Firmen, die über Partner/Affiliate verkaufen:
+- Nur die **eigenen** Partner-Links und Codes des Kunden verwenden (von seiner Seite übernehmen, z. B. `/onlineshops/`). Nie eigene Links erfinden.
+- Bestseller: echte Produktnamen der Hersteller (recherchieren, im Zweifel weglassen). **Keine erfundenen Preise**: Preis und Verfügbarkeit stehen im Partner-Shop.
+- Produktbilder ohne Herstellerfotos: KI-Symbolbilder ohne Etikett und ohne Logo (Prompt in `prompt-vorlage.md`), im Hinweis als "Symbolbilder" kennzeichnen.
+- Pflicht: Hinweis auf Provision (`disclose`), Links mit `rel="sponsored"` (macht die Engine).
+- Texte ohne Heilversprechen (HWG): Duft, Pflege, Anwendung beschreiben, nicht "heilt", "wirkt gegen".
+
+**Terminbuchung (`booking`)** ohne Server: Die Anfrage wird als fertige E-Mail an die Adresse des gewählten Bereichs vorbereitet, Telefonnummer daneben. Echte Preise und Dauern von der Kundenseite übernehmen. Keine Öffnungszeiten erfinden: dann Tageszeiten (Vormittag, Mittag, Nachmittag, Abend) als Wunschzeit. Stornoregel des Kunden als Pflicht-Häkchen. Für echte Online-Kalender später ein Buchungstool des Kunden verlinken.
+
+**Kunde mit Auftrag:** `kundenbilder.py --erlaubnis` holt seine Fotos, `bilder.py frei` stellt Objekte frei (bei grauem Hintergrund Maske über Farbsättigung, siehe `webseiten/wedelhochzwei`). Seiten echter Firmen nicht als Artifact veröffentlichen, bevor der Kunde sie abgenommen hat; zum Zeigen Screenshots schicken.
 
 ## Ablauf
 
