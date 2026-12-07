@@ -53,3 +53,23 @@ Danach: `bash .claude/skills/web-cinematic/frames.sh film.mp4 frames 150`
 - **cargo:** `Photorealistic single orange-red clay brick, three-quarter view, isolated on a pure white background, no shadow`
 - **stamp.texture:** `Photorealistic frontal close-up texture of an orange-red brick wall with light grey mortar joints, even soft lighting`
 - **Materialien (je ein Bild):** `Photorealistic [stack of grey precast concrete blocks | bundle of steel I-beams and rebar | stack of spruce timber beams | three triple-glazed glass panes], three-quarter view, isolated on a pure white background, no shadow`
+
+## Beispiel: Kosmetik & Naturheilpraxis (so ist `webseiten/salvia` entstanden)
+
+Kurzbefehl:
+> web@ Kosmetik- und Naturheilstudio "Salvia", Altstadt, Altrosa, Lastenrad, Rosenblätter
+
+Bilder, alle fotorealistisch:
+
+- **logo:** `Photorealistic cinematic shot: giant three-dimensional letters spelling "SALVIA" carved from pink Himalayan salt crystal, standing on white gravel in a lavender garden in Provence, cypress trees, soft morning light, centered, 16:9`
+- **site:** `Photorealistic calm spa treatment room with a massage bed, white linen, sheer curtains, morning sunlight, green plants, rolled towels, 16:9`
+- **aerial:** `Photorealistic close-up of a therapist's hands pouring massage oil from an amber dropper bottle onto a back, candles and lavender in the background, warm light, 16:9`
+- **depth.bg (leere Mitte):** `Photorealistic lavender field in Provence at sunset, rows leading to the horizon, open sky in the center, 16:9`
+- **depth.fg (freigestellt):** `Photorealistic tall amber glass dropper bottle with black pipette, golden oil glowing, isolated on a pure white background, no shadow, vertical`
+- **street:** `Photorealistic old town street with half-timbered houses at blue hour, a small cosmetic studio with warm lit shop window, people strolling, 16:9`
+- **wipe.img:** `Photorealistic bright spa reception desk in light oak, dried pampas grass, shelves with amber bottles, warm light, 4:3`
+- **mover:** `Photorealistic exact side view (facing right) of a cream white cargo bike with a wooden front box full of lavender bunches, isolated on a pure white background, no shadow`
+- **cargo:** `Photorealistic single pink rose petal, isolated on a pure white background, no shadow`
+- **stamp.texture:** `Photorealistic close-up texture of densely packed pink and red rose petals, even soft light`
+- **Zutaten:** `Photorealistic [bunch of dried lavender | damask rose | frankincense resin and eucalyptus leaves | aloe vera leaf], isolated on a pure white background, no shadow`
+- **Panels:** Gesichtsbehandlung mit Maske, Hot-Stone-Massage, Workshop-Tisch mit Ölen und Kräutern (4:3)

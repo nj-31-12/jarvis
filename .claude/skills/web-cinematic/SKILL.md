@@ -19,7 +19,8 @@ fotorealistisch (Kundenfotos oder KI), nie gezeichnet. Einzige Ausnahme:
 die Strichzeichnung des durchsichtigen Gebäudes in den Panels, wie im Video.
 
 Startpunkt ist **immer** `vorlage/index.html`. Das ist eine Engine: alle
-Inhalte stehen im Block `CONFIG`. Fertiges Beispiel: `webseiten/korvan/`.
+Inhalte stehen im Block `CONFIG`. Fertige Beispiele: `webseiten/korvan/`
+(Bau) und `webseiten/salvia/` (Kosmetik & Naturheilpraxis).
 
 ## Die Choreografie (fest, so wie im Video)
 
@@ -40,6 +41,41 @@ Für andere Branchen bleibt die Choreografie, nur die Motive wechseln
 (`branchen.md`): Bäckerei = Mehl-Buchstaben zerbrechen, Lastenrad kippt
 Brötchen, die "Was wir backen" bilden; Autohaus = Abschleppwagen lädt
 Reifen ab; Agentur = Rakete wirft Pixel-Würfel ab.
+
+## Andere Nische: so wird übertragen (Beispiel Wellness, `webseiten/salvia/`)
+
+Gibt der Nutzer eine echte Seite als Vorbild (z. B. ein Kosmetik- und
+Naturheilstudio), dann nur **Nische, Leistungen und Stimmung** übernehmen.
+Name, Logo, Fotos, Texte und Personen der echten Firma bleiben draußen, außer
+sie beauftragt die Seite selbst. Die Demo bekommt einen erfundenen Namen.
+
+| Video (Bau) | Wellness (SALVIA) | Regel dahinter |
+|---|---|---|
+| Beton-Buchstaben zerbrechen und fallen | Salzkristall-Buchstaben im Lavendel, Splitter **schweben nach oben** (`breakStyle: "drift"`) | Material der Branche, Bewegung passend zur Stimmung |
+| Baustelle → Luftbild | Behandlungsraum → Hände mit Öl | Anfang → Arbeit |
+| Turm wächst, Name dahinter | Ölflasche wächst vor einem Lavendelfeld | Ein Leitobjekt, hochkant, freigestellt |
+| Kipper-LKW | Lastenrad mit Lavendelkiste (ohne Mulde, Ladung fällt aus der Kiste vorn) | Fahrzeug, das die Firma wirklich hätte |
+| Ziegel bauen "Was wir bauen" | Rosenblätter bauen "Was wir pflegen" in Rosentextur | Ladung = Rohstoff der Branche |
+| Haus baut sich selbst (`iso`) | Foto-Panels + `steps` (Ablauf des Besuchs) | `iso` nur bei Gebäuden |
+| Materialien mit Herkunft | Zutaten mit Herkunft (Lavendel/Provence, Rose/Bulgarien …) | Herkunft nur echt oder als Beispiel markiert |
+| Kontakt "Projekt starten" | "Termin buchen" | Ziel-Handlung der Branche |
+
+## CONFIG-Schalter für andere Nischen
+
+| Schalter | Wirkung | Beispiel |
+|---|---|---|
+| `fonts: {css, display, wide, text}` | Google-Fonts-Link und Schriften | Cormorant Garamond + Jost |
+| `fonts.wideStretch / wideWeight / wideCase` | Breite Titel abschalten für Serifen | `"100%"`, `600`, `"none"` |
+| `colors.stampEdge` | Kantenfarbe der Stempel-Schrift | `#b77f8a` |
+| `film.breakStyle` | `"fall"` (Bruch, Staub) oder `"drift"` (Splitter schweben weich nach oben) | Bau: fall, Wellness: drift |
+| `film.breakZone` | senkrechter Bereich des Logos, der zerbricht (Anteil der Höhe) | `[.3, .8]` |
+| `mover.chassis` allein (ohne `bed`) | Fahrzeug ohne Kippmulde, Ladung fällt einfach heraus | Lastenrad, Roller |
+| `mover.lip: [x, y]` | Stelle, an der die Ladung herausfällt (Anteil der Bildgröße) | `[.62, .3]` |
+| `mover.pile` | Haufen hinter (`-1`) oder vor (`1`) dem Fahrzeug | `1` |
+| `mover.width` | Größe des Fahrzeugs | `"clamp(160px,22vw,330px)"` |
+| Icons im Wipe | `home`, `office`, `public`, `leaf`, `drop`, `hands`, `sparkle` | |
+
+Das Stempel-Wort verkleinert sich selbst, wenn es zu lang für die Breite ist.
 
 ## Ablauf
 
@@ -119,7 +155,7 @@ Ansehen und prüfen:
 - [ ] keine Konsolenfehler, `scrollWidth == innerWidth`
 - [ ] Abriss zeigt Bruchstücke nur im Schriftzug, darunter das nächste Foto
 - [ ] Wort steht hinter dem Turm, Flug landet weiß, dann Straße
-- [ ] Ladung bildet das Wort, danach Textur-Schrift sichtbar
+- [ ] Ladung bildet das Wort, danach Textur-Schrift sichtbar und nicht abgeschnitten
 - [ ] Panels bewegen sich, Haus zeichnet sich, Materialien fliegen ein
 - [ ] Handy: Logo ganz sichtbar, Texte nicht abgeschnitten
 

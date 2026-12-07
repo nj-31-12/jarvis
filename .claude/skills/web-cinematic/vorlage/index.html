@@ -7,7 +7,7 @@
 <meta name="description" content="KORVAN plant und baut Wohn-, Gewerbe- und öffentliche Gebäude. Vom Konzept bis zur Schlüsselübergabe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <!--
   web-cinematic · Engine v3 (Choreografie wie im Referenz-Video)
   ==============================================================
@@ -39,7 +39,7 @@
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
   .eyebrow{font:600 11px/1.3 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-  .wide{font-family:var(--wide);font-stretch:125%;font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+  .wide{font-family:var(--wide);font-stretch:var(--wide-stretch,125%);font-weight:var(--wide-weight,800);text-transform:var(--wide-case,uppercase);line-height:1.02;letter-spacing:.01em}
   .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 20px;font:600 14px var(--font);cursor:pointer;min-height:44px;transition:background .25s,transform .25s}
   .btn:hover{background:var(--accent-2);transform:translateY(-2px)}
   .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
@@ -82,7 +82,7 @@
   .build-head{position:absolute;left:clamp(18px,5vw,72px);top:16vh;opacity:0}
   .build-head h2{font-size:clamp(26px,3.4vw,48px);margin-top:.3em}
   .build-head p{color:var(--muted);max-width:44ch;margin-top:10px}
-  .stamp{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:calc(var(--road) + 3vh);font-family:var(--display);font-size:clamp(64px,13.5vw,250px);line-height:.86;text-transform:uppercase;white-space:nowrap;color:transparent;background-size:auto 60%;background-position:center;-webkit-background-clip:text;background-clip:text;opacity:0;filter:drop-shadow(3px 4px 0 #7a2c0c) drop-shadow(8px 14px 18px rgba(0,0,0,.25))}
+  .stamp{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:calc(var(--road) + 3vh);font-family:var(--display);font-size:clamp(64px,13.5vw,250px);line-height:.86;text-transform:uppercase;white-space:nowrap;color:transparent;background-size:auto 60%;background-position:center;-webkit-background-clip:text;background-clip:text;opacity:0;filter:drop-shadow(3px 4px 0 var(--stamp-edge,#7a2c0c)) drop-shadow(8px 14px 18px rgba(0,0,0,.25))}
   @media (max-width:860px){.wipe-text{width:auto;right:18px;top:14vh;transform:none}.lobby{width:100%;top:auto;height:46%}.stamp{font-size:15vw}}
 
   /* Straße + Fahrzeug */
@@ -189,6 +189,7 @@
    ===================================================================== */
 const CONFIG = {
   brand: "KORVAN",
+  // fonts (optional): { css: "Google-Fonts-URL", display: "'Cormorant Garamond', serif", wide: "...", text: "...", wideStretch: "100%", wideWeight: 600, wideCase: "none" }
   colors: { accent: "#d9531c", accent2: "#a63f12", bg: "#f4f2ee" },
   nav: [["Was wir bauen", "#leistungen"], ["Projekte", "#projekte"], ["Kontakt", "#kontakt"]],
   cta: ["Angebot anfragen", "#kontakt"],
@@ -196,6 +197,7 @@ const CONFIG = {
   film: {
     length: 1150,                                   // Scroll-Länge des Films in vh
     logo:   "img/hero-0-logo.webp",                 // 1: Marke als Foto, zerbricht von rechts nach links
+    breakStyle: "fall",                             //    fall = bricht und fällt (Bau) | drift = schwebt sanft nach oben (Wellness, Mode)
     breakZone: [.3, .86],                           //    senkrechter Bereich (Anteil der Höhe), der zerbricht; Rest blendet weich aus
     site:   "img/hero-1-bagger.webp",               // 2: darunter
     aerial: "img/hero-2-rohbau.webp",               // 3: Luftbild
@@ -217,7 +219,8 @@ const CONFIG = {
   },
 
   // Fahrzeug: Fahrgestell + Kippmulde (gleich große, freigestellte Bilder). bed weglassen = kein Kippen.
-  mover: { chassis: "img/lkw-fahrgestell.webp", bed: "img/lkw-mulde.webp" },
+  // lip: Austrittspunkt der Ladung (Anteil von Breite/Höhe), pile: -1 = Haufen links, 1 = rechts
+  mover: { chassis: "img/lkw-fahrgestell.webp", bed: "img/lkw-mulde.webp", lip: [.04, .6], pile: -1 },
 
   // Schräge Panels. tone: light | accent. Optional: stats, img, iso {type: tower|house, floors}, steps, materials
   panels: [
@@ -264,13 +267,25 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const load = src => { const im = new Image(); im.decoding = "async"; if (src) im.src = src; return im; };
 const ok = im => im && im.complete && im.naturalWidth > 0;
 const R = document.documentElement.style;
+if (C.fonts){                                        // Schriften pro Branche
+  $("#fontlink").href = C.fonts.css;
+  R.setProperty("--display", C.fonts.display); R.setProperty("--wide", C.fonts.wide); R.setProperty("--font", C.fonts.text);
+  if (C.fonts.wideStretch) R.setProperty("--wide-stretch", C.fonts.wideStretch);
+  if (C.fonts.wideWeight) R.setProperty("--wide-weight", C.fonts.wideWeight);
+  if (C.fonts.wideCase) R.setProperty("--wide-case", C.fonts.wideCase);
+}
+if (C.colors.stampEdge) R.setProperty("--stamp-edge", C.colors.stampEdge);
 R.setProperty("--accent", C.colors.accent); R.setProperty("--accent-2", C.colors.accent2); R.setProperty("--bg", C.colors.bg);
 
 /* ---------- Markup aus CONFIG ---------- */
 const F = C.film, ICON = {
   home: '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
   office: '<rect x="4" y="3" width="16" height="18"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
-  public: '<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9 9v9M15 9v9M19 9v9M3 20h18"/>'
+  public: '<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9 9v9M15 9v9M19 9v9M3 20h18"/>',
+  leaf: '<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19 14 10"/>',
+  drop: '<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+  hands: '<path d="M4 14c3-1 5 0 8 3l4-4c-2-2-4-3-6-3M20 10c-3 1-5 0-8-3"/><path d="M3 18h5M16 18h5"/>',
+  sparkle: '<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'
 };
 $("#nav").innerHTML = `<a href="#top" class="logo">${esc(C.brand)}</a><ul>${C.nav.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul><a class="btn" href="${esc(C.cta[1])}">${esc(C.cta[0])}</a>`;
 $(".film").style.height = F.length + "vh";
@@ -284,6 +299,9 @@ $("#wipeText").innerHTML = `<div class="eyebrow">${esc(F.wipe.eyebrow)}</div><h2
 $("#buildHead").innerHTML = `<div class="eyebrow">${esc(F.stamp.eyebrow)}</div><h2 class="wide">${F.stamp.title.map(esc).join(" ")}</h2><p>${esc(F.stamp.text)}</p>`;
 const stamp = $("#stamp"); stamp.textContent = F.stamp.word; stamp.style.backgroundImage = `url("${F.stamp.texture}")`;
 $("#chassis").src = C.mover.chassis; if (C.mover.bed) $("#bed").src = C.mover.bed; else $("#bed").remove();
+$("#chassis").onload = e => $("#truck").style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}`;
+if (C.mover.width) $("#truck").style.width = C.mover.width;
+const LIP = C.mover.lip || [.04, .6], PILE = C.mover.pile || -1;   // wo die Ladung herauskommt / auf welcher Seite der Haufen liegt
 
 /* isometrische Strichzeichnung: ein "durchsichtiges" Gebäude, das sich selbst baut */
 function iso(type, floors){
@@ -362,8 +380,11 @@ function makeLogoBuf(){ if (logoBuf || !ok(IM.logo)) return; logoBuf = document.
   c.drawImage(IM.logo, (W - w) / 2, (H - h) / 2, w, h);
   if (W / H < .9){ const s2 = W / IM.logo.naturalWidth * 1.05, w2 = IM.logo.naturalWidth * s2, h2 = IM.logo.naturalHeight * s2;   // Hochformat: Schriftzug ganz zeigen
     c.filter = "blur(18px)"; c.drawImage(logoBuf, 0, 0); c.filter = "none"; c.drawImage(IM.logo, (W - w2) / 2, H * .52 - h2 / 2, w2, h2); } }
+function fitStamp(){                                // Stempel-Wort passt immer in die Breite (lange Wörter, breite Schriften)
+  stamp.style.fontSize = ""; const fs = parseFloat(getComputedStyle(stamp).fontSize), over = stamp.scrollWidth / stamp.clientWidth;
+  if (over > 1) stamp.style.fontSize = fs / over * .97 + "px"; }
 function sampleTargets(){                            // Zielpunkte für die Ladung: Form des Stempel-Worts
-  const r = stamp.getBoundingClientRect(); if (!r.width) return;
+  fitStamp(); const r = stamp.getBoundingClientRect(); if (!r.width) return;
   const off = document.createElement("canvas"), c = off.getContext("2d"); off.width = Math.ceil(r.width); off.height = Math.ceil(r.height);
   const cs = getComputedStyle(stamp); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.textBaseline = "alphabetic"; c.fillStyle = "#000";
   const m = c.measureText(stamp.textContent.toUpperCase()); const asc = m.actualBoundingBoxAscent;
@@ -376,8 +397,8 @@ function sampleTargets(){                            // Zielpunkte für die Ladu
 function resize(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
   for (const [c, x] of [[cv, ctx], [fx, fctx]]){ c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
   buildFrags(); }
-addEventListener("resize", () => { resize(); needTargets = true; }); resize();
-let needTargets = true; document.fonts && document.fonts.ready.then(() => needTargets = true);
+addEventListener("resize", () => { resize(); fitStamp(); needTargets = true; }); resize();
+let needTargets = true; document.fonts && document.fonts.ready.then(() => { fitStamp(); needTargets = true; });
 
 function drawFilm(t){
   ctx.clearRect(0, 0, W, H);
@@ -396,11 +417,12 @@ function drawFilm(t){
         const u = clamp((p - f.delay) / .42); if (u >= 1) continue;
         if (!f.fly){ const a0 = 1 - seg(p, .3, .85); if (a0 <= 0) continue;
           ctx.save(); ctx.globalAlpha = a0; ctx.beginPath(); ctx.moveTo(...f.tri[0]); ctx.lineTo(...f.tri[1]); ctx.lineTo(...f.tri[2]); ctx.closePath(); ctx.clip(); ctx.drawImage(logoBuf, 0, 0, W, H); ctx.restore(); continue; }
-        const dy = u * u * H * 1.25, dx = f.vx * u * W, a = 1 - seg(u, .55, 1);
+        const drift = F.breakStyle === "drift";                 // drift: sanft nach oben wie Blütenblätter
+        const dy = drift ? -u * H * .55 : u * u * H * 1.25, dx = drift ? Math.sin(u * 5 + f.rot * 3) * 60 + f.vx * u * W * .5 : f.vx * u * W, a = 1 - seg(u, drift ? .25 : .55, 1);
         ctx.save(); ctx.globalAlpha = a; ctx.translate(f.cx + dx, f.cy + dy); ctx.rotate(f.rot * u * u); ctx.translate(-f.cx, -f.cy);
         ctx.beginPath(); ctx.moveTo(...f.tri[0]); ctx.lineTo(...f.tri[1]); ctx.lineTo(...f.tri[2]); ctx.closePath(); ctx.clip();
-        ctx.drawImage(logoBuf, 0, 0, W, H); if (u > 0){ ctx.fillStyle = `rgba(40,36,32,${f.shade * Math.min(1, u * 4)})`; ctx.fill(); } ctx.restore();
-        if (u > 0 && u < .45){ ctx.globalAlpha = (.45 - u) * .9; ctx.fillStyle = "#cfc9c0"; ctx.beginPath(); ctx.arc(f.cx + dx * .3, f.cy + dy * .2, 26 + u * 90, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+        ctx.drawImage(logoBuf, 0, 0, W, H); if (u > 0 && F.breakStyle !== "drift"){ ctx.fillStyle = `rgba(40,36,32,${f.shade * Math.min(1, u * 4)})`; ctx.fill(); } ctx.restore();
+        if (u > 0 && u < .45 && F.breakStyle !== "drift"){ ctx.globalAlpha = (.45 - u) * .9; ctx.fillStyle = "#cfc9c0"; ctx.beginPath(); ctx.arc(f.cx + dx * .3, f.cy + dy * .2, 26 + u * 90, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
       }
     }
   }
@@ -412,7 +434,7 @@ function drawCargo(t, bedLip){
   for (const b of targets){
     const t0 = .838 + b.drop * .05, f0 = .9 + b.delay * .045;
     if (t < t0) continue;
-    const pileX = bedLip[0] - 30 - b.px * 150, pileY = ground - b.py * 34 - b.size * ar * .6;
+    const pileX = bedLip[0] + PILE * (30 + b.px * 150), pileY = ground - b.py * 34 - b.size * ar * .6;
     let x, y, rot, sz = b.size * .9, a = 1;
     const u = seg(t, t0, t0 + .022), v = seg(t, f0, f0 + .04);
     if (v <= 0){ x = lerp(bedLip[0], pileX, u); y = bedLip[1] + (pileY - bedLip[1]) * u * u; rot = b.spin * u; }
@@ -472,7 +494,7 @@ function frame(){
   const vis = t > .58 && S.proj < .95;
   truck.style.visibility = vis ? "visible" : "hidden";
   road.style.opacity = t > .72 && S.proj < .95 ? 1 : 0;
-  const tr = truck.getBoundingClientRect(), a = tilt * Math.PI / 180, hx = tr.left + tr.width * .04, hy = tr.top + tr.height * .6;
+  const tr = truck.getBoundingClientRect(), a = tilt * Math.PI / 180, hx = tr.left + tr.width * LIP[0], hy = tr.top + tr.height * LIP[1];
   drawCargo(t, [hx - Math.cos(a) * 4, hy - 6]);
 
   // Panels: Strecke, Zeichnungen, Materialien, Zähler

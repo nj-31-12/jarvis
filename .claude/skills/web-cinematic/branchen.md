@@ -13,6 +13,7 @@ und tausche die Motive.
 | Immobilien / Makler | #1f6f5c / #f2f2ef | Cormorant Garamond + Inter | Name als Messingschild am Eingang → Luftbild Viertel → Fassade → lichtdurchflutetes Wohnzimmer → Schlüsselübergabe | Umzugswagen | Was wir verkaufen |
 | Arzt / Zahnarzt / Physio | #2a7de1 / #f4f7fa | Manrope 800 + Inter | Name als Milchglas-Schriftzug → heller Empfang → Behandlung (ruhig, freundlich) → Team → Patient lacht draußen | Fahrrad | Was wir behandeln |
 | Fitness / Studio | #ff3b30 / #0f0f10 | Bebas Neue + Inter | Name in Neon an Betonwand → leere Halle am Morgen → Training, Schweiß, Licht → Gruppe → Sonnenaufgang Dachterrasse | Läufer | Was wir trainieren |
+| Kosmetik / Wellness / Naturheilpraxis | #9c6b74 / #f6f1ec | Cormorant Garamond + Jost | Name aus Salzkristall im Lavendel → ruhiger Behandlungsraum → Hände mit Öl → Ölflasche vor Lavendelfeld → Altstadt-Studio am Abend | Lastenrad mit Lavendelkiste | Was wir pflegen |
 | Friseur / Beauty | #b08968 / #f6f1ec | DM Serif Display + Inter | Name auf Spiegel → Werkzeuge auf Marmor → Schnitt in Arbeit → fertige Frisur Porträt → Salon am Abend | Roller | Was wir stylen |
 | Auto / Werkstatt | #e10600 / #111214 | Oswald + Inter | Name auf Werkstatt-Tor → Auto auf Hebebühne → Mechaniker → poliertes Auto im Studio → Fahrt auf Landstraße | Abschleppwagen | Was wir richten |
 | Garten / Landschaftsbau | #4c7a34 / #f3f4ee | Anton + Inter | Name aus Hecke geschnitten → kahles Grundstück → Pflanzen, Pflaster → fertiger Garten → Familie beim Grillen | Pritschenwagen mit Pflanzen | Was wir pflanzen |
@@ -49,6 +50,13 @@ und tausche die Motive.
 | Logistik | Container-Buchstaben | Containerkran | Sattelzug → Pakete → Wellpappe |
 | Agentur / SaaS | Neon-Buchstaben | Smartphone hochkant | Rakete → Würfel → gebürstetes Metall |
 | Hotel | Holzschild-Buchstaben | Hotelturm | Gepäckwagen → Koffer → Leinen |
+| Kosmetik / Wellness | Salzkristall-Buchstaben (`drift`) | Ölflasche mit Pipette | Lastenrad → Rosenblätter → Rosenblüten-Textur |
+| Friseur / Beauty | Marmor-Buchstaben (`drift`) | Föhn / Schere hochkant | Roller → Haarnadeln → Seide |
 
 Die Strichzeichnung in den Panels (`iso`) passt für alles mit Gebäuden.
-Für andere Branchen das Panel mit `img` oder `materials` nutzen.
+Für andere Branchen das Panel mit `img`, `steps` oder `materials` nutzen.
+`materials` heißt dann "Zutaten", "Rohstoffe" oder "Werkzeug", immer mit
+Herkunft. Herkunft, die nicht belegt ist, als "(Beispielangaben)" markieren.
+
+Ruhige Branchen (Wellness, Praxis, Hotel, Beauty): `breakStyle: "drift"`,
+Serifenschrift mit `wideStretch: "100%"` und `wideCase: "none"`.
