@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedel hoch 2 – Kosmetikstudio &amp; Naturheilpraxis in Zellhausen</title>
+<meta name="description" content="Kosmetikstudio und Naturheilpraxis der Schwestern Sina und Loreén Wedel in Zellhausen: Kosmetik, Massagen, Aromatherapie, Online-Termin und Shop-Bestseller.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="fontlink" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@125,700;125,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!--
+  web-cinematic · Engine v3 (Choreografie wie im Referenz-Video)
+  ==============================================================
+  Ablauf beim Scrollen:
+   1  Logo-Foto zerbricht (Abriss) → Baustelle darunter
+   2  Kamerafahrt Baustelle → Luftbild Rohbau
+   3  Tiefen-Szene: Hochhaus wächst, Firmenname steht HINTER dem Turm
+   4  Flug durch einen Buchstaben → Straße, Fahrzeug fährt ein
+   5  Weißes Panel wischt herein (Text + Foto) → ganz weiß mit Blattschatten
+   6  Fahrzeug kippt Ladung ab → Teile fliegen und bilden das Stempel-Wort
+   7  Schräge Panels laufen seitlich: durchsichtiges Haus baut sich selbst,
+      Materialien mit Herkunft, Zahlen, Fotos – das Fahrzeug fährt mit
+   8  Schräge Projekt-Collage fliegt herein, Fahrzeug fährt hinaus
+   9  Kontakt "Projekt starten"
+  Für ein neues Projekt NUR den Block CONFIG unten ändern und Bilder in ./img/ legen.
+-->
+<style>
+  :root{
+    --bg:#f4f2ee; --paper:#fff; --ink:#17191d; --muted:#6c7077; --line:#dedad3;
+    --accent:#d9531c; --accent-2:#a63f12; --dark:#141619;
+    --display:"Anton","Impact","Arial Narrow",sans-serif;
+    --wide:"Archivo","Arial Black",sans-serif;
+    --font:"Inter","Helvetica Neue",Arial,system-ui,sans-serif;
+    --road:clamp(70px,11vh,110px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .eyebrow{font:600 11px/1.3 var(--font);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  .wide{font-family:var(--wide);font-stretch:var(--wide-stretch,125%);font-weight:var(--wide-weight,800);text-transform:var(--wide-case,uppercase);line-height:1.02;letter-spacing:.01em}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:12px 20px;font:600 14px var(--font);cursor:pointer;min-height:44px;transition:background .25s,transform .25s}
+  .btn:hover{background:var(--accent-2);transform:translateY(-2px)}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* Navigation: helle Glasleiste wie im Video */
+  .nav{position:fixed;inset:0 0 auto;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,3vw,40px);background:rgba(255,255,255,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,0,0,.06)}
+  .logo{font:800 15px var(--wide);font-stretch:125%;letter-spacing:.14em}
+  .nav ul{display:flex;gap:28px;list-style:none;font-size:13px;font-weight:500}
+  .nav ul a{opacity:.75}.nav ul a:hover{opacity:1}
+  .nav .btn{padding:9px 16px;min-height:38px;font-size:13px;white-space:nowrap}
+  @media (max-width:860px){.nav ul{display:none}}
+
+  /* FILM: angepinnte Bühne */
+  .film{position:relative}
+  .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#d9d6d0}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  #fx{z-index:30;pointer-events:none}
+  .depth{position:absolute;inset:0;z-index:5;pointer-events:none}
+  .depth-word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:var(--display);font-size:clamp(90px,23vw,380px);line-height:.8;color:#fff;white-space:nowrap;letter-spacing:.02em;opacity:0;will-change:transform,opacity;
+    text-shadow:1px 1px 0 #ddd,2px 2px 0 #d2d2d2,3px 3px 0 #c8c8c8,4px 4px 0 #bebebe,5px 5px 0 #b4b4b4,6px 6px 0 #aaa,8px 12px 30px rgba(0,0,0,.35)}
+  .tower{position:absolute;left:50%;bottom:-12vh;height:118vh;width:auto;transform:translateX(-50%);will-change:transform,clip-path,opacity;opacity:0;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3))}
+  .cap{position:absolute;z-index:8;left:clamp(18px,5vw,72px);bottom:calc(var(--road) + 6vh);max-width:600px;color:#fff;opacity:0;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+  .cap .k{font:600 11px var(--font);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .cap h2{font-size:clamp(30px,4.6vw,66px);margin:.25em 0 .3em}
+  .cap p{max-width:42ch;opacity:.92}
+  .shade{position:absolute;inset:0;z-index:6;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 50%);opacity:0}
+  /* weißes Wisch-Panel */
+  .lobby{position:absolute;z-index:9;top:0;right:0;bottom:0;width:54%;overflow:hidden;transform:translateX(100%);will-change:transform}
+  .lobby img{width:100%;height:100%;object-fit:cover}
+  .wipe{position:absolute;inset:0;z-index:10;background:#fff;clip-path:inset(0 100% 0 0);will-change:clip-path}
+  .leaves{position:absolute;inset:0;background-size:cover;background-position:right top;mix-blend-mode:multiply;opacity:.55}
+  .wipe-text{position:absolute;left:clamp(18px,5vw,72px);top:50%;transform:translateY(-50%);width:min(440px,40vw)}
+  .wipe-text h2{font-size:min(clamp(28px,3.6vw,52px),7.4vw);margin:.35em 0 .45em}
+  .wipe-text p{color:var(--muted);max-width:38ch}
+  .icons{display:flex;gap:26px;margin-top:22px;flex-wrap:wrap}
+  .icons span{display:grid;gap:6px;justify-items:start;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .icons svg{width:26px;height:26px;stroke:var(--accent);fill:none;stroke-width:1.6}
+  /* Stempel aus Ziegeln */
+  .build{position:absolute;inset:0;z-index:12;pointer-events:none}
+  .build-head{position:absolute;left:clamp(18px,5vw,72px);top:16vh;opacity:0}
+  .build-head h2{font-size:clamp(26px,3.4vw,48px);margin-top:.3em}
+  .build-head p{color:var(--muted);max-width:44ch;margin-top:10px}
+  .stamp{position:absolute;left:clamp(18px,5vw,72px);right:clamp(18px,5vw,72px);bottom:calc(var(--road) + 3vh);font-family:var(--display);font-size:clamp(64px,13.5vw,250px);line-height:.86;text-transform:uppercase;white-space:nowrap;color:transparent;background-size:auto 60%;background-position:center;-webkit-background-clip:text;background-clip:text;opacity:0;filter:drop-shadow(3px 4px 0 var(--stamp-edge,#7a2c0c)) drop-shadow(8px 14px 18px rgba(0,0,0,.25))}
+  @media (max-width:860px){.wipe-text{width:auto;right:18px;top:14vh;transform:none}.lobby{width:100%;top:auto;height:46%}.stamp{font-size:15vw}}
+
+  /* Straße + Fahrzeug */
+  .road{position:fixed;inset:auto 0 0;height:var(--road);z-index:60;pointer-events:none;opacity:0;transition:opacity .4s}
+  .road::before{content:"";position:absolute;inset:auto 0 12px;height:3px;background:repeating-linear-gradient(90deg,#1c1d20 0 34px,transparent 34px 62px)}
+  .truck{position:fixed;left:0;bottom:12px;z-index:61;width:clamp(170px,25vw,380px);aspect-ratio:900/365;pointer-events:none;will-change:transform}
+  .truck img{position:absolute;inset:0;width:100%;height:100%}
+  .truck .bed{transform-origin:4% 60%;will-change:transform}
+
+  /* Schräge Panels (horizontal) */
+  .track-sec{position:relative;background:var(--paper)}
+  .track-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+  .track{display:flex;height:100%;will-change:transform;padding-left:2vw}
+  .pnl{position:relative;flex:0 0 clamp(330px,40vw,620px);height:100%;padding:16vh 4.2vw calc(var(--road) + 6vh);display:flex;flex-direction:column;gap:14px;color:var(--ink)}
+  .pnl::before{content:"";position:absolute;inset:0 -3.2vw;background:var(--paper);transform:skewX(-14deg);z-index:-1}
+  .pnl.accent{color:#fff}.pnl.accent::before{background:linear-gradient(160deg,var(--accent),var(--accent-2))}
+  .pnl.accent .eyebrow{color:#fff;opacity:.8}
+  .pnl h3{font-size:clamp(22px,2.3vw,36px)}
+  .pnl p{color:var(--muted);font-size:15px;max-width:36ch}.pnl.accent p{color:#ffe7dc}
+  .stats{display:flex;gap:26px;margin-top:6px}
+  .stats strong{display:block;font:800 clamp(24px,2.4vw,36px) var(--wide);font-stretch:125%;color:var(--accent)}
+  .pnl.accent .stats strong{color:#fff}
+  .stats span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .pnl .ph{flex:1;min-height:120px;border-radius:4px;overflow:hidden;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+  .pnl .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);will-change:transform}
+  .iso{flex:1;min-height:150px;width:100%}
+  .iso path,.iso line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .iso .ghost{stroke:currentColor;opacity:.22;stroke-dasharray:3 5}
+  .iso .ln{stroke:currentColor;stroke-width:1.3;stroke-dasharray:1;stroke-dashoffset:1}
+  .iso .face{stroke:none;fill:currentColor;opacity:0;transition:opacity .5s}
+  .steps{display:flex;gap:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+  .steps span{display:flex;gap:8px;align-items:center}.steps b{width:20px;height:20px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:10px}
+  .mats{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px 14px;align-content:center}
+  .mat{display:grid;gap:4px;justify-items:start;opacity:0;transform:translateY(40px);will-change:transform,opacity}
+  .mat img{height:clamp(56px,9vh,96px);width:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
+  .mat b{font:800 13px var(--wide);font-stretch:125%;text-transform:uppercase}
+  .mat small{font-size:11px;color:var(--muted);line-height:1.3}
+  @media (max-width:700px){.pnl{flex-basis:88vw;padding-top:13vh}}
+
+  /* Projekt-Collage */
+  .proj{position:relative;height:240vh;background:var(--bg)}
+  .proj-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);align-items:center;gap:3vw;padding:10vh clamp(18px,5vw,72px) calc(var(--road) + 4vh)}
+  .proj-stage::after{content:"";position:absolute;right:-10vw;top:0;bottom:0;width:38vw;background:var(--accent);transform:skewX(-14deg);z-index:0}
+  .proj-left,.collage{position:relative;z-index:1}
+  .proj-left h2{font-size:clamp(30px,4vw,60px);text-transform:none;font-stretch:125%;margin:.3em 0 .4em}
+  .collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;height:min(64vh,560px)}
+  .tile{position:relative;overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);will-change:transform,opacity;opacity:0}
+  .tile:nth-child(2){grid-row:span 2}
+  .tile img{width:100%;height:100%;object-fit:cover}
+  .tile figcaption{position:absolute;left:12%;bottom:10px;right:10%;color:#fff;font:700 13px var(--font);text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .tile figcaption small{display:block;font-weight:400;font-size:11px;opacity:.9}
+  @media (max-width:860px){.proj-stage{grid-template-columns:1fr;align-content:start;padding-top:11vh}.collage{height:46vh}.proj-stage::after{display:none}}
+
+  /* Kontakt */
+  .contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:100vh;background:#fff;position:relative;overflow:hidden}
+  .c-img{position:relative;background:#222;clip-path:polygon(0 0,100% 0,84% 100%,0 100%);min-height:60vh}
+  .c-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .c-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,12,16,.82),rgba(10,12,16,.2) 70%)}
+  .c-txt{position:absolute;z-index:2;left:clamp(18px,4vw,56px);top:14vh;right:18%;color:#fff}
+  .c-txt h2{font-size:clamp(34px,4.6vw,68px)}
+  .c-txt p{color:#d6d9dd;max-width:34ch;margin-top:12px}
+  .c-txt .ct{margin-top:22px;display:grid;gap:6px;font-weight:600}
+  .c-form{position:relative;z-index:2;padding:14vh clamp(18px,5vw,80px) 10vh;display:flex;flex-direction:column;justify-content:center}
+  form{display:grid;gap:16px;max-width:520px}
+  label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:grid;gap:6px}
+  input,select,textarea{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:16px var(--font);padding:9px 0;outline:none;border-radius:0}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+  .sent{display:none;color:var(--accent);font-weight:600}
+  .giant{position:absolute;right:-2vw;bottom:-3vw;font-family:var(--display);font-size:clamp(90px,20vw,340px);line-height:.8;color:rgba(0,0,0,.05);z-index:1;white-space:nowrap;pointer-events:none}
+  footer{background:var(--dark);color:#8a8e95;font-size:13px;padding:22px clamp(18px,5vw,72px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:860px){.contact{grid-template-columns:1fr}.c-img{clip-path:none}}
+
+
+  /* Shop (optional, CONFIG.shop): Bestseller je Partner, Partner-/Affiliate-Links */
+  .shop{position:relative;background:var(--bg);padding:15vh clamp(18px,5vw,72px) 12vh;overflow:hidden}
+  .shop h2{font-size:clamp(34px,5vw,72px);margin:.25em 0 .3em;max-width:11ch;position:relative;z-index:2}
+  .shop-lead{position:relative;z-index:2}
+  .shop-lead{color:var(--muted);max-width:56ch}
+  .shop-strip{position:absolute;right:-4vw;top:9vh;display:flex;gap:14px;transform:rotate(-8deg);opacity:.9;pointer-events:none}
+  .shop-strip img{width:clamp(80px,9vw,140px);aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 22px;position:relative;z-index:2}
+  .tab,.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font:600 13px var(--font);cursor:pointer;min-height:40px;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+  .tab[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .partner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#fff;border-radius:16px;overflow:hidden;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.05);animation:pin .7s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pin{from{opacity:0;transform:translateX(-40px) skewX(-6deg)}to{opacity:1;transform:none}}
+  .partner .pimg{position:relative;min-height:220px;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+  .partner .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .partner .ptxt{padding:clamp(18px,3vw,34px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .partner h3{font-size:clamp(24px,2.6vw,36px)}
+  .partner p{color:var(--muted)}
+  .prow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+  .code{display:inline-flex;gap:10px;align-items:center;border:1px dashed var(--accent);border-radius:8px;padding:9px 12px;font:600 13px var(--font);cursor:pointer;background:transparent;color:var(--ink);min-height:40px}
+  .code b{letter-spacing:.08em}
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:18px}
+  .card{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;opacity:0;transform:translateY(70px) rotate(var(--r,0deg)) scale(.96);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+  .card.in{opacity:1;transform:none}
+  .card.in:hover{box-shadow:0 20px 44px rgba(0,0,0,.13);transform:translateY(-6px)}
+  .card .pic{aspect-ratio:1;background:#f3eee8;overflow:hidden;position:relative}
+  .card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .pic img{transform:scale(1.07)}
+  .badge{position:absolute;left:12px;top:12px;background:var(--accent);color:#fff;font:700 10px var(--font);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card .brand{font:600 10px var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .card h4{font:600 20px/1.15 var(--wide);font-stretch:var(--wide-stretch,125%)}
+  .card p{font-size:14px;color:var(--muted)}
+  .card .go{margin-top:auto;padding-top:10px;display:flex;flex-direction:column;gap:3px;font:600 13px var(--font);color:var(--accent)}
+  .card .go small{color:var(--muted);font-weight:500}
+  .disclose{font-size:12px;color:var(--muted);margin-top:24px;max-width:90ch}
+  @media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .body{padding:12px}.card h4{font-size:17px}.card p{font-size:12.5px}.badge{left:8px;top:8px;font-size:9px}.partner{grid-template-columns:1fr}.partner .pimg{clip-path:none;min-height:180px}.shop-strip{display:none}}
+
+  /* Terminbuchung (optional, CONFIG.booking): Bereich → Behandlung → Tag → Uhrzeit → Daten */
+  .book{position:relative;background:#fff;padding:15vh clamp(18px,5vw,72px) 12vh;overflow:hidden}
+  .book h2{font-size:clamp(34px,5vw,72px);margin:.25em 0 .3em}
+  .book-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);gap:clamp(20px,4vw,64px);align-items:start;margin-top:30px}
+  .bstep{margin-bottom:30px;opacity:.35;transition:opacity .4s;scroll-margin-top:80px}
+  .bstep.on{opacity:1}
+  .bstep h3{font:600 12px var(--font);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .svcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px}
+  .svc{display:grid;grid-template-columns:1fr auto;gap:2px 14px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,background .2s}
+  .svc b{font-weight:600;font-size:15px}.svc small{color:var(--muted);font-size:12px;grid-column:1}.svc .pr{grid-row:1 / span 2;grid-column:2;align-self:center;font-weight:700}
+  .svc[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:color-mix(in srgb,var(--accent) 6%,#fff)}
+  .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+  .day{border:1px solid var(--line);border-radius:10px;padding:8px 0;text-align:center;background:#fff;cursor:pointer;font:600 15px var(--font);color:var(--ink);display:grid;gap:2px;min-height:52px}
+  .day small{font:500 10px var(--font);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .day[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.day[aria-pressed=true] small{color:#ddd}
+  .day:disabled{opacity:.3;cursor:not-allowed}
+  .bform{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:none}
+  .bform .full{grid-column:1 / -1}
+  .chk{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:13px;color:var(--muted)}
+  .chk input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent)}
+  .summary{position:sticky;top:90px;background:var(--bg);border-radius:16px;padding:26px;display:grid;gap:12px}
+  .summary .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:14px}
+  .summary .row span{color:var(--muted)}
+  .summary .tot{font:600 28px var(--wide);font-stretch:var(--wide-stretch,125%)}
+  .summary .hint{font-size:12px;color:var(--muted)}
+  .booked{display:none;background:var(--accent);color:#fff;border-radius:10px;padding:14px 16px;font-weight:600}
+  @media (max-width:860px){.book-grid{grid-template-columns:1fr}.summary{position:relative;top:0}.bform{grid-template-columns:1fr}}
+
+  @media (prefers-reduced-motion:reduce){.truck,.road{display:none}.card{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav"></nav>
+
+<section class="film" id="top">
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="depth" id="depth"><div class="depth-word" id="word"></div><img class="tower" id="tower" alt=""></div>
+    <div class="shade" id="shade"></div>
+    <div id="caps"></div>
+    <div class="lobby" id="lobby"><img alt=""></div>
+    <div class="wipe" id="wipe"><div class="leaves" id="leaves"></div><div class="wipe-text" id="wipeText"></div></div>
+    <div class="build" id="build"><div class="build-head" id="buildHead"></div><div class="stamp" id="stamp"></div></div>
+    <canvas id="fx" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section class="track-sec" id="leistungen"><div class="track-stage"><div class="track" id="track"></div></div></section>
+<section class="proj" id="projekte"><div class="proj-stage" id="projStage"></div></section>
+<section class="shop" id="shop" hidden></section>
+<section class="book" id="termin" hidden></section>
+<section class="contact" id="kontakt"></section>
+<footer id="foot"></footer>
+
+<div class="road" id="road" aria-hidden="true"></div>
+<div class="truck" id="truck" aria-hidden="true"><img id="chassis" alt=""><img class="bed" id="bed" alt=""></div>
+
+<script>
+{
+/* =====================================================================
+   CONFIG – pro Webseite anpassen. Bilder liegen in ./img/
+   ===================================================================== */
+const CONFIG = {
+  brand: "Wedel hoch 2",
+  fonts: {
+    css: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600&display=swap",
+    display: "'Cormorant Garamond', Georgia, serif", wide: "'Cormorant Garamond', Georgia, serif", text: "'Jost', 'Helvetica Neue', Arial, sans-serif",
+    wideStretch: "100%", wideWeight: 600, wideCase: "none"
+  },
+  colors: { accent: "#9a7434", accent2: "#6f5222", bg: "#f7f3ee", stampEdge: "#b98b8f" },
+  nav: [["Behandlungen", "#leistungen"], ["Shop", "#shop"], ["Termin", "#termin"], ["Kontakt", "#kontakt"]],
+  cta: ["Termin buchen", "#termin"],
+
+  film: {
+    length: 1150,
+    logo: "img/hero-0-logo.webp",
+    breakStyle: "drift",
+    breakZone: [.3, .82],
+    site: "img/hero-1-raum.webp",
+    aerial: "img/hero-2-behandlung.webp",
+    depth: { bg: "img/lavendelfeld.webp", fg: "img/regal.webp", word: "WEDEL", flyLetter: 1 },
+    street: "img/strasse.webp",
+    captions: [
+      { at: [.15, .25], k: "Kosmetikstudio & Naturheilpraxis · seit 2013", t: ["Wachse.", "Verbinde. Liebe."], p: "Zwei Schwestern, zwei Praxen, ein Haus in Zellhausen." },
+      { at: [.27, .36], k: "Kosmetikstudio", t: ["Zeit, die", "nur Ihnen gehört."], p: "Klassische und dermazeutische Kosmetik, Massagen aus aller Welt." },
+      { at: [.62, .71], k: "Erzbergerstraße 11 · Zellhausen", t: ["Schönheit braucht", "eine Philosophie."], p: "" }
+    ],
+    wipe: {
+      img: "img/empfang.webp", leaves: "img/blattschatten.webp",
+      eyebrow: "Wedel hoch 2", title: ["Kosmetik &", "Naturheilpraxis"],
+      text: "Sina Wedel, Heilpraktikerin, und Loreén Wedel, Kosmetikerin und Visagistin. Ganzheitlich, unter einem Dach.",
+      icons: [["Kosmetik", "sparkle"], ["Massagen", "hands"], ["Naturheilpraxis", "leaf"], ["Ätherische Öle", "drop"]]
+    },
+    cargo: { img: "img/blatt.webp", count: 130 },
+    stamp: { word: "Was wir pflegen", texture: "img/rosentextur.webp", eyebrow: "Unsere Welt", title: ["Haut, Körper", "& Seele"], text: "Kosmetik mit Phyris, CNC und Young Living, Massagen aus Ayurveda, Hawaii und China, Naturheilkunde mit Zeit für das Gespräch." }
+  },
+
+  mover: { chassis: "img/rad.webp", lip: [.62, .3], pile: 1, width: "clamp(160px,22vw,330px)" },
+
+  panels: [
+    { tone: "light", eyebrow: "Klassische Kosmetik", title: "Ihre natürliche Schönheit beleben", text: "Von der Basic-Behandlung bis zur Phyris-Erlebnisreise FOREST. 60 bis 90 Minuten nur für Sie.", stats: [[11, "", "Behandlungen"], [90, "", "Min. All Inklusive"]], img: "img/p-kosmetik.webp" },
+    { tone: "accent", eyebrow: "Massagen", title: "Verwöhnzeit mit vier Händen", text: "Die Wedel-hoch-2-Edel-Massage: zwei Schwestern, synchron. Dazu Abhyanga, Lomi Lomi Nui, Lava Shells und Raindrop.", stats: [[13, "", "Massagen"], [120, "", "Min. Edel-Massage"]], img: "img/p-massage.webp" },
+    { tone: "light", eyebrow: "Naturheilpraxis", title: "Mit Zeit für das Gespräch", text: "Anamnese, Aromatherapie und Aroma-Sauerstoff- und Licht-Therapie bei Heilpraktikerin Sina Wedel.", img: "img/p-oel.webp", steps: ["Gespräch", "Behandlung", "Begleitung"] },
+    { tone: "light", eyebrow: "Aus unserem Öl-Regal", title: "Düfte, mit denen wir arbeiten", text: "Ätherische Öle von Young Living begleiten viele unserer Behandlungen.", materials: [
+        ["Lavendel", "blumig · weich", "img/m-lavendel.webp"], ["Damaszener Rose", "blumig · edel", "img/m-rose.webp"],
+        ["Weihrauch", "warm · harzig", "img/m-weihrauch.webp"], ["Pfefferminze", "frisch · klar", "img/pr-minze.webp"]] },
+    { tone: "accent", eyebrow: "Vorträge & Ausbildung", title: "Öle verstehen", text: "Kostenfreie Öle-Vorträge, Workshops und die zweitägige Raindrop-Practitioner-Ausbildung.", stats: [[2, "", "Tage Ausbildung"]], img: "img/p-vortrag.webp" },
+    { tone: "light", eyebrow: "Über uns", title: "Wedel's Schwestern", text: "Seit 2013 begleiten wir Menschen ganzheitlich: Körper, Geist und Seele.", stats: [[13, "", "Jahre"], [2, "", "Schwestern"]], img: "img/p-team.webp" }
+  ],
+
+  projects: {
+    eyebrow: "Einblicke", title: "Ein Blick in unser Haus",
+    text: "Behandlungsräume, unser Öl-Regal und viel Ruhe.",
+    stats: [[35, "+", "Behandlungen"], [4, "", "Partner-Shops"], [2, "", "Praxen"]],
+    items: [
+      ["Behandlungsraum", "Kosmetikstudio", "img/e-raum.webp"], ["Öl-Regal", "Young Living", "img/e-regal.webp"],
+      ["Kosmetik", "mit Herz", "img/e-behandlung.webp"], ["Aromaöle", "im Einsatz", "img/e-oelroller.webp"],
+      ["Massage", "mit warmem Öl", "img/e-haende.webp"]
+    ]
+  },
+
+  shop: {
+    eyebrow: "Online-Shops", title: "Unsere Bestseller für zuhause",
+    text: "Die Produkte, die wir im Studio verwenden und am häufigsten empfehlen. Sie bestellen direkt beim Hersteller, mit unserem Code oder Partner-Link.",
+    disclose: "Partnerlinks: Wenn Sie über diese Links bestellen oder unseren Code angeben, erhalten wir eine Provision. Am Preis ändert sich für Sie nichts. Produktbilder sind Symbolbilder. Preise, Verfügbarkeit und Produktangaben finden Sie im jeweiligen Shop.",
+    partners: [
+      { id: "cnc", name: "CNC direct", url: "https://cnc-direct.de/", img: "img/shop-cnc.webp", text: "Professionelle Hautpflege, mit der wir auch im Studio arbeiten. Bei der Registrierung einfach unseren Code angeben.", code: ["Registrierungscode", "1148584"] },
+      { id: "yl", name: "Young Living", url: "https://www.myyl.com/sinawedel", img: "img/shop-yl.webp", text: "Essenzen fürs Leben: ätherische Öle und Pflege aus natürlichen, erlesenen Inhaltsstoffen." },
+      { id: "grandel", name: "Dr. Grandel", url: "https://www.grandel.de/phyris", img: "img/pr-geschenk.webp", text: "70 Jahre Erfahrung in der Kosmetik. Mit unserer VIP-Bestellnummer bestellen.", code: ["VIP-Bestellnr.", "981311"] },
+      { id: "phyris", name: "PHYRIS", url: "https://www.grandel.de/phyris", img: "img/pr-aqua.webp", text: "Die Exklusivmarke für Kosmetikerinnen, aus unseren Phyris-Behandlungen.", code: ["VIP-Bestellnr.", "981311"] }
+    ],
+    products: [
+      { p: "yl", name: "Thieves", text: "Würzige Mischung aus Nelke, Zimt, Zitrone, Eukalyptus und Rosmarin.", img: "img/pr-thieves.webp", tag: "Bestseller" },
+      { p: "cnc", name: "Hyaluron Forte Serum", text: "Feuchtigkeitsserum mit Hyaluronsäure für anspruchsvolle Haut.", img: "img/pr-serum.webp", tag: "Bestseller" },
+      { p: "yl", name: "Lavendel", text: "Blumig und weich. Das vielseitigste Öl in unserem Regal.", img: "img/pr-lavendel.webp", tag: "Bestseller" },
+      { p: "grandel", name: "Hyaluron Ampulle", text: "Ampullen-Pflege für feuchtigkeitsarme Haut.", img: "img/pr-ampullen.webp", tag: "Bestseller" },
+      { p: "phyris", name: "AQUActive Hyaluron Cream", text: "Feuchtigkeitscreme aus der Linie unserer Aqua-Active-Behandlung.", img: "img/pr-aqua.webp", tag: "Bestseller" },
+      { p: "cnc", name: "Power Lift Creme", text: "Die Pflege aus unserer Mesoporation-Kur für zuhause.", img: "img/pr-creme.webp", tag: "Aus dem Studio" },
+      { p: "yl", name: "Weihrauch", text: "Warm und harzig, beliebt für Ruhe-Rituale und Gesichtspflege.", img: "img/pr-weihrauch.webp", tag: "Bestseller" },
+      { p: "yl", name: "Stress Away Roll-on", text: "Vanille und Limette zum Auftragen unterwegs.", img: "img/pr-stressaway.webp", tag: "Bestseller" },
+      { p: "grandel", name: "Hyaluron at Night", text: "Ampullen für die Nachtpflege.", img: "img/pr-nacht.webp", tag: "Bestseller" },
+      { p: "yl", name: "Pfefferminze", text: "Frisch und klar, für Diffuser und Massageöl.", img: "img/pr-minze.webp", tag: "Bestseller" },
+      { p: "cnc", name: "skin2derm Moisturizing Fluid", text: "Leichtes Fluid mit Hyaluron für sehr empfindliche Haut.", img: "img/pr-fluid.webp", tag: "Sensible Haut" },
+      { p: "yl", name: "Zitrone", text: "Spritzig-frisch für den Diffuser.", img: "img/pr-zitrone.webp", tag: "Bestseller" },
+      { p: "grandel", name: "Beautygen Renew Caps", text: "Kapseln als Ergänzung zur Beauty-Routine.", img: "img/pr-kapseln.webp", tag: "Bestseller" },
+      { p: "phyris", name: "Geschenkbox Hyaluron Power", text: "Hyaluron-Pflege als Geschenk verpackt.", img: "img/pr-geschenk.webp", tag: "Geschenkidee" }
+    ]
+  },
+
+  booking: {
+    eyebrow: "Termin buchen", title: "Ihr Termin in vier Schritten",
+    text: "Behandlung, Wunschtag und Tageszeit wählen. Ihre Anfrage geht direkt an die richtige Praxis, wir bestätigen den Termin persönlich.",
+    days: 21, closed: [0], slots: ["Vormittag", "Mittag", "Nachmittag", "Abend"],
+    note: "Ich habe gelesen: Termine, die nicht 24 Stunden vorher abgesagt werden, berechnen wir mit 80 % des Preises.",
+    done: "Danke! Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Wir melden uns mit einer Terminbestätigung.",
+    areas: [
+      { name: "Kosmetik", mail: "wedelskosmetik@gmail.com", phone: "0162 – 95 06 701", items: [
+        ["Klassische Kosmetik Basic", 60, 85], ["Klassische Kosmetik All Inklusive", 90, 105], ["FOREST · Phyris", 90, 119], ["SPICE UP · Phyris", 90, 119],
+        ["AQUA ACTIVE · Phyris", 90, 119], ["All-inclusive Power Behandlung", 90, 149], ["Reine Natursache „Young-ART“", 60, 89], ["Wohlfühl-Entspannungsbehandlung", 60, 85],
+        ["Tiefenreinigung", 60, 85], ["Reine Männersache", 60, 85], ["Teenager-Behandlung (bis 19)", 30, 49],
+        ["Mesoporation Deluxe", 90, 139], ["Mesoporation Augen", 30, 49], ["Diamant Mikrodermabrasion", 60, 89], ["Fruchtsäure-Behandlung", 60, 89]] },
+      { name: "Massagen", mail: "wedelskosmetik@gmail.com", phone: "0162 – 95 06 701", items: [
+        ["Candle Light Massage", 90, 149], ["Wedel hoch 2 Edel-Massage (4 Hände)", 120, 159], ["Abhyanga", 90, 139], ["Mukabhyanga", 60, 89], ["Padabhyanga", 60, 89],
+        ["Lomi Lomi Nui", 120, 149], ["Lava Shells", 90, 149], ["Songchi", 90, 139], ["Songchi-Backside", 60, 89], ["Access Bars", 60, 84],
+        ["Ohrenkerzen", 40, 59], ["Ohrenkerzen mit Fuß- und Beinmassage", 90, 139], ["Raindrop-Massage", 120, 149]] },
+      { name: "Naturheilpraxis", mail: "sina@wedelhochzwei.de", phone: "01577 – 1670855", items: [
+        ["Erstgespräch & Anamnese", 60, 120], ["Aromatherapie / Aromacoaching", 60, 120], ["Aroma-Sauerstoff- und Licht-Therapie", 45, 49], ["10er-Karte Aroma-Sauerstoff-Therapie", "10 × 45 Min", 390]] },
+      { name: "Ästhetik", mail: "sina@wedelhochzwei.de", phone: "01577 – 1670855", items: [
+        ["Medizinisches Micro-Needling", "15–60 Min", "50–300 €"], ["Micro-Needling Paket (4×)", "4 Termine", "1.150 €"], ["Beratung Faltenunterspritzung", "", "nach Beratung"]] },
+      { name: "Öle & Vorträge", mail: "sina@wedelhochzwei.de", phone: "01577 – 1670855", items: [
+        ["Kostenfreier Öle-Vortrag", "", 0], ["Raindrop-Practitioner-Ausbildung", "2 Tage", "ab 300 € zzgl. MwSt."]] }
+    ]
+  },
+
+  contact: {
+    img: "img/kontakt.webp", title: ["Wir freuen", "uns auf Sie"],
+    text: "Fragen zu Behandlungen, Gutscheinen oder Produkten? Schreiben Sie uns oder rufen Sie an.",
+    lines: ["Kosmetik · 0162 – 95 06 701", "Naturheilpraxis · 01577 – 1670855", "Erzbergerstraße 11 · 63533 Zellhausen"],
+    select: ["Anliegen", ["Kosmetik", "Massage", "Naturheilpraxis", "Ästhetik", "Öle & Vorträge", "Gutschein"]],
+    sendTo: "wedelskosmetik@gmail.com",
+    button: "Nachricht senden", done: "Danke! Ihr E-Mail-Programm öffnet sich mit der Nachricht."
+  },
+  legal: [["Impressum", "https://wedelhochzwei.de/impressum/"], ["Datenschutz", "https://wedelhochzwei.de/datenschutz/"]],
+  footer: "© Wedel hoch 2 · Kosmetikstudio & Naturheilpraxis · Zellhausen"
+};
+
+/* ===================== Engine (normalerweise nicht ändern) ===================== */
+const C = CONFIG, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = t => 1 - Math.pow(1 - t, 3);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const load = src => { const im = new Image(); im.decoding = "async"; if (src) im.src = src; return im; };
+const ok = im => im && im.complete && im.naturalWidth > 0;
+const R = document.documentElement.style;
+if (C.fonts){                                        // Schriften pro Branche
+  $("#fontlink").href = C.fonts.css;
+  R.setProperty("--display", C.fonts.display); R.setProperty("--wide", C.fonts.wide); R.setProperty("--font", C.fonts.text);
+  if (C.fonts.wideStretch) R.setProperty("--wide-stretch", C.fonts.wideStretch);
+  if (C.fonts.wideWeight) R.setProperty("--wide-weight", C.fonts.wideWeight);
+  if (C.fonts.wideCase) R.setProperty("--wide-case", C.fonts.wideCase);
+}
+if (C.colors.stampEdge) R.setProperty("--stamp-edge", C.colors.stampEdge);
+R.setProperty("--accent", C.colors.accent); R.setProperty("--accent-2", C.colors.accent2); R.setProperty("--bg", C.colors.bg);
+
+/* ---------- Markup aus CONFIG ---------- */
+const F = C.film, ICON = {
+  home: '<path d="M3 11 12 4l9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  office: '<rect x="4" y="3" width="16" height="18"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2"/>',
+  public: '<path d="M3 9 12 4l9 5"/><path d="M5 9v9M9 9v9M15 9v9M19 9v9M3 20h18"/>',
+  leaf: '<path d="M5 19C5 9 11 4 20 4c0 9-5 15-15 15z"/><path d="M5 19 14 10"/>',
+  drop: '<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/>',
+  hands: '<path d="M4 14c3-1 5 0 8 3l4-4c-2-2-4-3-6-3M20 10c-3 1-5 0-8-3"/><path d="M3 18h5M16 18h5"/>',
+  sparkle: '<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'
+};
+$("#nav").innerHTML = `<a href="#top" class="logo">${esc(C.brand)}</a><ul>${C.nav.map(([t, h]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join("")}</ul><a class="btn" href="${esc(C.cta[1])}">${esc(C.cta[0])}</a>`;
+$(".film").style.height = F.length + "vh";
+$("#word").innerHTML = [...F.depth.word].map((ch, i) => `<span data-i="${i}">${esc(ch)}</span>`).join("");
+$("#tower").src = F.depth.fg || "";
+$("#caps").innerHTML = F.captions.map(c => `<div class="cap"><div class="k">${esc(c.k)}</div><h2 class="wide">${c.t.map(esc).join("<br>")}</h2>${c.p ? `<p>${esc(c.p)}</p>` : ""}</div>`).join("");
+$("#lobby img").src = F.wipe.img;
+$("#leaves").style.backgroundImage = `url("${F.wipe.leaves}")`;
+$("#wipeText").innerHTML = `<div class="eyebrow">${esc(F.wipe.eyebrow)}</div><h2 class="wide">${F.wipe.title.map(esc).join("<br>")}</h2><p>${esc(F.wipe.text)}</p>
+  <div class="icons">${F.wipe.icons.map(([l, i]) => `<span><svg viewBox="0 0 24 24">${ICON[i] || ICON.home}</svg>${esc(l)}</span>`).join("")}</div>`;
+$("#buildHead").innerHTML = `<div class="eyebrow">${esc(F.stamp.eyebrow)}</div><h2 class="wide">${F.stamp.title.map(esc).join(" ")}</h2><p>${esc(F.stamp.text)}</p>`;
+const stamp = $("#stamp"); stamp.textContent = F.stamp.word; stamp.style.backgroundImage = `url("${F.stamp.texture}")`;
+$("#chassis").src = C.mover.chassis; if (C.mover.bed) $("#bed").src = C.mover.bed; else $("#bed").remove();
+$("#chassis").onload = e => $("#truck").style.aspectRatio = `${e.target.naturalWidth}/${e.target.naturalHeight}`;
+if (C.mover.width) $("#truck").style.width = C.mover.width;
+const LIP = C.mover.lip || [.04, .6], PILE = C.mover.pile || -1;   // wo die Ladung herauskommt / auf welcher Seite der Haufen liegt
+
+/* isometrische Strichzeichnung: ein "durchsichtiges" Gebäude, das sich selbst baut */
+function iso(type, floors){
+  const s = 22, P = (x, y, z) => [(x - y) * .866 * s, (x + y) * .5 * s - z * s];
+  const pts = [], groups = [], ghost = [];
+  const L = (a, b) => { pts.push(a, b); return `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`; };
+  const poly = arr => { arr.forEach(p => pts.push(p)); return "M" + arr.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join("L") + "Z"; };
+  function box(x, y, z, w, d, h, win){
+    const A = P(x + w, y, z), B = P(x + w, y + d, z), Cc = P(x, y + d, z), A2 = P(x + w, y, z + h), B2 = P(x + w, y + d, z + h), C2 = P(x, y + d, z + h), D2 = P(x, y, z + h), D = P(x, y, z);
+    const lines = [L(A, B), L(B, Cc), L(A, A2), L(B, B2), L(Cc, C2), L(A2, B2), L(B2, C2), L(C2, D2), L(D2, A2)];
+    for (let i = 1; i < win; i++){ lines.push(L(P(x + w, y + d * i / win, z + .2), P(x + w, y + d * i / win, z + h - .2))); lines.push(L(P(x + w * i / win, y + d, z + .2), P(x + w * i / win, y + d, z + h - .2))); }
+    ghost.push(L(D, D2), L(D, A), L(D, Cc));
+    const faces = [poly([A, B, B2, A2]), poly([B, Cc, C2, B2]), poly([A2, B2, C2, D2])];
+    return { lines, faces };
+  }
+  const W = type === "house" ? 6 : 3, Dp = type === "house" ? 4 : 3;
+  for (let f = 0; f < floors; f++) groups.push(box(0, 0, f, W, Dp, 1, type === "house" ? 4 : 3));
+  if (type === "house"){                                   // Satteldach
+    const z = floors, r1 = P(0, Dp / 2, z + 1.6), r2 = P(W, Dp / 2, z + 1.6);
+    groups.push({ lines: [L(P(W, 0, z), r2), L(P(W, Dp, z), r2), L(r1, r2), L(P(0, Dp, z), r1)], faces: [poly([P(W, 0, z), P(W, Dp, z), r2]), poly([P(0, Dp, z), P(W, Dp, z), r2, r1])] });
+  } else {                                                // Kran neben dem Turm, ohne Menschen
+    const mx = W + 1.4, my = -.6, top = floors + 2.2;
+    groups.unshift({ lines: [L(P(mx, my, 0), P(mx, my, top)), L(P(mx + .3, my, 0), P(mx + .3, my, top)), L(P(mx - 4, my, top), P(mx + 1.5, my, top)), L(P(mx - 3, my, top), P(mx - 3, my, top - 1.6))], faces: [] });
+  }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), pad = 8;
+  const vb = [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) - Math.min(...xs) + 2 * pad, Math.max(...ys) - Math.min(...ys) + 2 * pad].map(v => v.toFixed(1)).join(" ");
+  return `<svg class="iso" viewBox="${vb}" preserveAspectRatio="xMidYMax meet">${ghost.length ? `<path class="ghost" d="${ghost.join("")}"/>` : ""}${groups.map(g => `<g class="fl">${g.faces.map(d => `<path class="face" d="${d}"/>`).join("")}${g.lines.map(d => `<path class="ln" pathLength="1" d="${d}"/>`).join("")}</g>`).join("")}</svg>`;
+}
+const statHTML = st => st ? `<div class="stats">${st.map(([n, s, l]) => `<div><strong data-count="${+n}" data-suf="${esc(s)}">0${esc(s)}</strong><span>${esc(l)}</span></div>`).join("")}</div>` : "";
+$("#track").innerHTML = C.panels.map(p => `<article class="pnl ${p.tone === "accent" ? "accent" : ""}">
+  <div class="eyebrow">${esc(p.eyebrow)}</div><h3 class="wide">${esc(p.title)}</h3><p>${esc(p.text)}</p>${statHTML(p.stats)}
+  ${p.iso ? iso(p.iso.type, p.iso.floors) : ""}${p.img ? `<div class="ph"><img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy"></div>` : ""}
+  ${p.materials ? `<div class="mats">${p.materials.map(([n, o, s]) => `<div class="mat"><img src="${esc(s)}" alt="${esc(n)}" loading="lazy"><b>${esc(n)}</b><small>${esc(o)}</small></div>`).join("")}</div>` : ""}
+  ${p.steps ? `<div class="steps">${p.steps.map((s, i) => `<span><b>${i + 1}</b>${esc(s)}</span>`).join("")}</div>` : ""}</article>`).join("");
+const PJ = C.projects;
+$("#projStage").innerHTML = `<div class="proj-left"><div class="eyebrow">${esc(PJ.eyebrow)}</div><h2 class="wide">${esc(PJ.title)}</h2><p style="color:var(--muted);max-width:36ch">${esc(PJ.text)}</p>${statHTML(PJ.stats)}</div>
+  <div class="collage">${PJ.items.map(([t, m, s]) => `<figure class="tile"><img src="${esc(s)}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}<small>${esc(m)}</small></figcaption></figure>`).join("")}</div>`;
+const K = C.contact;
+$("#kontakt").innerHTML = `<div class="c-img"><img src="${esc(K.img)}" alt="" loading="lazy"><div class="c-txt"><h2 class="wide">${K.title.map(esc).join("<br>")}</h2><p>${esc(K.text)}</p><div class="ct">${(K.lines || [K.phone, K.mail]).map(x => `<span>${esc(x)}</span>`).join("")}</div></div></div>
+  <div class="c-form"><div class="eyebrow">Kontakt</div><form id="form" style="margin-top:20px">
+    <label>Name<input required name="name" autocomplete="name"></label><label>E-Mail<input required type="email" name="email" autocomplete="email"></label>
+    <label>${esc(K.select[0])}<select name="art">${K.select[1].map(o => `<option>${esc(o)}</option>`).join("")}</select></label>
+    <label>Nachricht<textarea name="msg" rows="3"></textarea></label><div><button class="btn" type="submit">${esc(K.button)} →</button></div><div class="sent" id="sent">${esc(K.done)}</div></form></div>
+  <div class="giant" aria-hidden="true">${esc(C.brand)}</div>`;
+
+/* ---------- Shop (optional) ---------- */
+const cardIO = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); cardIO.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" }) : null;
+if (C.shop){
+  const SH = C.shop, el = $("#shop"), P = Object.fromEntries(SH.partners.map(p => [p.id, p])); el.hidden = false;
+  const link = (pr) => esc(pr.url || P[pr.p].url);
+  el.innerHTML = `<div class="shop-strip" aria-hidden="true">${SH.products.slice(0, 5).map(p => `<img src="${esc(p.img)}" alt="" loading="lazy">`).join("")}</div>
+    <div class="eyebrow">${esc(SH.eyebrow)}</div><h2 class="wide">${esc(SH.title)}</h2><p class="shop-lead">${esc(SH.text)}</p>
+    <div class="tabs" role="group" aria-label="Partner"><button class="tab" data-p="all" aria-pressed="true">Alle Bestseller</button>${SH.partners.map(p => `<button class="tab" data-p="${esc(p.id)}" aria-pressed="false">${esc(p.name)}</button>`).join("")}</div>
+    <div id="pbox"></div><div class="pgrid" id="pgrid"></div><p class="disclose">${esc(SH.disclose || "")}</p>`;
+  const show = id => {
+    $$("#shop .tab").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === id));
+    const pa = P[id];
+    $("#pbox").innerHTML = pa ? `<div class="partner"><div class="pimg"><img src="${esc(pa.img)}" alt="${esc(pa.name)}"></div><div class="ptxt"><div class="eyebrow">Partner-Shop</div><h3 class="wide">${esc(pa.name)}</h3><p>${esc(pa.text)}</p>
+      <div class="prow"><a class="btn" href="${esc(pa.url)}" target="_blank" rel="sponsored noopener">Zum ${esc(pa.name)}-Shop ↗</a>${pa.code ? `<button class="code" type="button" data-code="${esc(pa.code[1])}">${esc(pa.code[0])} <b>${esc(pa.code[1])}</b> <span>kopieren</span></button>` : ""}</div></div></div>` : "";
+    const list = SH.products.filter(pr => id === "all" || pr.p === id);
+    $("#pgrid").innerHTML = list.map((pr, i) => `<a class="card" style="--r:${(i % 3 - 1) * 3}deg;transition-delay:${(i % 4) * 90}ms" href="${link(pr)}" target="_blank" rel="sponsored noopener">
+      <div class="pic"><img src="${esc(pr.img)}" alt="${esc(pr.name)}" loading="lazy">${pr.tag ? `<span class="badge">${esc(pr.tag)}</span>` : ""}</div>
+      <div class="body"><span class="brand">${esc(P[pr.p].name)}</span><h4>${esc(pr.name)}</h4><p>${esc(pr.text)}</p>
+      <span class="go">Im Shop ansehen ↗ ${P[pr.p].code ? `<small>${esc(P[pr.p].code[0])} ${esc(P[pr.p].code[1])}</small>` : ""}</span></div></a>`).join("");
+    $$("#pgrid .card").forEach(c => cardIO ? cardIO.observe(c) : c.classList.add("in"));
+  };
+  el.addEventListener("click", e => {
+    const t = e.target.closest(".tab"); if (t) show(t.dataset.p);
+    const c = e.target.closest(".code"); if (c){ (navigator.clipboard ? navigator.clipboard.writeText(c.dataset.code) : Promise.reject()).then(() => c.querySelector("span").textContent = "kopiert ✓", () => c.querySelector("span").textContent = "markieren & kopieren"); }
+  });
+  show("all");
+}
+
+/* ---------- Terminbuchung (optional) ---------- */
+if (C.booking){
+  const BK = C.booking, el = $("#termin"); el.hidden = false;
+  const st = { a: null, s: null, d: null, t: null }, WD = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+  const days = []; const now = new Date(); now.setHours(0, 0, 0, 0);
+  for (let i = 1; days.length < (BK.days || 21); i++){ const d = new Date(now); d.setDate(now.getDate() + i); days.push(d); }
+  const fmt = d => d.toLocaleDateString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit" });
+  const eur = v => !v ? "kostenfrei" : typeof v === "number" ? v + " €" : v, dur = v => !v ? "–" : typeof v === "number" ? v + " Min" : v;
+  el.innerHTML = `<div class="eyebrow">${esc(BK.eyebrow)}</div><h2 class="wide">${esc(BK.title)}</h2><p class="shop-lead">${esc(BK.text)}</p>
+    <div class="book-grid"><div>
+      <div class="bstep on" id="b1"><h3>1 · Bereich</h3><div class="chips">${BK.areas.map((a, i) => `<button class="chip" type="button" data-a="${i}" aria-pressed="false">${esc(a.name)}</button>`).join("")}</div></div>
+      <div class="bstep" id="b2"><h3>2 · Behandlung</h3><div class="svcs" id="svcs"><p class="shop-lead">Bitte zuerst einen Bereich wählen.</p></div></div>
+      <div class="bstep" id="b3"><h3>3 · Wunschtag</h3><div class="days">${days.map((d, i) => `<button class="day" type="button" data-d="${i}" aria-pressed="false" ${(BK.closed || [0]).includes(d.getDay()) ? "disabled" : ""}><small>${WD[d.getDay()]}</small>${d.getDate()}.${d.getMonth() + 1}.</button>`).join("")}</div></div>
+      <div class="bstep" id="b4"><h3>4 · Uhrzeit</h3><div class="chips">${(BK.slots || []).map(t => `<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div>
+      <form class="bstep bform" id="b5"><h3 class="full">5 · Ihre Daten</h3>
+        <label>Name<input required name="name" autocomplete="name"></label><label>Telefon<input required type="tel" name="tel" autocomplete="tel"></label>
+        <label class="full">E-Mail<input required type="email" name="mail" autocomplete="email"></label>
+        <label class="full">Hinweis (optional)<textarea name="msg" rows="2"></textarea></label>
+        <label class="chk full"><input type="checkbox" required> <span>${esc(BK.note || "")}</span></label>
+        <div class="full"><button class="btn" type="submit">Terminanfrage senden →</button></div>
+        <div class="booked full" id="booked"></div></form>
+    </div>
+    <aside class="summary" aria-live="polite"><div class="eyebrow">Ihre Auswahl</div><div id="sum"></div></aside></div>`;
+  const area = () => BK.areas[st.a], svc = () => st.s != null ? area().items[st.s] : null;
+  const sum = () => {
+    const v = svc();
+    $("#sum").innerHTML = `<div class="row"><span>Bereich</span><b>${st.a != null ? esc(area().name) : "–"}</b></div>
+      <div class="row"><span>Behandlung</span><b>${v ? esc(v[0]) : "–"}</b></div><div class="row"><span>Dauer</span><b>${v ? esc(dur(v[1])) : "–"}</b></div>
+      <div class="row"><span>Termin</span><b>${st.d != null ? esc(fmt(days[st.d])) : "–"} ${st.t ? "· " + esc(st.t) : ""}</b></div>
+      <div class="tot">${v ? esc(eur(v[2])) : "&nbsp;"}</div>
+      <div class="hint">${st.a != null ? `Lieber telefonisch? <a href="tel:${esc(area().phone.replace(/[^+\d]/g, ""))}" style="color:var(--accent);font-weight:600">${esc(area().phone)}</a>` : "Preise laut aktueller Preisliste."}</div>`;
+    ["b2", "b3", "b4", "b5"].forEach((id, i) => $("#" + id).classList.toggle("on", [st.a, st.s, st.d, st.t][i] != null));
+  };
+  el.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b || b.type === "submit") return;
+    if (b.dataset.a != null){ st.a = +b.dataset.a; st.s = null;
+      if (innerWidth < 860) requestAnimationFrame(() => $("#b2").scrollIntoView({ behavior: "smooth", block: "start" }));
+      $("#svcs").innerHTML = area().items.map((v, i) => `<button class="svc" type="button" data-s="${i}" aria-pressed="false"><b>${esc(v[0])}</b><small>${esc(dur(v[1]))}</small><span class="pr">${esc(eur(v[2]))}</span></button>`).join(""); }
+    if (b.dataset.s != null){ st.s = +b.dataset.s; if (innerWidth < 860) $("#b3").scrollIntoView({ behavior: "smooth", block: "center" }); }
+    if (b.dataset.d != null) st.d = +b.dataset.d;
+    if (b.dataset.t != null) st.t = b.dataset.t;
+    for (const k of ["a", "s", "d", "t"]) $$(`#termin [data-${k}]`).forEach(x => x.setAttribute("aria-pressed", x.dataset[k] == st[k]));
+    sum();
+  });
+  $("#b5").addEventListener("submit", e => {
+    e.preventDefault(); const v = svc(), f = new FormData(e.target), ok = $("#booked");
+    if (!v || st.d == null || !st.t){ ok.style.display = "block"; ok.textContent = "Bitte Behandlung, Tag und Uhrzeit wählen."; return; }
+    const body = `Terminanfrage über die Webseite\n\nBehandlung: ${v[0]} (${dur(v[1])}, ${eur(v[2])})\nWunschtermin: ${fmt(days[st.d])}, ${st.t} Uhr\n\nName: ${f.get("name")}\nTelefon: ${f.get("tel")}\nE-Mail: ${f.get("mail")}\nHinweis: ${f.get("msg") || "–"}`;
+    location.href = `mailto:${area().mail}?subject=${encodeURIComponent("Terminanfrage: " + v[0])}&body=${encodeURIComponent(body)}`;
+    ok.style.display = "block"; ok.textContent = BK.done || "Danke! Ihr E-Mail-Programm öffnet sich mit der Anfrage. Wir bestätigen den Termin persönlich.";
+  });
+  sum();
+}
+
+$("#leistungen").style.height = `${100 + C.panels.length * 60}vh`;
+$("#foot").innerHTML = `<span>${esc(C.footer)}</span><span>${(C.legal || [["Impressum", "#"], ["Datenschutz", "#"]]).map(([t, u]) => `<a href="${esc(u)}">${esc(t)}</a>`).join(" · ")}</span>`;
+$("#form").addEventListener("submit", e => { e.preventDefault(); const f = new FormData(e.target);
+  if (K.sendTo) location.href = `mailto:${K.sendTo}?subject=${encodeURIComponent("Anfrage: " + f.get("art"))}&body=${encodeURIComponent(`${f.get("msg") || ""}\n\n${f.get("name")} · ${f.get("email")}`)}`;
+  $("#sent").style.display = "block"; e.target.reset(); });
+
+/* ---------- Canvas ---------- */
+const cv = $("#cv"), ctx = cv.getContext("2d"), fx = $("#fx"), fctx = fx.getContext("2d");
+const IM = { logo: load(F.logo), site: load(F.site), aerial: load(F.aerial), bg: load(F.depth.bg), street: load(F.street), cargo: load(F.cargo.img) };
+let W = 0, H = 0, frags = [], logoBuf = null, targets = [];
+function cover(c, im, zoom = 1, alpha = 1, dy = 0){
+  if (!ok(im) || alpha <= 0) return;
+  const s = Math.max(W / im.naturalWidth, H / im.naturalHeight) * zoom, w = im.naturalWidth * s, h = im.naturalHeight * s;
+  c.globalAlpha = alpha; c.drawImage(im, (W - w) / 2, (H - h) / 2 + dy * H, w, h); c.globalAlpha = 1;
+}
+function buildFrags(){                              // Bruchstücke für den Abriss
+  frags = []; seed = 11;
+  const cols = W < 700 ? 7 : 12, rows = W < 700 ? 11 : 7, g = [];
+  for (let r = 0; r <= rows; r++){ g[r] = []; for (let c = 0; c <= cols; c++){
+    const edge = r === 0 || c === 0 || r === rows || c === cols;
+    g[r][c] = [c / cols * W + (edge ? 0 : (rnd() - .5) * W / cols * .7), r / rows * H + (edge ? 0 : (rnd() - .5) * H / rows * .7)]; } }
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++){
+    const a = g[r][c], b = g[r][c + 1], d = g[r + 1][c], e = g[r + 1][c + 1];
+    for (const tri of (rnd() > .5 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]])){
+      const cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      const fly = cy > H * F.breakZone[0] && cy < H * F.breakZone[1];   // nur die Zone mit dem Schriftzug zerbricht
+      frags.push({ tri, cx, cy, fly, shade: .1 + rnd() * .25, delay: (1 - cx / W) * .5 + rnd() * .12, vx: (rnd() - .5) * .25, rot: (rnd() - .5) * 2.4 });
+    }
+  }
+  logoBuf = null;
+}
+function makeLogoBuf(){ if (logoBuf || !ok(IM.logo)) return; logoBuf = document.createElement("canvas"); logoBuf.width = W; logoBuf.height = H;
+  const c = logoBuf.getContext("2d"), s = Math.max(W / IM.logo.naturalWidth, H / IM.logo.naturalHeight), w = IM.logo.naturalWidth * s, h = IM.logo.naturalHeight * s;
+  c.drawImage(IM.logo, (W - w) / 2, (H - h) / 2, w, h);
+  if (W / H < .9){ const s2 = W / IM.logo.naturalWidth * 1.05, w2 = IM.logo.naturalWidth * s2, h2 = IM.logo.naturalHeight * s2;   // Hochformat: Schriftzug ganz zeigen
+    c.filter = "blur(18px)"; c.drawImage(logoBuf, 0, 0); c.filter = "none"; c.drawImage(IM.logo, (W - w2) / 2, H * .52 - h2 / 2, w2, h2); } }
+function fitStamp(){                                // Stempel-Wort passt immer in die Breite (lange Wörter, breite Schriften)
+  stamp.style.fontSize = ""; const fs = parseFloat(getComputedStyle(stamp).fontSize), over = stamp.scrollWidth / stamp.clientWidth;
+  if (over > 1) stamp.style.fontSize = fs / over * .97 + "px"; }
+function sampleTargets(){                            // Zielpunkte für die Ladung: Form des Stempel-Worts
+  fitStamp(); const r = stamp.getBoundingClientRect(); if (!r.width) return;
+  const off = document.createElement("canvas"), c = off.getContext("2d"); off.width = Math.ceil(r.width); off.height = Math.ceil(r.height);
+  const cs = getComputedStyle(stamp); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; c.textBaseline = "alphabetic"; c.fillStyle = "#000";
+  const m = c.measureText(stamp.textContent.toUpperCase()); const asc = m.actualBoundingBoxAscent;
+  c.fillText(stamp.textContent.toUpperCase(), 0, (off.height + asc) / 2 - (m.actualBoundingBoxDescent || 0) / 2);
+  const data = c.getImageData(0, 0, off.width, off.height).data, pts = [], step = Math.max(6, Math.sqrt(off.width * off.height / 2600));
+  for (let y = step / 2; y < off.height; y += step) for (let x = step / 2; x < Math.min(off.width, m.width); x += step) if (data[(Math.floor(y) * off.width + Math.floor(x)) * 4 + 3] > 128) pts.push([x, y]);
+  seed = 5; const n = Math.min(W < 700 ? 70 : F.cargo.count, pts.length); targets = [];
+  for (let i = 0; i < n; i++){ const p = pts.splice(Math.floor(rnd() * pts.length), 1)[0]; targets.push({ x: r.left + p[0], y: r.top + p[1], size: step * 1.5, delay: rnd(), drop: rnd(), spin: (rnd() - .5) * 8, px: rnd(), py: rnd() }); }
+}
+function resize(){ const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
+  for (const [c, x] of [[cv, ctx], [fx, fctx]]){ c.width = W * d; c.height = H * d; x.setTransform(d, 0, 0, d, 0, 0); }
+  buildFrags(); }
+addEventListener("resize", () => { resize(); fitStamp(); needTargets = true; }); resize();
+let needTargets = true; document.fonts && document.fonts.ready.then(() => { fitStamp(); needTargets = true; });
+
+function drawFilm(t){
+  ctx.clearRect(0, 0, W, H);
+  if (t < .62){
+    cover(ctx, IM.site, 1 + .14 * seg(t, .06, .27), 1 - seg(t, .22, .27));
+    cover(ctx, IM.aerial, 1 + .22 * seg(t, .22, .39), seg(t, .22, .27) * (1 - seg(t, .34, .39)));
+    if (t > .33) cover(ctx, IM.bg, (1.08 - .08 * seg(t, .34, .5)) * (1 + 1.2 * ease(seg(t, .5, .58))), seg(t, .34, .39));
+  }
+  if (t > .54) cover(ctx, IM.street, 1 + .16 * seg(t, .55, .83), 1, -.01 * seg(t, .55, .83));
+  // Abriss: Logo-Foto zerfällt von rechts nach links
+  const p = seg(t, 0, .13);
+  if (p < 1){ makeLogoBuf();
+    if (logoBuf){
+      if (p === 0) ctx.drawImage(logoBuf, 0, 0, W, H);
+      else for (const f of frags){
+        const u = clamp((p - f.delay) / .42); if (u >= 1) continue;
+        if (!f.fly){ const a0 = 1 - seg(p, .3, .85); if (a0 <= 0) continue;
+          ctx.save(); ctx.globalAlpha = a0; ctx.beginPath(); ctx.moveTo(...f.tri[0]); ctx.lineTo(...f.tri[1]); ctx.lineTo(...f.tri[2]); ctx.closePath(); ctx.clip(); ctx.drawImage(logoBuf, 0, 0, W, H); ctx.restore(); continue; }
+        const drift = F.breakStyle === "drift";                 // drift: sanft nach oben wie Blütenblätter
+        const dy = drift ? -u * H * .55 : u * u * H * 1.25, dx = drift ? Math.sin(u * 5 + f.rot * 3) * 60 + f.vx * u * W * .5 : f.vx * u * W, a = 1 - seg(u, drift ? .25 : .55, 1);
+        ctx.save(); ctx.globalAlpha = a; ctx.translate(f.cx + dx, f.cy + dy); ctx.rotate(f.rot * u * u); ctx.translate(-f.cx, -f.cy);
+        ctx.beginPath(); ctx.moveTo(...f.tri[0]); ctx.lineTo(...f.tri[1]); ctx.lineTo(...f.tri[2]); ctx.closePath(); ctx.clip();
+        ctx.drawImage(logoBuf, 0, 0, W, H); if (u > 0 && F.breakStyle !== "drift"){ ctx.fillStyle = `rgba(40,36,32,${f.shade * Math.min(1, u * 4)})`; ctx.fill(); } ctx.restore();
+        if (u > 0 && u < .45 && F.breakStyle !== "drift"){ ctx.globalAlpha = (.45 - u) * .9; ctx.fillStyle = "#cfc9c0"; ctx.beginPath(); ctx.arc(f.cx + dx * .3, f.cy + dy * .2, 26 + u * 90, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
+      }
+    }
+  }
+}
+function drawCargo(t, bedLip){
+  fctx.clearRect(0, 0, W, H);
+  if (t < .835 || t > .995 || !ok(IM.cargo)) return;
+  const im = IM.cargo, ar = im.naturalHeight / im.naturalWidth, ground = H - 26;
+  for (const b of targets){
+    const t0 = .838 + b.drop * .05, f0 = .9 + b.delay * .045;
+    if (t < t0) continue;
+    const pileX = bedLip[0] + PILE * (30 + b.px * 150), pileY = ground - b.py * 34 - b.size * ar * .6;
+    let x, y, rot, sz = b.size * .9, a = 1;
+    const u = seg(t, t0, t0 + .022), v = seg(t, f0, f0 + .04);
+    if (v <= 0){ x = lerp(bedLip[0], pileX, u); y = bedLip[1] + (pileY - bedLip[1]) * u * u; rot = b.spin * u; }
+    else { const e = ease(v); x = lerp(pileX, b.x, e); y = lerp(pileY, b.y, e) - Math.sin(e * Math.PI) * H * .22; rot = b.spin * (1 - e); sz = lerp(b.size * .9, b.size, e); }
+    a = 1 - seg(t, .975, .995);
+    fctx.save(); fctx.globalAlpha = a; fctx.translate(x, y); fctx.rotate(rot); fctx.drawImage(im, -sz / 2, -sz * ar / 2, sz, sz * ar); fctx.restore();
+  }
+}
+
+/* ---------- Schleife ---------- */
+const film = $(".film"), trackSec = $("#leistungen"), track = $("#track"), proj = $("#projekte"), word = $("#word"), tower = $("#tower");
+const caps = $$(".cap"), lobby = $("#lobby"), wipe = $("#wipe"), wipeText = $("#wipeText"), buildHead = $("#buildHead"), shade = $("#shade");
+const truck = $("#truck"), bed = $("#bed"), road = $("#road"), pnls = $$(".pnl"), tiles = $$(".tile");
+const S = { film: 0, track: 0, proj: 0 };
+const counted = new WeakSet();
+function countUp(root){ root.querySelectorAll("[data-count]").forEach(el => { if (counted.has(el)) return; counted.add(el);
+  const end = +el.dataset.count, suf = el.dataset.suf, t0 = performance.now();
+  (function st(now){ const p = clamp((now - t0) / 1400); el.textContent = Math.round(end * ease(p)).toLocaleString("de-DE") + suf; if (p < 1) requestAnimationFrame(st); })(t0); }); }
+
+function frame(){
+  const k = reduce ? 1 : .1;
+  S.film = lerp(S.film, prog(film), k); S.track = lerp(S.track, prog(trackSec), k); S.proj = lerp(S.proj, prog(proj), k);
+  const t = S.film;
+  if (needTargets && t > .7 && t < .83){ sampleTargets(); needTargets = false; }
+  drawFilm(t);
+
+  // Tiefen-Szene: Turm wächst von unten (gebaut), Wort steht dahinter
+  const grow = ease(seg(t, .37, .47));
+  tower.style.opacity = seg(t, .36, .38) * (1 - seg(t, .5, .53));
+  tower.style.clipPath = `inset(${(1 - grow) * 100}% 0 0 0)`;
+  tower.style.transform = `translateX(-50%) scale(${1 + 1.6 * ease(seg(t, .5, .56))})`;
+  const fl = word.querySelector(`[data-i="${F.depth.flyLetter}"]`) || word, wr = word.getBoundingClientRect(), lr = fl.getBoundingClientRect();
+  const sc = Math.pow(70, Math.pow(seg(t, .5, .585), 1.6));
+  if (sc < 1.01 && wr.width){ word.style.transformOrigin = `${(lr.left - wr.left + lr.width * .3) / wr.width * 100}% ${(lr.top - wr.top + lr.height * .5) / wr.height * 100}%`; }
+  word.style.opacity = seg(t, .41, .46) * (1 - seg(t, .585, .62));
+  word.style.transform = `translate(-50%, calc(-50% + ${(1 - out(seg(t, .41, .48))) * 10}vh)) scale(${sc})`;
+
+  caps.forEach((el, i) => { const [a, b] = F.captions[i].at; el.style.opacity = seg(t, a, a + .02) * (1 - seg(t, b - .02, b)); el.style.transform = `translateY(${(1 - seg(t, a, a + .03)) * 30}px)`; });
+  shade.style.opacity = Math.max(...F.captions.map(c => seg(t, c.at[0], c.at[0] + .02) * (1 - seg(t, c.at[1] - .02, c.at[1]))));
+
+  // Weißes Panel + Foto rechts, dann ganz weiß mit Blattschatten
+  lobby.style.transform = `translateX(${(1 - out(seg(t, .735, .775))) * 100}%)`;
+  const half = innerWidth < 860 ? 1 : .5;                     // Handy: Panel geht gleich ganz auf
+  const wr1 = out(seg(t, .72, .77)) * half, wr2 = ease(seg(t, .79, .83)) * (1 - half);
+  wipe.style.clipPath = `inset(0 ${(1 - wr1 - wr2) * 100}% 0 0)`;
+  wipeText.style.opacity = 1 - seg(t, .79, .81);
+  buildHead.style.opacity = seg(t, .86, .9);
+  buildHead.style.transform = `translateY(${(1 - seg(t, .86, .9)) * 30}px)`;
+  stamp.style.opacity = seg(t, .955, .99);
+
+  // Fahrzeug: fährt ein, kippt, fährt mit den Panels weiter, fährt hinaus
+  const vw = innerWidth / 100, tw = truck.offsetWidth;
+  const x = lerp(-tw - 20, 26 * vw, out(seg(t, .6, .7))) + 36 * vw * S.track + 70 * vw * seg(S.proj, .3, .85);
+  const tilt = -40 * ease(seg(t, .83, .865)) * (1 - ease(seg(t, .93, .97)));
+  truck.style.transform = `translateX(${x}px) translateY(${Math.sin(x * .05) * .8}px)`;
+  if (bed) bed.style.transform = `rotate(${tilt}deg)`;
+  const vis = t > .58 && S.proj < .95;
+  truck.style.visibility = vis ? "visible" : "hidden";
+  road.style.opacity = t > .72 && S.proj < .95 ? 1 : 0;
+  const tr = truck.getBoundingClientRect(), a = tilt * Math.PI / 180, hx = tr.left + tr.width * LIP[0], hy = tr.top + tr.height * LIP[1];
+  drawCargo(t, [hx - Math.cos(a) * 4, hy - 6]);
+
+  // Panels: Strecke, Zeichnungen, Materialien, Zähler
+  track.style.transform = `translateX(${-(track.scrollWidth - innerWidth) * ease(S.track)}px)`;
+  pnls.forEach(pn => {
+    const r = pn.getBoundingClientRect(), q = clamp((innerWidth - r.left) / (innerWidth * .85));
+    const fls = pn.querySelectorAll(".fl"); fls.forEach((g, i) => { const f = clamp(q * fls.length * 1.25 - i);
+      g.querySelectorAll(".ln").forEach(l => l.style.strokeDashoffset = 1 - f); g.querySelectorAll(".face").forEach(fc => fc.style.opacity = f > .95 ? .16 : 0); });
+    pn.querySelectorAll(".mat").forEach((m, i) => { const e = out(seg(q, .3 + i * .1, .6 + i * .1)); m.style.opacity = e; m.style.transform = `translateY(${(1 - e) * 40}px)`; });
+    const im = pn.querySelector(".ph img"); if (im) im.style.transform = `scale(${1.15 - .12 * q}) translateX(${(1 - q) * 6}%)`;
+    if (q > .5) countUp(pn);
+  });
+
+  // Projekt-Collage fliegt herein
+  tiles.forEach((el, i) => { const e = out(seg(S.proj, .05 + i * .07, .35 + i * .07)); el.style.opacity = e; el.style.transform = `translate(${(1 - e) * 50}vw, ${(1 - e) * (i % 2 ? -12 : 12)}vh)`; });
+  if (S.proj > .2) countUp(proj);
+
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
