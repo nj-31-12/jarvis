@@ -32,3 +32,23 @@ und tausche die Motive.
 - **Kapitel 3 (Arbeit):** `[Fachkraft] working on [Tätigkeit], hands and tools visible, golden hour`
 - **Kapitel 4 (Ergebnis):** `the finished [Ergebnis], hero shot, sunset glow`
 - **Kapitel 5 (Menschen):** `[Kunden] enjoying [Ergebnis], blue hour, city lights`
+
+## Motive für die Video-Choreografie je Branche
+
+| Branche | Logo-Material (zerbricht) | Objekt hinter dem Namen (depth.fg) | Fahrzeug → Ladung → Stempel-Textur |
+|---|---|---|---|
+| Bau | Beton-Buchstaben | Hochhaus | Kipper → Ziegel → Ziegelwand |
+| Handwerk | Holz-Buchstaben | Haus mit neuem Dach | Transporter → Dachziegel → Schiefer |
+| Restaurant / Café | Buchstaben aus Teig / Schokolade | Turm aus Tellern / Torte | Lastenrad → Tomaten / Bohnen → Holzbrett |
+| Bäckerei | Mehl-Buchstaben | Brotlaib-Stapel | Lastenrad → Brötchen → Brotkruste |
+| Immobilien | Marmor-Buchstaben | Villa | Umzugswagen → Umzugskartons → Parkett |
+| Arzt / Praxis | Glas-Buchstaben | Praxisgebäude | Fahrrad → Herz-/Plus-Symbole aus Glas → Milchglas |
+| Fitness | Gummi-Buchstaben | Hantelturm | Pickup → Hantelscheiben → Gummiboden |
+| Autohaus / Werkstatt | Chrom-Buchstaben | Auto hochkant auf Bühne | Abschleppwagen → Reifen → Reifenprofil |
+| Garten | Hecken-Buchstaben | Baum | Pritschenwagen → Pflanztöpfe → Rasen |
+| Logistik | Container-Buchstaben | Containerkran | Sattelzug → Pakete → Wellpappe |
+| Agentur / SaaS | Neon-Buchstaben | Smartphone hochkant | Rakete → Würfel → gebürstetes Metall |
+| Hotel | Holzschild-Buchstaben | Hotelturm | Gepäckwagen → Koffer → Leinen |
+
+Die Strichzeichnung in den Panels (`iso`) passt für alles mit Gebäuden.
+Für andere Branchen das Panel mit `img` oder `materials` nutzen.

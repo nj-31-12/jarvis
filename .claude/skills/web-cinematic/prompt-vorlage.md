@@ -43,3 +43,13 @@ No cuts, no text overlays, stable camera, 5 seconds.
 ```
 
 Danach: `bash .claude/skills/web-cinematic/frames.sh film.mp4 frames 150`
+
+## Zusatzbilder für die Video-Choreografie (Beispiel Bau)
+
+- **depth.bg (leere Mitte):** `Photorealistic cinematic aerial view of a modern city skyline at golden hour sunset, low-rise and mid-rise buildings to the horizon, open empty sky in the center of the frame with no tall building in the middle, 16:9`
+- **depth.fg (freigestellt):** `Photorealistic supertall modern glass skyscraper with a tapered crown and spire, golden sunset light on the facade, full building from base to spire, isolated on a pure white background, no ground, no shadow, vertical`
+- **wipe.img:** `Photorealistic modern office building at dusk with a tall glass ground floor, warm golden lit lobby visible through the glass, a young tree in front`
+- **wipe.leaves:** `Soft natural shadows of tree leaves and branches cast on a plain white wall, sunlight, mostly white with grey dappled leaf shadows in the upper right`
+- **cargo:** `Photorealistic single orange-red clay brick, three-quarter view, isolated on a pure white background, no shadow`
+- **stamp.texture:** `Photorealistic frontal close-up texture of an orange-red brick wall with light grey mortar joints, even soft lighting`
+- **Materialien (je ein Bild):** `Photorealistic [stack of grey precast concrete blocks | bundle of steel I-beams and rebar | stack of spruce timber beams | three triple-glazed glass panes], three-quarter view, isolated on a pure white background, no shadow`

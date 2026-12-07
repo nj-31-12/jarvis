@@ -2,147 +2,131 @@
 name: web-cinematic
 description: >-
   Baut jede Art von Webseite (Firma, Handwerk, Restaurant, Praxis, Immobilien,
-  Agentur, Shop, Portfolio, Event, Verein) im "Cinematic Scroll"-Stil mit
-  fotorealistischen KI-Bildern: Hero, der beim Scrollen wie ein Film durch
-  Foto-Kapitel fährt, diagonales Farbpanel mit Zählern, horizontale
-  Bild-Karten, Parallaxe und ein freigestelltes Objekt, das als
-  Fortschrittsanzeige unten mitfährt. Nutze diesen Skill IMMER, wenn eine
-  Webseite, Landingpage oder ein Onepager gebaut werden soll, bei "web@",
-  "Webseite mit Animation", "Scroll-Animation" oder "wie die Seite aus dem Video".
+  Agentur, Shop, Portfolio, Event, Verein) im "Cinematic Scroll"-Stil des
+  Referenz-Videos, mit fotorealistischen Bildern: Logo-Foto zerbricht,
+  Kamerafahrt durch Foto-Kapitel, Firmenname hinter einem wachsenden Gebäude,
+  Flug durch einen Buchstaben, Fahrzeug fährt ein und kippt Ladung ab, die das
+  Stempel-Wort baut, schräge Panels mit einem durchsichtigen Haus, das sich
+  selbst baut, Material mit Herkunft, Projekt-Collage, Kontakt. Nutze diesen
+  Skill IMMER, wenn eine Webseite, Landingpage oder ein Onepager gebaut werden
+  soll, bei "web@", "Webseite mit Animation" oder "wie die Seite aus dem Video".
 ---
 
 # web-cinematic
 
-Jede Seite fühlt sich an wie ein kurzer Werbefilm, den der Besucher mit dem
-Scrollen abspielt. Bilder sind **immer fotorealistisch**, nie gezeichnet,
-nie Clipart.
+Jede Seite läuft beim Scrollen ab wie das Referenz-Video. Bilder sind immer
+fotorealistisch (Kundenfotos oder KI), nie gezeichnet. Einzige Ausnahme:
+die Strichzeichnung des durchsichtigen Gebäudes in den Panels, wie im Video.
 
 Startpunkt ist **immer** `vorlage/index.html`. Das ist eine Engine: alle
-Inhalte stehen im Block `CONFIG`, die Abschnitte werden daraus gebaut. Für
-eine neue Seite änderst du nur `CONFIG` und legst Bilder in `img/`.
-Fertiges Beispiel: `webseiten/korvan/` im Repo (Baufirma).
+Inhalte stehen im Block `CONFIG`. Fertiges Beispiel: `webseiten/korvan/`.
+
+## Die Choreografie (fest, so wie im Video)
+
+| Scroll | Was passiert | CONFIG |
+|---|---|---|
+| 0–13 % | Logo-Foto zerbricht von rechts nach links, Staub, darunter die Baustelle | `film.logo`, `film.site`, `film.breakZone` |
+| 13–37 % | Kamerafahrt, Überblendung ins Luftbild, Kapitel-Texte | `film.aerial`, `film.captions` |
+| 37–50 % | Turm wächst von unten nach oben, Firmenname steht **hinter** dem Turm | `film.depth.bg`, `.fg` (freigestellt), `.word` |
+| 50–60 % | Kamera fliegt durch einen Buchstaben, weiß, dann Straße | `film.depth.flyLetter`, `film.street` |
+| 60–72 % | Fahrzeug fährt ein und hält | `mover` |
+| 72–83 % | Weißes Panel wischt von links herein, Foto rechts, dann alles weiß mit Blattschatten | `film.wipe` |
+| 83–100 % | Fahrzeug kippt, Ladung fällt auf einen Haufen, fliegt hoch und baut das Stempel-Wort in Ziegeltextur | `film.cargo`, `film.stamp` |
+| danach | Schräge orange/weiße Panels fahren seitlich, das Fahrzeug fährt mit. Durchsichtiges Haus baut sich Etage für Etage (ohne Menschen), Materialien mit Herkunft fliegen ein, Zahlen zählen hoch | `panels` |
+| danach | Schräge Projekt-Collage fliegt herein, Fahrzeug fährt hinaus | `projects` |
+| Ende | Kontakt "Projekt starten" mit Foto, Formular, Riesen-Schriftzug | `contact` |
+
+Für andere Branchen bleibt die Choreografie, nur die Motive wechseln
+(`branchen.md`): Bäckerei = Mehl-Buchstaben zerbrechen, Lastenrad kippt
+Brötchen, die "Was wir backen" bilden; Autohaus = Abschleppwagen lädt
+Reifen ab; Agentur = Rakete wirft Pixel-Würfel ab.
 
 ## Ablauf
 
 ### 1 · Brief (höchstens 5 Fragen, nur was fehlt)
 
-1. Name, Branche, Ort, ein Satz, was sie tun, und für wen
-2. Farben oder Logo (sonst aus `branchen.md` nehmen)
-3. Leistungen / Produkte (3–5) und echte Zahlen, falls vorhanden
-4. Kontakt: Telefon, Mail, was im Formular gefragt wird
-5. Eigene Fotos vorhanden? Wenn ja: die nehmen, nur Lücken generieren
+1. Name, Branche, Ort, was sie tun, für wen
+2. Bestehende Webseite des Kunden? Wenn ja: Hat der Kunde erlaubt, seine Bilder zu nutzen?
+3. Farben / Logo
+4. Leistungen (3–5), echte Zahlen, Referenzprojekte
+5. Kontakt: Telefon, Mail, Formularfelder
 
-Sagt der Nutzer "mach einfach": Annahmen treffen, am Ende auflisten.
+### 2 · Bilder besorgen, in dieser Reihenfolge
 
-### 2 · Drehbuch schreiben
-
-Schlag die Branche in `branchen.md` nach und lege fest:
-
-- **Hero-Kapitel (4–5 Fotos)**: eine Geschichte von Anfang bis Ergebnis.
-  Kapitel 1 ist die Marke selbst als Foto (Name als großes Objekt in der
-  Szene, z. B. Beton-Buchstaben, Neon-Schild, Holzschild, Latte-Art).
-  Danach: Rohzustand → Arbeit → Ergebnis → Menschen, die es nutzen.
-- **Fahr-Objekt**: ein Fahrzeug oder Gegenstand der Branche, seitlich,
-  später freigestellt (LKW, Lastenrad, Roller, Tablett, Koffer, Rakete).
-- **Stempel-Wort** in Akzentfarbe ("Was wir bauen", "Was wir kochen").
-- 4 Leistungs-Bilder, 4 Projekt-/Referenzbilder, 1 Hochformat-Bild für Kontakt.
-
-### 3 · Bilder erzeugen (fotorealistisch)
-
-Nimm das erste Werkzeug, das in der Sitzung funktioniert:
-
-1. **Figma** `generate_image` (bewährt, 1536 px, gpt-image): erst
-   `create_new_file` + `create_session`, dann pro Bild ein Aufruf, danach
-   die `image.url` mit `curl -fL` herunterladen (Link gilt 7 Tage).
-   Kostet Figma-KI-Credits.
-2. Hugging Face Spaces (FLUX Krea, Qwen-Image) über `dynamic_space` oder
-   direkt per Gradio-API. Braucht oft ein HF-Token (Gratis-Kontingent klein).
-   Prüfe das Ergebnis: reines Rauschen = kaputt, nicht verwenden.
-3. Canva `generate-image`.
-4. Nichts geht: Seite mit Platzhaltern bauen (die Engine zeigt sie
-   automatisch) und dem Nutzer die fertigen Prompts aus `prompt-vorlage.md`
-   geben, damit er die Bilder selbst erzeugt (Midjourney, ChatGPT, Higgsfield).
-
-**Prompt-Formel** (immer englisch, immer alle Teile):
-
+**a) Bilder des Kunden (beste Wahl, wenn er zustimmt).**
+Hat der Kunde eine Webseite und erlaubt die Nutzung:
+```bash
+python3 .claude/skills/web-cinematic/kundenbilder.py https://www.kunde.de webseiten/<name>/img/kunde --erlaubnis --seiten /projekte /leistungen
 ```
-Photorealistic cinematic [Einstellung: wide shot / aerial / street-level / close-up]
-of [Motiv mit Details], [Ort und Umgebung], [Licht + Tageszeit],
-[Farbstimmung passend zur Akzentfarbe], centered composition,
-[architectural / food / product / portrait] photography, high detail
+Ohne Erlaubnis keine Bilder von fremden Firmenseiten holen, auch nicht "nur
+als Beispiel". Logos, Markennamen und Fotos echter Firmen werden nie ohne
+deren Auftrag verwendet und nie veröffentlicht. Für Demos immer eine
+erfundene Firma.
+
+**b) Lücken mit KI füllen** (fotorealistisch). Werkzeuge in dieser Reihenfolge:
+Figma `generate_image` (bewährt; `create_new_file` + `create_session`, dann
+`image.url` mit `curl -fL` laden, Link gilt 7 Tage, kostet Figma-KI-Credits)
+→ Hugging Face Spaces (oft nur mit HF-Token) → Canva `generate-image`
+→ Platzhalter + Prompts an den Nutzer.
+
+Benötigte Bilder (Prompts in `prompt-vorlage.md`):
+
+| Datei | Inhalt | Format |
+|---|---|---|
+| logo | Firmenname als riesige 3D-Buchstaben aus Branchen-Material in der Szene | 16:9 |
+| site | Ort im Rohzustand / Arbeit beginnt | 16:9 |
+| aerial | Luftbild, Arbeit im Gange, Dämmerung | 16:9 |
+| depth.bg | Weite Szene **mit leerer Mitte** | 16:9 |
+| depth.fg | Hauptobjekt (Turm, Torte, Auto …) freigestellt, hochkant | 9:16, weißer Grund |
+| street | Straße / Ort mit Menschen, blaue Stunde | 16:9 |
+| wipe.img | Eingang / Schaufenster, warmes Licht | 4:3 |
+| wipe.leaves | Blattschatten auf weißer Wand | 16:9 |
+| mover | Fahrzeug exakt seitlich, nach rechts, weißer Grund | 2:1 |
+| cargo | ein Stück Ladung (Ziegel, Brötchen …), weißer Grund | 1:1 |
+| stamp.texture | Oberflächen-Textur für das Stempel-Wort | 2:1 |
+| Materialien | 4–5 Stoffe einzeln, weißer Grund | 1:1 |
+| Panels/Projekte | 4–6 Fotos | 4:3 |
+| contact | Gebäude/Objekt hochkant | 3:4 |
+
+**c) Aufbereiten:**
+```bash
+B=.claude/skills/web-cinematic/bilder.py
+python3 $B frei roh.png img/objekt.webp      # Freistellen (weißer Grund → transparent)
+python3 $B webp img                          # alles nach WebP
 ```
+Fahrzeug zum Kippen in Fahrgestell + Mulde teilen: Polygon der Mulde
+bestimmen (Anteile der Bildgröße), mit PIL zwei gleich große Bilder
+erzeugen (`lkw-fahrgestell.webp`, `lkw-mulde.webp`), Drehpunkt hinten
+unten an der Mulde (`transform-origin` in `.truck .bed`). Ohne Mulde
+fällt die Ladung einfach hinten heraus.
 
-Regeln:
-- Hero-Kapitel alle im Querformat 16:9 (2048×1152 anfragen), gleiche
-  Kamerahöhe, Tageszeit wandert über die Kapitel (Morgen → Abend wirkt filmisch).
-- Markenname in einem Bild: in Anführungszeichen in den Prompt schreiben
-  und danach prüfen, ob er richtig geschrieben ist.
-- Fahr-Objekt: `exact side view, facing right, isolated on a pure white
-  background, no shadow, no ground`. Danach freistellen:
-  `python3 .claude/skills/web-cinematic/bilder.py frei roh.png img/objekt.webp`
-- Alles nach WebP: `python3 .claude/skills/web-cinematic/bilder.py webp img`
-- Jedes Bild ansehen. Verzerrte Hände, falsche Schrift oder
-  Fantasie-Architektur: neu erzeugen.
-- Keine echten Firmen, Logos, Marken oder erkennbaren Personen.
+Jedes Bild ansehen. Falsche Schrift, verzerrte Hände, Fantasie-Technik: neu erzeugen.
 
-**4K:** Die Bild-KIs liefern meist 1–2K. Für echtes 4K einen Upscaler
-nehmen (Topaz, Magnific, Krea Enhance, HF-Space "Photo-Mate"), dann mit
-`bilder.py webp` auf max. 2560 px für das Web verkleinern. Mehr als
-2560 px bringt im Browser nichts außer Ladezeit.
+### 3 · CONFIG füllen
 
-### 4 · Optional: echtes Video statt Foto-Kapitel
+`vorlage/index.html` nach `webseiten/<name>/index.html` kopieren, Bilder nach
+`webseiten/<name>/img/`. Dann `CONFIG` füllen. Texte kurz, konkret, in der
+Sprache des Kunden. Zahlen nur echte, sonst als Annahme melden. Keine
+erfundenen Kundenstimmen. Panel-Typen frei kombinieren: `stats`, `img`,
+`iso` (`tower` | `house`), `steps`, `materials`.
 
-So entstehen die Reels-Seiten mit fließenden Übergängen:
-1. Je zwei Hero-Bilder als Start- und Endbild in eine Video-KI geben
-   (Kling, Veo, Runway, Higgsfield, HF-Space `mcp-tools/wan-2-2-first-last-frame`).
-2. Clips aneinanderhängen, dann zerlegen:
-   `bash .claude/skills/web-cinematic/frames.sh film.mp4 webseite/frames 150`
-3. In `CONFIG.hero.frames.count` die Anzahl eintragen. Die Kapitel-Texte
-   bleiben, nur die Bilder werden durch die Sequenz ersetzt.
+### 4 · Prüfen
 
-### 5 · CONFIG füllen
+Playwright: Desktop 1280×760 und iPhone 13. Scroll-Punkte im Film:
+0, .05, .09, .2, .3, .42, .47, .53, .57, .66, .75, .81, .86, .9, .94, .975, 1
+(Anteil der Film-Höhe), dann 4 Punkte in den Panels, 2 in den Projekten, Ende.
+Ansehen und prüfen:
+- [ ] keine Konsolenfehler, `scrollWidth == innerWidth`
+- [ ] Abriss zeigt Bruchstücke nur im Schriftzug, darunter das nächste Foto
+- [ ] Wort steht hinter dem Turm, Flug landet weiß, dann Straße
+- [ ] Ladung bildet das Wort, danach Textur-Schrift sichtbar
+- [ ] Panels bewegen sich, Haus zeichnet sich, Materialien fliegen ein
+- [ ] Handy: Logo ganz sichtbar, Texte nicht abgeschnitten
 
-Kopiere `vorlage/index.html` nach `webseiten/<name>/index.html`, Bilder nach
-`webseiten/<name>/img/`. Dann in `CONFIG`: brand, colors, nav, hero.chapters
-(Text je Kapitel: kicker, 2–3 kurze Titelzeilen, ein Satz), intro, panel,
-services, projects, contact, mover, footer.
+### 5 · Ausliefern
 
-Texte: kurz, konkret, in der Sprache des Kunden. Zahlen nur, wenn der Kunde
-sie liefert, sonst als Annahme melden. Keine erfundenen Kundenstimmen.
-Schriften: Display + Text aus Google Fonts passend zur Branche
-(`branchen.md`), im `<link>` und in `--display`/`--font` tauschen.
-
-Abschnitte dürfen wegfallen oder sich wiederholen, aber der Hero, das
-diagonale Panel, die horizontale Spur und das Fahr-Objekt bleiben. Das ist
-der Stil.
-
-### 6 · Prüfen
-
-Playwright, Desktop 1280×760 **und** iPhone 13, je ~12 Screenshots über die
-Scroll-Strecke, ansehen:
-- [ ] keine Konsolenfehler, `scrollWidth == innerWidth` (nichts ragt raus)
-- [ ] Text auf jedem Foto lesbar
-- [ ] Logo-Kapitel auf dem Handy ganz sichtbar (sonst `fit: "contain"`)
-- [ ] Fahr-Objekt sauber freigestellt, kein weißer Rand
-- [ ] Bilder zusammen < 5 MB (Sequenz < 15 MB)
-
-```js
-const { chromium, devices } = require('playwright');
-for (const opts of [{ viewport: { width: 1280, height: 760 } }, devices['iPhone 13']]) {
-  const p = await (await b.newContext(opts)).newPage();
-  await p.goto('file:///PFAD/index.html');
-  const H = await p.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-  for (const f of [0,.05,.1,.16,.22,.3,.38,.5,.6,.7,.85,1]) {
-    await p.evaluate(y => scrollTo(0, y), Math.round(H * f)); await p.waitForTimeout(1400);
-    await p.screenshot({ path: `s-${f}.png` });
-  }
-}
-```
-
-### 7 · Ausliefern
-
-- Ordner `webseiten/<name>/` committen.
-- Als Artifact veröffentlichen mit `publish_files` (index.html + alle
-  Bilder mit ihrem Pfad `img/...`), Link an den Nutzer.
-- Kurz sagen: welche Annahmen, welches Bild-Werkzeug, wie man auf echte
-  Videos (Schritt 4) oder 4K-Bilder umsteigt.
+- `webseiten/<name>/` committen.
+- Nur erfundene Firmen oder Kunden mit Auftrag als Artifact veröffentlichen
+  (`publish_files`, index.html + alle `img/...`). Seiten mit Marke oder
+  Bildern einer echten Firma ohne deren Auftrag nicht veröffentlichen.
+- Kurz sagen: Annahmen, Bildquellen, was der Kunde noch liefern muss.
